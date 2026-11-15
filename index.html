@@ -259,7 +259,7 @@ const SLOTS = {
 };
 const PORTION = { less: '没吃饱', ok: '刚好', over: '吃撑了' };
 const PORTION_F = { less: 0.7, ok: 1, over: 1.3 };
-const DAY_MAX = 24;
+const DAY_MAX = 18;
 const WD = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
 
 const DEFAULT_SETTINGS = {
@@ -310,7 +310,29 @@ const DEFAULT_FOODS = [
   { id:'s9', name:'无糖酸奶',     cat:'snack', slots:['snack','late'], risk:1, tags:['dairy'] },
   { id:'s10', name:'美式咖啡（无糖）', cat:'snack', slots:['breakfast','snack','late'], risk:1, tags:[] },
   { id:'s11', name:'烤肠',        cat:'snack', slots:['snack','late'], risk:3, tags:['fried'] },
-  { id:'s12', name:'冰红茶（含糖饮料）', cat:'snack', slots:['snack','late'], risk:3, tags:['gi'] }
+  { id:'s12', name:'冰红茶（含糖饮料）', cat:'snack', slots:['snack','late'], risk:3, tags:['gi'] },
+  { id:'b14', name:'油条',        cat:'breakfast', slots:['breakfast'], risk:3, tags:['gi','fried'] },
+  { id:'b15', name:'豆腐脑（咸）', cat:'breakfast', slots:['breakfast','snack','late'], risk:1, tags:[] },
+  { id:'b16', name:'燕麦（无糖）', cat:'breakfast', slots:['breakfast'], risk:1, tags:[] },
+  { id:'m16', name:'酸辣粉',      cat:'main', slots:['lunch','dinner','late'], risk:3, tags:['gi','fried'] },
+  { id:'m17', name:'螺蛳粉',      cat:'main', slots:['lunch','dinner','late'], risk:3, tags:['gi','fried'] },
+  { id:'m18', name:'汉堡',        cat:'main', slots:['lunch','dinner','late'], risk:3, tags:['gi','fried'] },
+  { id:'m19', name:'披萨',        cat:'main', slots:['lunch','dinner','late'], risk:3, tags:['gi','fried','dairy'] },
+  { id:'m20', name:'寿司',        cat:'main', slots:['lunch','dinner'], risk:2, tags:['gi'] },
+  { id:'m21', name:'石锅拌饭',    cat:'main', slots:['lunch','dinner'], risk:2, tags:['gi'] },
+  { id:'m22', name:'清蒸鱼套餐',  cat:'main', slots:['lunch','dinner'], risk:1, tags:[] },
+  { id:'m23', name:'白切鸡饭',    cat:'main', slots:['lunch','dinner'], risk:1, tags:[] },
+  { id:'m24', name:'番茄炒蛋盖饭', cat:'main', slots:['lunch','dinner'], risk:2, tags:['gi'] },
+  { id:'m25', name:'麻婆豆腐饭',  cat:'main', slots:['lunch','dinner'], risk:2, tags:['gi'] },
+  { id:'m26', name:'牛肉汤面',    cat:'main', slots:['lunch','dinner','late'], risk:2, tags:['gi'] },
+  { id:'s13', name:'薯片',        cat:'snack', slots:['snack','late'], risk:3, tags:['gi','fried'] },
+  { id:'s14', name:'可乐',        cat:'snack', slots:['snack','late'], risk:3, tags:['gi'] },
+  { id:'s15', name:'果汁（瓶装）', cat:'snack', slots:['snack','late'], risk:3, tags:['gi'] },
+  { id:'s16', name:'冰淇淋',      cat:'snack', slots:['snack','late'], risk:3, tags:['dairy','gi'] },
+  { id:'s17', name:'蛋糕',        cat:'snack', slots:['snack','late'], risk:3, tags:['dairy','gi'] },
+  { id:'s18', name:'黄瓜/小番茄', cat:'snack', slots:['snack','late'], risk:1, tags:[] },
+  { id:'s19', name:'红枣（几颗）', cat:'snack', slots:['snack','late'], risk:1, tags:[] },
+  { id:'s20', name:'爆米花',      cat:'snack', slots:['snack','late'], risk:3, tags:['gi','fried'] }
 ];
 
 /* ---------------- 存储 ---------------- */
@@ -397,14 +419,14 @@ function resolveEntry(e) {
 
 /* 手填关键词估算：只做粗筛，用户可改 */
 const HEUR_RULES = [
-  { re: /奶茶|奶盖|芝士|奶油|拿铁|蛋糕|冰淇淋|雪糕|布丁|蛋挞/, tags: ['dairy', 'gi'], risk: 3 },
-  { re: /酸奶|牛奶|奶酪|乳酪/, tags: ['dairy'], risk: 2 },
-  { re: /薯片|辣条|方便面|泡面/, tags: ['gi', 'fried'], risk: 3 },
-  { re: /炸|油条|油饼|酥|薯条|鸡排|烤鸭|烤肉|干锅|红烧|爆炒|干煸|锅包|煎/, tags: ['fried'], risk: 3 },
-  { re: /火锅|麻辣|冒菜|烧烤|烤串|串串|小龙虾|香锅/, tags: ['fried'], risk: 3 },
-  { re: /饼干|曲奇|巧克力|糖|甜|可乐|雪碧|汽水|果汁|蜂蜜|果酱|派/, tags: ['gi'], risk: 3 },
-  { re: /炒饭|炒面|拌面|拉面|米线|河粉|粉丝|炒粉|年糕|汤圆|面包|馒头|白粥|粥|米饭|面条|饼|粽/, tags: ['gi'], risk: 2 },
-  { re: /水果|苹果|香蕉|蓝莓|草莓|橙|梨|黄瓜|番茄|生菜|沙拉|水煮|清蒸|白灼|鸡胸|鸡蛋|豆腐|豆浆|毛豆|玉米|红薯|西兰花|菠菜|青菜/, tags: [], risk: 1 }
+  { re: /奶茶|奶盖|芝士|奶油|拿铁|蛋糕|冰淇淋|雪糕|布丁|蛋挞|奶昔|乳酪/, tags: ['dairy', 'gi'], risk: 3 },
+  { re: /酸奶|牛奶|奶酪/, tags: ['dairy'], risk: 2 },
+  { re: /薯片|辣条|方便面|泡面|爆米花/, tags: ['gi', 'fried'], risk: 3 },
+  { re: /炸|油条|油饼|酥|薯条|鸡排|鸡米花|烤鸭|烤肉|干锅|红烧|爆炒|干煸|锅包|煎|油泼|炸串|香煎/, tags: ['fried'], risk: 3 },
+  { re: /火锅|麻辣|冒菜|烧烤|烤串|串串|小龙虾|香锅|酸辣粉|螺蛳粉/, tags: ['fried'], risk: 3 },
+  { re: /饼干|曲奇|巧克力|糖|甜|可乐|雪碧|汽水|果汁|蜂蜜|果酱|派|西米露|杨枝甘露|芋圆|糖水|冰红茶|红牛|脉动|功能饮料/, tags: ['gi'], risk: 3 },
+  { re: /炒饭|炒面|拌面|拉面|米线|河粉|粉丝|炒粉|年糕|汤圆|面包|馒头|白粥|粥|米饭|面条|饼|粽|乌冬|意面|挂面|白面|土豆泥|披萨|汉堡|寿司|石锅拌饭/, tags: ['gi'], risk: 2 },
+  { re: /水果|苹果|香蕉|蓝莓|草莓|橙|梨|黄瓜|番茄|生菜|沙拉|水煮|清蒸|白灼|白切|凉拌|鸡胸|鸡蛋|豆腐|豆浆|毛豆|玉米|红薯|西兰花|菠菜|青菜|燕麦|全麦|杂粮|藜麦|南瓜|木耳|海带|菌菇|蘑菇|冬瓜|萝卜|白菜|油麦菜|蒸|虾|鱼汤|牛肉汤/, tags: [], risk: 1 }
 ];
 function estimateFood(name) {
   const q = String(name || '').replace(/无糖|零糖|不加糖|少糖/g, '');
@@ -450,8 +472,8 @@ function dayScore(date) {
   return +s.toFixed(1);
 }
 function levelOf(score) {
-  if (score >= 16) return { key: 'high', label: '高', color: '#9E3F35', soft: '#FAE6E3' };
-  if (score >= 9)  return { key: 'mid',  label: '中', color: '#9A651F', soft: '#FBF0DF' };
+  if (score >= 12) return { key: 'high', label: '高', color: '#9E3F35', soft: '#FAE6E3' };
+  if (score >= 7)  return { key: 'mid',  label: '中', color: '#9A651F', soft: '#FBF0DF' };
   return { key: 'low', label: '低', color: '#356B4C', soft: '#E7F1E8' };
 }
 function todayMealCount(date) {
@@ -570,7 +592,7 @@ function weekPenalty(date, slot) {
     const f = resolveEntry(meals[s]);
     return !!f && foodBase(f) >= 5;
   });
-  return anyOver || anyVeryHigh || dayScore(prev) >= 16;
+  return anyOver || anyVeryHigh || dayScore(prev) >= 12;
 }
 function getRec(date, slot) {
   const log = state.logs[date];
@@ -872,15 +894,15 @@ function viewHistory() {
   }).join('');
 
   const withSkin = days.filter(d => d.data && d.skin);
-  const hi = withSkin.filter(d => d.score >= 16);
-  const lo = withSkin.filter(d => d.score <= 8);
+  const hi = withSkin.filter(d => d.score >= 12);
+  const lo = withSkin.filter(d => d.score <= 6);
   const avg = arr => arr.length ? (arr.reduce((s, d) => s + d.skin, 0) / arr.length) : 0;
 
   let insight = '记录还太少：先攒 7 天“负荷 + 痘痘分”，才看得出你自己的规律。';
   if (hi.length >= 2 && lo.length >= 2) {
     const ahi = avg(hi), alo = avg(lo);
     if (ahi > alo + 0.4) {
-      insight = '观察：负荷≥16 的那几天，痘痘评分平均 ' + ahi.toFixed(1) + '，低负荷日 ' + alo.toFixed(1) +
+      insight = '观察：负荷≥12 的那几天，痘痘评分平均 ' + ahi.toFixed(1) + '，低负荷日 ' + alo.toFixed(1) +
         '（样本 ' + hi.length + '/' + lo.length + ' 天）。高负荷确实更不友好，继续保持低负荷。';
     } else {
       insight = '观察：目前高低负荷日的痘痘评分差别不明显（' + ahi.toFixed(1) + ' vs ' + alo.toFixed(1) +
@@ -1193,13 +1215,25 @@ function customPreviewHTML(d) {
   const cur = dayScore(todayISO());
   const proj = +(cur + delta).toFixed(1);
   const lv = levelOf(proj);
+  /* 自动分析一句话 */
+  let analysis = '';
+  if (d.name.trim()) {
+    const parts = [];
+    if (d.tags.indexOf('gi') >= 0) parts.push('高糖/高GI');
+    if (d.tags.indexOf('fried') >= 0) parts.push('高油/油炸');
+    if (d.tags.indexOf('dairy') >= 0) parts.push('乳制品');
+    if (!parts.length && d.risk === 1) analysis = '✅ 分析：健康 · 低脂低GI';
+    else if (!parts.length) analysis = '⚠️ 没识别出特征，按中风险估算，可手动改';
+    else analysis = '🔍 分析：' + parts.join(' + ') + ' · ' + RISK[d.risk].label + '风险';
+  }
   let adv;
   if (!d.name.trim()) adv = '开始输入后自动估算；估得不准，直接改上面的风险和标签。';
   else if (lv.key === 'high') adv = '加入后进入高负荷：下一餐会自动降级，今晚建议不再加零食。';
   else if (lv.key === 'mid') adv = '还在可控范围：下一餐选健康自选菜，别再叠加饮料。';
   else adv = '很稳，可以放心记。';
   if (d.portion === 'over' && d.mode === 'meal') adv = '吃撑了：下一餐会自动减量并加蔬菜。' + adv;
-  return '<div class="proj ' + (lv.key === 'high' ? 'bad' : '') + '">这份约 +' + delta + ' 分 · 今天 ' + proj + ' 分（' + lv.label + '）</div>' +
+  return (analysis ? '<div class="hint" style="margin-bottom:4px">' + analysis + '</div>' : '') +
+    '<div class="proj ' + (lv.key === 'high' ? 'bad' : '') + '">这份约 +' + delta + ' 分 · 今天 ' + proj + ' 分（' + lv.label + '）</div>' +
     '<div class="hint">' + adv + '</div>';
 }
 function customSheet(slot, mode) {
@@ -1236,9 +1270,9 @@ function explainSheet() {
     '<div class="small" style="line-height:1.9">' +
     '<b>1. 风险分</b>：低 1 / 中 2 / 高 3。基于你给的饭食清单逐条判定。<br>' +
     '<b>2. 标签分</b>：高糖或高 GI +1，乳制品 +1，油炸或油多 +1。<br>' +
-    '<b>3. 份量系数</b>：没吃饱 ×0.7，刚好 ×1，吃撑 ×1.3。<br>' +
-    '<b>4. 自己填</b>：按关键词自动估风险和标签，确认前可以手动改，记录后才计分。<br><br>' +
-    '<b>日负荷</b>：全部相加。≤8 低，9-15 中，≥16 高（满分 24）。<br><br>' +
+    '<b>3. 份量系数</b>：1 份 = 常规大众份量（一碗饭/一杯/一小份）。没吃饱 ×0.7，刚好 ×1，吃撑 ×1.3。<br>' +
+    '<b>4. 自己填</b>：按关键词自动分析（高 GI / 高油 / 高糖 / 乳制品 / 健康），确认前可手动改，记录后才计分。<br><br>' +
+    '<b>日负荷</b>：全部相加。≤6 低，7-11 中，≥12 高（圆环满分 18）。<br><br>' +
     '例：蛋炒饭（高 3 + 高糖GI 1 + 油炸 1 = 5 分），吃撑后 6.5 分。<br><br>' +
     '这套规则是可解释的粗筛，不是医学判断；它只负责帮你把“高风险 + 高频”降下来。' +
     '</div><div class="sheet-foot"><button class="btn primary" data-act="closesheet">知道了</button></div>');
