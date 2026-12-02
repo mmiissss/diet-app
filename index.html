@@ -29,7 +29,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* 顶部 */
 .bear{flex:0 0 auto;filter:drop-shadow(0 6px 12px rgba(200,155,110,.3));animation:bob 3.4s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes bounce{
+  0%{transform:translateY(0) scale(1)}
+  25%{transform:translateY(-10px) scale(1.08)}
+  50%{transform:translateY(0) scale(.95)}
+  75%{transform:translateY(-5px) scale(1.04)}
+  100%{transform:translateY(0) scale(1)}
+}
+.bear.bounce{animation:bounce .65s ease-out}
 @media (prefers-reduced-motion: reduce){.bear{animation:none}}
+/* 爪印标记：餐卡左上角 */
+.card{position:relative}
+.paw-mark{position:absolute;top:8px;left:10px;opacity:.55;pointer-events:none}
 .hero{padding:6px 2px 16px}
 .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .hero h1{font-size:23px;letter-spacing:-.01em;margin-top:2px}
@@ -145,7 +156,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cal-cell{aspect-ratio:1;border:1px solid #F6EDDF;background:#FFFDF8;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;font-size:12px;color:#9A8768}
 .cal-cell.blank{border:0;background:transparent}
 .cal-cell.has{font-weight:600;border-color:transparent}
-.cal-cell.today{box-shadow:0 0 0 2px #3F7A57 inset}
+.cal-cell.today{box-shadow:0 0 0 2px #B07D4F inset;padding-top:16px;position:relative}
+.cal-cell.today .paw{position:absolute;top:2px;left:3px;opacity:.6}
 .cal-cell .cs{font-size:9.5px;opacity:.85;line-height:1}
 .g3{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .stat{background:#FBF4E8;border-radius:11px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
@@ -468,6 +480,13 @@ function resolveEntry(e) {
   if (e.custom) return { name: e.custom.name, risk: e.custom.risk || 2, tags: e.custom.tags || [], grp: e.custom.grp || [], custom: true };
   return foodById(e.foodId) || null;
 }
+// 一餐可能选多样：主项 + items 额外项，skip/null 返回空数组
+function mealAllEntries(m) {
+  if (!m || m.skip) return [];
+  const arr = [{ foodId: m.foodId, portion: m.portion, custom: m.custom }];
+  if (m.items) m.items.forEach(it => arr.push(it));
+  return arr;
+}
 
 /* 手填关键词估算：按《中国居民膳食指南》粗分类，用户可改 */
 const HEUR_RULES = [
@@ -522,17 +541,69 @@ function dayScore(date) {
   let s = 0;
   if (d.meals) {
     Object.keys(d.meals).forEach(k => {
-      const m = d.meals[k];
-      if (m && (m.foodId || m.custom)) s += itemScore(resolveEntry(m), m.portion);
+      mealAllEntries(d.meals[k]).forEach(it => {
+        s += itemScore(resolveEntry(it), it.portion);
+      });
     });
   }
   (d.extras || []).forEach(x => { s += itemScore(resolveEntry(x), x.portion); });
   return +s.toFixed(1);
 }
 function levelOf(score) {
-  if (score >= 12) return { key: 'high', label: '偏高', color: '#9E3F35', soft: '#FAE6E3' };
-  if (score >= 7)  return { key: 'mid',  label: '良好', color: '#9A651F', soft: '#FBF0DF' };
-  return { key: 'low', label: '优秀', color: '#356B4C', soft: '#E7F1E8' };
+  if (score >= 12) return { key: 'high', label: '偏高', color: '#B56563', soft: '#F9E3DF' };
+  if (score >= 7)  return { key: 'mid',  label: '良好', color: '#B07D4F', soft: '#FBF0DF' };
+  return { key: 'low', label: '优秀', color: '#5C8B6F', soft: '#ECF4EE' };
+}
+// 吃对了给表扬，等级越高（扣分越低）表扬越甜
+function praise(lvKey, slotLabel) {
+  const lowQuips = [
+    ' 小熊竖起大拇指 👍',
+    ' 干得漂亮！',
+    ' 吃得好，也吃得稳 🐻',
+    ' 继续保持这份节奏～',
+    ' 健康第一名就是你！',
+    ' 这餐选得太对了 👏',
+    ' 今天你是膳食小能手～',
+    ' 一口吃得对，一整天轻盈！'
+  ];
+  const midQuips = [
+    ' 还不错～下餐多补点蔬菜吧',
+    ' 保持住，别放松呀',
+    ' 七分稳，再差一点点就优秀了',
+    ' 好的开始，后面继续加油'
+  ];
+  const highQuips = [
+    ' 分高了，下一餐别碰限制级哦',
+    ' 小熊皱起眉头，但不怪你 🐻',
+    ' 吃得有点猛，下餐收一收'
+  ];
+  const pool = lvKey === 'low' ? lowQuips : (lvKey === 'mid' ? midQuips : highQuips);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+// 今日视图里圆环下方的鼓励条（只有有记录才显示）
+function praiseBanner(date) {
+  if (!hasData(date)) return '';
+  const score = dayScore(date);
+  const lv = levelOf(score);
+  if (lv.key === 'low') {
+    const pool = [
+      '🐻 今天吃得健康又均衡，小熊给你比心 ❤️',
+      '🐻 分数稳稳的，身体会谢你～',
+      '🐻 优秀！照这个节奏过一天 🌟',
+      '🐻 膳食宝塔今天差不多踩满啦，棒！'
+    ];
+    return '<div style="margin-top:12px;padding:10px 14px;background:' + lv.soft + ';border-radius:14px;color:' + lv.color + ';font-size:13px;line-height:1.5">' + pool[Math.floor(Math.random() * pool.length)] + '</div>';
+  }
+  if (lv.key === 'mid') {
+    const pool = [
+      '🐻 还不错哦，下一餐多要份蔬菜就更好了～',
+      '🐻 保持住！今天还差一点点就优秀了 💪',
+      '🐻 节奏正常，饮料可以换成无糖的'
+    ];
+    return '<div style="margin-top:12px;padding:10px 14px;background:' + lv.soft + ';border-radius:14px;color:' + lv.color + ';font-size:13px;line-height:1.5">' + pool[Math.floor(Math.random() * pool.length)] + '</div>';
+  }
+  // high: 偏高时不给表扬，只给温和提醒（已经有 adj 调整卡了）
+  return '';
 }
 function todayMealCount(date) {
   const d = state.logs[date];
@@ -615,7 +686,10 @@ function planDay(date) {
 function lightPick(date, slot) {
   const used = new Set();
   const meals = (state.logs[date] || {}).meals || {};
-  ['breakfast', 'lunch', 'dinner'].forEach(s => { if (s !== slot && meals[s] && meals[s].foodId) used.add(meals[s].foodId); });
+  ['breakfast', 'lunch', 'dinner'].forEach(s => {
+    if (s === slot) return;
+    mealAllEntries(meals[s]).forEach(it => { if (it.foodId) used.add(it.foodId); });
+  });
   const cands = state.foods.filter(f => f.slots.indexOf(slot) >= 0).sort((a, b) => foodBase(a) - foodBase(b));
   if (!cands.length) return null;
   // 优先“推荐级且今天没吃过”；宁可与另一餐重复推荐级菜，也不退回到限制级
@@ -635,10 +709,13 @@ function weekPenalty(date, slot) {
   const log = state.logs[prev];
   if (!log) return false;
   const meals = log.meals || {};
-  const anyOver = ['breakfast', 'lunch', 'dinner'].some(s => meals[s] && meals[s].portion === 'over');
-  const anyVeryHigh = ['breakfast', 'lunch', 'dinner'].some(s => {
-    const f = resolveEntry(meals[s]);
-    return !!f && foodBase(f) >= 5;
+  let anyOver = false, anyVeryHigh = false;
+  ['breakfast', 'lunch', 'dinner'].forEach(s => {
+    mealAllEntries(meals[s]).forEach(it => {
+      if (it.portion === 'over') anyOver = true;
+      const f = resolveEntry(it);
+      if (f && foodBase(f) >= 5) anyVeryHigh = true;
+    });
   });
   return anyOver || anyVeryHigh || dayScore(prev) >= 12;
 }
@@ -662,14 +739,14 @@ function computeAdj(date) {
   const log = state.logs[date];
   if (!log || !log.meals) return null;
   const order = ['breakfast', 'lunch', 'dinner'];
-  const overs = order.filter(s => log.meals[s] && log.meals[s].portion === 'over');
+  const overs = order.filter(s => mealAllEntries(log.meals[s]).some(it => it.portion === 'over'));
   if (!overs.length) return null;
   const last = overs[overs.length - 1];
   const idx = order.indexOf(last);
 
   let target = null;
   for (let i = idx + 1; i < 3; i++) {
-    if (!log.meals[order[i]]) { target = order[i]; break; }
+    if (!log.meals[order[i]] || mealAllEntries(log.meals[order[i]]).length === 0) { target = order[i]; break; }
   }
   const tag = overs.length >= 2 ? '连续两餐吃撑了' : SLOTS[last].label + '吃撑了';
   if (!target) return { slot: null, tag: tag, nextDay: true };
@@ -738,10 +815,11 @@ function chipsHTML(f) {
 function mealCard(date, slot) {
   const log = state.logs[date] || {};
   const rec = log.meals && log.meals[slot];
+  const pawMark = '<span class="paw-mark">' + pawSVG(18) + '</span>';
 
   if (rec) {
     if (rec.skip) {
-      return '<section class="card done"><div class="done-head"><div>' +
+      return '<section class="card done">' + pawMark + '<div class="done-head"><div>' +
         '<div class="slot">' + SLOTS[slot].label + '</div>' +
         '<div class="done-title">没吃</div>' +
         '<div class="done-meta">已记录 · 不计分</div></div>' +
@@ -749,22 +827,34 @@ function mealCard(date, slot) {
         (slot === 'breakfast' ? '<div class="hint">跳过早餐容易午餐吃撑，午餐优先选健康自选菜。</div>' : '') +
         '</section>';
     }
-    const f = resolveEntry(rec);
-    return '<section class="card done"><div class="done-head"><div>' +
+    const mainEntry = { foodId: rec.foodId, portion: rec.portion, custom: rec.custom };
+    const f = resolveEntry(mainEntry);
+    const extras = (rec.items || []);
+    const extraNames = extras.map(it => { const fe = resolveEntry(it); return fe ? esc(fe.name) : '已删除'; });
+    const totalScore = mealAllEntries(rec).reduce((s, it) => s + itemScore(resolveEntry(it), it.portion), 0);
+    const allChips = mealAllEntries(rec).reduce((h, it) => {
+      const fe = resolveEntry(it);
+      if (!fe) return h;
+      h += '<span class="chip ' + RISK[fe.risk].cls + '">' + RISK[fe.risk].label + '</span>';
+      (fe.tags || []).forEach(t => { if (TAGS[t]) h += '<span class="chip">' + TAGS[t].label + '</span>'; });
+      return h;
+    }, '');
+    return '<section class="card done">' + pawMark + '<div class="done-head"><div>' +
       '<div class="slot">' + SLOTS[slot].label + '</div>' +
-      '<div class="done-title">' + esc(f ? f.name : '已删除食物') + (f && f.custom ? '<span class="tagadj">手填</span>' : '') + '</div>' +
-      '<div class="done-meta">' + PORTION[rec.portion] + ' · 已记录</div></div>' +
-      '<div style="text-align:right"><div class="done-score">+' + itemScore(f, rec.portion) + ' 分</div>' +
+      '<div class="done-title">' + esc(f ? f.name : '已删除食物') + (f && f.custom ? '<span class="tagadj">手填</span>' : '') +
+      (extraNames.length ? ' <span class="muted" style="font-weight:400">+ ' + extraNames.length + ' 样</span>' : '') + '</div>' +
+      '<div class="done-meta">' + PORTION[rec.portion] + (extraNames.length ? ' · 另有 ' + extraNames.join('、') : '') + '</div></div>' +
+      '<div style="text-align:right"><div class="done-score">+' + (+totalScore.toFixed(1)) + ' 分</div>' +
       '<button class="link" data-act="logmeal" data-date="' + date + '" data-slot="' + slot + '">改</button> ' +
       '<button class="link" data-act="clear" data-slot="' + slot + '">撤销</button></div>' +
-      '</div>' + (f ? '<div class="chips">' + chipsHTML(f) + '</div>' : '') +
+      '</div>' + (allChips ? '<div class="chips">' + allChips + '</div>' : '') +
       '</section>';
   }
 
   const r = getRec(date, slot);
   const f = r.food;
   if (!f) {
-    return '<section class="card"><div class="meal-head"><div><span class="slot">' + SLOTS[slot].label +
+    return '<section class="card">' + pawMark + '<div class="meal-head"><div><span class="slot">' + SLOTS[slot].label +
       '</span><h3>还没安排</h3></div><button class="ghost" data-act="swap" data-slot="' + slot + '">选一个</button></div>' +
       '<div class="hint">食物库里没有可用选项，去设置里加一道吧。</div></section>';
   }
@@ -781,7 +871,7 @@ function mealCard(date, slot) {
         ? '上一餐没吃饱：这一餐正常吃，可以加一份鸡蛋或蔬菜，别用零食补。'
         : (slot === 'breakfast' ? '来不及就点“没吃”。建议再配个水煮蛋或无糖豆浆，可在下面的加餐里补记。' : '')));
 
-  return '<section class="card meal">' +
+  return '<section class="card meal">' + pawMark +
     '<div class="meal-head"><div><span class="slot">' + SLOTS[slot].label + '</span>' +
     '<h3 style="font-size:15px;color:#9A8768;font-weight:500">建议 · ' + esc(f.name) + badge + '</h3></div>' +
     '<button class="ghost" data-act="swap" data-slot="' + slot + '">换个建议</button></div>' +
@@ -835,7 +925,9 @@ function groupsOf(date) {
   const g = { grain: 0, veg: 0, fruit: 0, protein: 0, dairy: 0, soy: 0 };
   const d = state.logs[date] || {};
   const push = f => { if (!f) return; (f.grp || []).forEach(k => { if (g[k] !== undefined) g[k]++; }); };
-  if (d.meals) Object.keys(d.meals).forEach(k => { const m = d.meals[k]; if (m && !m.skip) push(resolveEntry(m)); });
+  if (d.meals) Object.keys(d.meals).forEach(k => {
+    mealAllEntries(d.meals[k]).forEach(it => push(resolveEntry(it)));
+  });
   (d.extras || []).forEach(x => push(resolveEntry(x)));
   return g;
 }
@@ -895,6 +987,28 @@ function bearSVG(mood, size) {
     '<circle cx="40" cy="49" r="2.5" fill="#4A3728"/>' + mouth +
     '</svg>';
 }
+/* 爪印：用于餐卡左上角、月历今天标记 */
+function pawSVG(size, color) {
+  const s = size || 22;
+  const c = color || '#C89B6E';
+  return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 40 40" aria-hidden="true">' +
+    /* 4 个上方小垫 */
+    '<ellipse cx="10" cy="12" rx="4" ry="5" fill="' + c + '" transform="rotate(-20 10 12)"/>' +
+    '<ellipse cx="20" cy="8" rx="4" ry="5" fill="' + c + '"/>' +
+    '<ellipse cx="30" cy="12" rx="4" ry="5" fill="' + c + '" transform="rotate(20 30 12)"/>' +
+    '<ellipse cx="15" cy="16" rx="3.2" ry="4" fill="' + c + '"/>' +
+    /* 下方大掌垫 */
+    '<ellipse cx="20" cy="27" rx="11" ry="8" fill="' + c + '"/>' +
+    '</svg>';
+}
+/* 小熊蹦一下动画 */
+function bounceBear() {
+  const el = document.querySelector('.bear');
+  if (!el) return;
+  el.classList.remove('bounce');
+  void el.offsetWidth; // 触发重绘重置动画
+  el.classList.add('bounce');
+}
 
 function viewToday() {
   const date = todayISO();
@@ -919,6 +1033,7 @@ function viewToday() {
     (todayMealCount(date) < 3 ? '<span class="muted" style="font-weight:400"> · 未记全</span>' : '') + '</div>' +
     '<p>' + dayAdvice(score, lv) + '</p>' +
     '<div class="mini">已记录 ' + todayMealCount(date) + '/3 餐 · 加餐 ' + extras.length + ' 次 · 现在：' + SLOTS[now].label + '</div>' +
+    praiseBanner(date) +
     '</div></div></header>' +
     tip + installCardHTML() + adjCard(date) +
     mealCard(date, 'breakfast') +
@@ -1004,6 +1119,7 @@ function viewHistory() {
     cells += '<button class="cal-cell' + (data ? ' has' : '') + (iso === today ? ' today' : '') + '"' +
       (data ? ' style="background:' + lv.soft + ';color:' + lv.color + '"' : '') +
       ' data-act="dayedit" data-date="' + iso + '">' +
+      (iso === today ? '<span class="paw">' + pawSVG(14, '#B07D4F') + '</span>' : '') +
       '<span class="cd">' + d + '</span>' +
       (data ? '<span class="cs">' + s + '</span>' : '') + '</button>';
   }
@@ -1181,11 +1297,15 @@ function swapSheet(date, slot) {
 function logSheet(date, slot) {
   const rec = ((state.logs[date] || {}).meals || {})[slot];
   const day = planDay(date);
-  ui.logDraft = {
-    date: date, slot: slot,
-    foodId: (rec && rec.foodId) ? rec.foodId : (day[slot] || null),
-    portion: (rec && rec.portion) || 'ok'
-  };
+  // 已有记录就把主项+items 全载入 picks；新记录默认一个空 pick
+  let picks = [];
+  if (rec && !rec.skip) {
+    picks.push({ foodId: rec.foodId, portion: rec.portion, custom: rec.custom || null });
+    (rec.items || []).forEach(it => picks.push({ foodId: it.foodId, portion: it.portion }));
+  } else {
+    picks.push({ foodId: day[slot] || null, portion: 'ok' });
+  }
+  ui.logDraft = { date: date, slot: slot, picks: picks };
   renderLogSheet();
 }
 function renderLogSheet() {
@@ -1194,34 +1314,62 @@ function renderLogSheet() {
   const pool = state.foods.filter(f => f.slots.indexOf(d.slot) >= 0).slice()
     .sort((a, b) => foodBase(a) - foodBase(b));
   const day = planDay(d.date);
-  const list = pool.map(f =>
-    '<button class="pick ' + (f.id === d.foodId ? 'sel' : '') + '" data-act="logpick" data-id="' + f.id + '">' +
-    '<span class="nm">' + esc(f.name) + (f.id === day[d.slot] ? ' <span class="muted">建议</span>' : '') + '</span>' +
+  // 构建已选 foodId → pick index 的映射
+  const pickedIdx = {};
+  d.picks.forEach((p, i) => { if (p.foodId) pickedIdx[p.foodId] = i; });
+  const list = pool.map(f => {
+    const isSel = pickedIdx[f.id] !== undefined;
+    const isMain = pickedIdx[f.id] === 0;
+    return '<button class="pick ' + (isSel ? 'sel' : '') + '" data-act="logpick" data-id="' + f.id + '">' +
+    '<span class="box">' + (isSel ? (isMain ? '★' : '✓') : '') + '</span>' +
+    '<span class="nm">' + esc(f.name) +
+      (f.id === day[d.slot] ? ' <span class="muted">建议</span>' : '') +
+      (isMain ? ' <span class="muted" style="font-size:11px">主</span>' : '') + '</span>' +
     '<span class="sc">+' + foodBase(f) + '</span>' +
-    '<span class="chip ' + RISK[f.risk].cls + '">' + RISK[f.risk].label + '</span></button>'
-  ).join('') || '<div class="empty">这个时段的食物库是空的</div>';
-  const f = foodById(d.foodId);
-  const delta = itemScore(f, d.portion);
-  const after = +(dayScore(d.date) + delta).toFixed(1);
-  const lv = levelOf(after);
-  let tip = '';
-  if (f && f.risk >= 3) {
-    tip = treatUsed(weekStart(d.date))
-      ? '<div class="hint warn">限制级食物：本周放纵名额已用完，仍然可以记录。</div>'
-      : '<div class="hint warn">这是限制级食物：保存后会占用本周 1 次「放纵餐」名额。</div>';
+    '<span class="chip ' + RISK[f.risk].cls + '">' + RISK[f.risk].label + '</span></button>';
+  }).join('') || '<div class="empty">这个时段的食物库是空的</div>';
+
+  // 已选列表 + 每项份量
+  let picksRow = '';
+  const picksWithFood = d.picks.filter(p => p.foodId);
+  if (picksWithFood.length) {
+    const delta = picksWithFood.reduce((s, p) => s + itemScore(foodById(p.foodId), p.portion), 0);
+    const limitPicks = picksWithFood.filter(p => (foodById(p.foodId) || {}).risk >= 3);
+    picksRow = '<div class="field" style="margin-top:10px"><span>已选 ' + picksWithFood.length + ' 样（首样为主）</span>' +
+      '<div style="margin-top:6px">' + picksWithFood.map((p, i) => {
+        const f = foodById(p.foodId);
+        const removeBtn = '<button class="link" style="margin-left:6px" data-act="logremove" data-idx="' + i + '">移除</button>';
+        return '<div style="display:flex;align-items:center;gap:6px;padding:4px 0">' +
+          '<span style="flex:1;min-width:0">' + (i === 0 ? '<b>' : '') + esc(f ? f.name : '已删除') + (i === 0 ? '</b> ' : ' ') +
+          (f ? '<span class="chip ' + RISK[f.risk].cls + '" style="font-size:10px;padding:1px 6px">' + RISK[f.risk].label + '</span>' : '') + '</span>' +
+          '<span class="chiprow" style="gap:4px">' +
+            Object.keys(PORTION).map(pn =>
+              '<button class="chipbtn ' + (p.portion === pn ? 'on' : '') + '" style="font-size:11px;padding:2px 8px" data-act="logitemportion" data-idx="' + i + '" data-value="' + pn + '">' + PORTION[pn] + '</button>').join('') +
+          '</span>' +
+          removeBtn +
+        '</div>';
+      }).join('') + '</div>' +
+      '<div class="hint">本餐约 +' + (+delta.toFixed(1)) + ' 分</div>' +
+      (limitPicks.length
+        ? (treatUsed(weekStart(d.date))
+            ? '<div class="hint warn">有 ' + limitPicks.length + ' 样限制级食物 · 本周放纵名额已用完</div>'
+            : '<div class="hint warn">有 ' + limitPicks.length + ' 样限制级食物 · 保存后占用本周放纵餐名额</div>')
+        : '');
   }
+
+  const totalDelta = picksWithFood.reduce((s, p) => s + itemScore(foodById(p.foodId), p.portion), 0);
+  const after = +(dayScore(d.date) + totalDelta).toFixed(1);
+  const lv = levelOf(after);
+
   openSheet('<h2>记录 · ' + SLOTS[d.slot].label + '</h2>' +
-    '<div class="sub">' + mdOf(d.date) + ' ' + wdOf(d.date) + ' · 选你实际吃的</div>' +
+    '<div class="sub">' + mdOf(d.date) + ' ' + wdOf(d.date) + ' · 可多选，首样为主食</div>' +
     '<div class="picklist" style="max-height:36vh;overflow:auto">' + list + '</div>' +
-    '<div class="field" style="margin-top:14px"><span>份量</span><div class="chiprow">' +
-      Object.keys(PORTION).map(p =>
-        '<button class="chipbtn ' + (d.portion === p ? 'on' : '') + '" data-act="logportion" data-value="' + p + '">' + PORTION[p] + '</button>').join('') +
-    '</div></div>' +
-    '<div class="hint">这份约 +' + delta + ' 分 · 今天将 ' + after + ' 分（' + lv.label + '）</div>' +
-    tip +
+    picksRow +
+    '<div class="hint" style="margin-top:8px">今天将 ' + after + ' 分（' + lv.label + '）</div>' +
     '<div class="sheet-foot"><div style="display:flex;gap:8px;margin-bottom:8px">' +
       '<button class="btn" data-act="custom" data-slot="' + d.slot + '" data-mode="meal">列表里没有，自己填</button>' +
-    '</div><button class="btn primary" data-act="logsave">保存</button></div>');
+    '</div><button class="btn primary" ' + (picksWithFood.length ? '' : 'disabled style="opacity:.45"') +
+      ' data-act="logsave" data-date="' + d.date + '">保存</button></div>');
 }
 
 /* 放纵餐：每周 1 次，安排到本周某天的午/晚餐 */
@@ -1282,12 +1430,19 @@ function daySheet(date) {
     let head;
     if (m && m.skip) head = '<span class="muted">这餐没吃</span>';
     else if (m) {
-      const f = resolveEntry(m);
-      head = f ? '<b>' + esc(f.name) + '</b> <span class="muted">+' + itemScore(f, m.portion) + ' 分</span>'
-               : '<span class="muted">（食物已删除）</span>';
+      const entries = mealAllEntries(m);
+      const totalScore = entries.reduce((s, it) => s + itemScore(resolveEntry(it), it.portion), 0);
+      const names = entries.map((it, i) => {
+        const fe = resolveEntry(it);
+        if (!fe) return '（已删除）';
+        const isMain = i === 0;
+        return (isMain ? '<b>' : '') + esc(fe.name) + (isMain ? '</b>' : '') +
+          (entries.length > 1 ? ' <span class="muted">· ' + PORTION[it.portion] + '</span>' : '');
+      });
+      head = names.join('，') + ' <span class="muted">+' + (+totalScore.toFixed(1)) + ' 分</span>';
     } else head = '<span class="muted">未记</span>';
     const actions =
-      '<button class="ghost" data-act="picklog" data-date="' + date + '" data-slot="' + slot + '">' + (m ? '换' : '记') + '</button>' +
+      '<button class="ghost" data-act="logmeal" data-date="' + date + '" data-slot="' + slot + '">' + (m ? '改' : '记') + '</button>' +
       (m ? '<button class="ghost" data-act="clearslot" data-date="' + date + '" data-slot="' + slot + '">清除</button>' : '');
     const portionChips = (m && !m.skip)
       ? '<div class="chiprow" style="margin-top:8px">' +
@@ -1493,6 +1648,8 @@ function recordMeal(date, slot, portion, foodId) {
     msg += '。下一餐可以正常吃，别用零食补。';
   } else if (lv.key === 'high') {
     msg += '。已经偏高，下一餐只选推荐级。';
+  } else {
+    msg += praise(lv.key, slot);
   }
   toast(msg);
 }
@@ -1535,24 +1692,63 @@ function handle(act, ds) {
     case 'logmeal':
       logSheet(ds.date || today, ds.slot);
       break;
-    case 'logpick':
-      if (ui.logDraft) { ui.logDraft.foodId = ds.id; renderLogSheet(); }
+    case 'logpick': {
+      if (!ui.logDraft) break;
+      const picks = ui.logDraft.picks;
+      const idx = picks.findIndex(p => p.foodId === ds.id);
+      if (idx >= 0) {
+        // 移除，但至少留一个空 pick 占位
+        picks.splice(idx, 1);
+        if (!picks.length) picks.push({ foodId: null, portion: 'ok' });
+      } else {
+        // 找到第一个 foodId 为空的 pick 替换，否则 push
+        const emptyIdx = picks.findIndex(p => !p.foodId);
+        if (emptyIdx >= 0) picks[emptyIdx] = { foodId: ds.id, portion: 'ok' };
+        else picks.push({ foodId: ds.id, portion: 'ok' });
+      }
+      renderLogSheet();
       break;
-    case 'logportion':
-      if (ui.logDraft) { ui.logDraft.portion = ds.value; renderLogSheet(); }
+    }
+    case 'logitemportion':
+      if (ui.logDraft && ui.logDraft.picks[ds.idx]) { ui.logDraft.picks[ds.idx].portion = ds.value; renderLogSheet(); }
       break;
+    case 'logremove': {
+      if (!ui.logDraft) break;
+      const idx = Number(ds.idx);
+      ui.logDraft.picks.splice(idx, 1);
+      if (!ui.logDraft.picks.length) ui.logDraft.picks.push({ foodId: null, portion: 'ok' });
+      renderLogSheet();
+      break;
+    }
+    case 'logportion': break; // 旧接口已废弃（每项单独份量）
     case 'logsave': {
       const d = ui.logDraft;
-      if (!d || !d.foodId) { toast('先选一样吃的'); return; }
-      const f = foodById(d.foodId);
-      recordMeal(d.date, d.slot, d.portion, d.foodId);
-      if (f && f.risk >= 3 && d.date === today) {
+      if (!d) break;
+      const filled = d.picks.filter(p => p.foodId);
+      if (!filled.length) { toast('先选一样吃的'); return; }
+      const main = filled[0];
+      const rest = filled.slice(1).map(p => ({ foodId: p.foodId, portion: p.portion }));
+      const log = state.logs[d.date] || (state.logs[d.date] = { meals: {}, extras: [] });
+      log.meals = log.meals || {};
+      log.extras = log.extras || [];
+      log.meals[d.slot] = { foodId: main.foodId, portion: main.portion, items: rest, ts: Date.now() };
+      // 放纵餐占用：本餐任一食物 risk >= 3 就占用（简化处理）
+      const hasLimit = filled.some(p => (foodById(p.foodId) || {}).risk >= 3);
+      if (hasLimit && d.date === today) {
         const ws = weekStart(d.date);
         state.treats = state.treats || {};
         state.treats[ws] = true;
-        save();
       }
-      closeSheet(); render(true);
+      save();
+      const allEntries = mealAllEntries(log.meals[d.slot]);
+      const totalDelta = allEntries.reduce((s, it) => s + itemScore(resolveEntry(it), it.portion), 0);
+      const after = dayScore(d.date);
+      const lv = levelOf(after);
+      const slotLabel = SLOTS[d.slot].label;
+      let msg = slotLabel + ' +' + (+totalDelta.toFixed(1)) + ' 分 · 今天 ' + after + ' 分（' + lv.label + '）';
+      msg += praise(lv.key, slotLabel);
+      toast(msg);
+      closeSheet(); bounceBear(); render(true);
       break;
     }
     case 'treat':
@@ -1665,9 +1861,13 @@ function handle(act, ds) {
       }
       save(); closeSheet();
       const after = dayScore(today);
+      const lv = levelOf(after);
       const delta = itemScore(custom, d.portion);
-      toast('已记录 ' + name + ' +' + delta + ' 分 · 今天 ' + after + ' 分（' + levelOf(after).label + '）' +
-        (d.portion === 'over' ? '。下一餐会自动减量。' : ''));
+      let toastMsg = '已记录 ' + name + ' +' + delta + ' 分 · 今天 ' + after + ' 分（' + lv.label + '）' +
+        (d.portion === 'over' ? '。下一餐会自动减量。' : '');
+      if (d.portion !== 'over' && lv.key !== 'high') toastMsg += praise(lv.key, d.slot);
+      toast(toastMsg);
+      bounceBear();
       render(true);
       break;
     }
@@ -1748,11 +1948,15 @@ function handle(act, ds) {
       save();
       const delta = ids.reduce((s, id) => s + itemScore(foodById(id), ui.snackPortion), 0);
       const after = dayScore(date);
-      toast('加餐 +' + (+delta.toFixed(1)) + ' 分 · ' + (date === today ? '今天' : mdOf(date)) + ' ' + after + ' 分（' + levelOf(after).label + '）' +
-        (after >= 12 ? '。下一餐按建议减量。' : ''));
+      const lv = levelOf(after);
+      let snackMsg = '加餐 +' + (+delta.toFixed(1)) + ' 分 · ' + (date === today ? '今天' : mdOf(date)) + ' ' + after + ' 分（' + lv.label + '）';
+      if (after >= 12) snackMsg += '。下一餐按建议减量。';
+      else if (lv.key !== 'high') snackMsg += praise(lv.key, ds.slot || 'snack');
+      toast(snackMsg);
       ui.snackDate = today;
       if (date === today) closeSheet();
       else daySheet(date);
+      if (date === today) bounceBear();
       render(true);
       break;
     }

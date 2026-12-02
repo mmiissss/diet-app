@@ -1,7 +1,8 @@
 {
-  "name": "饮食管家 · 痘痘版",
-  "short_name": "饮食管家",
-  "description": "一日三餐与加餐的致痘风险记录和自动调整",
+  "id": "./",
+  "name": "饮食管家 · 健康版",
+  "short_name": "饮食健康",
+  "description": "按《中国居民膳食指南》记录一日三餐与加餐，给出膳食结构提示",
   "lang": "zh-CN",
   "start_url": "./index.html",
   "scope": "./",
