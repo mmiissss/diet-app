@@ -411,6 +411,7 @@ const DEFAULT_FOODS = [
   { id:'d2', name:'拿铁（加糖/风味）', cat:'snack', slots:['breakfast','snack','late'], risk:3, tags:['sugar'], grp:['dairy'] },
   { id:'d3', name:'生椰拿铁',       cat:'snack', slots:['breakfast','snack','late'], risk:3, tags:['sugar'], grp:[] },
   { id:'d4', name:'速溶三合一咖啡', cat:'snack', slots:['breakfast','snack','late'], risk:3, tags:['sugar'], grp:[] },
+  { id:'d15', name:'美式咖啡（加糖/糖浆）', cat:'snack', slots:['breakfast','snack','late'], risk:2, tags:['sugar'], grp:[] },
   { id:'d5', name:'纯茶（绿茶/乌龙/红茶）', cat:'snack', slots:['breakfast','snack','late'], risk:1, tags:[], grp:[], free:true },
   { id:'d6', name:'无糖气泡水/苏打水', cat:'snack', slots:['breakfast','snack','late'], risk:1, tags:[], grp:[], free:true },
   { id:'d7', name:'零度可乐/无糖汽水', cat:'snack', slots:['snack','late'], risk:2, tags:[], grp:[] },
@@ -560,7 +561,11 @@ function estimateFood(name) {
     (r.tags || []).forEach(t => { if (tags.indexOf(t) < 0) tags.push(t); });
     (r.grp || []).forEach(g => { if (grp.indexOf(g) < 0) grp.push(g); });
   });
-  if (!risk) return { risk: 2, tags: [], grp: [], hit: false };
+  if (!risk) {
+    /* 泛称“咖啡”按适量算；美式/黑咖啡已在规则里判为推荐，不会走到这里 */
+    if (/咖啡|卡布奇诺|澳白|摩卡/.test(q)) return { risk: 2, tags: [], grp: [], hit: true };
+    return { risk: 2, tags: [], grp: [], hit: false };
+  }
   /* 明确写了无糖/少糖：去掉添加糖扣分，限制级降为适量级 */
   if (noSugar) {
     const i = tags.indexOf('sugar');
@@ -902,6 +907,7 @@ function mealCard(date, slot) {
       '<div class="done-meta">' + PORTION[rec.portion] + (extraNames.length ? ' · 另有 ' + extraNames.join('、') : '') + '</div></div>' +
       '<div style="text-align:right"><div class="done-score">+' + (+totalScore.toFixed(1)) + ' 分</div>' +
       '<button class="link" data-act="logmeal" data-date="' + date + '" data-slot="' + slot + '">改</button> ' +
+      '<button class="link" data-act="logmeal" data-date="' + date + '" data-slot="' + slot + '" data-mode="add">加</button> ' +
       '<button class="link" data-act="clear" data-slot="' + slot + '">撤销</button></div>' +
       '</div>' + (allChips ? '<div class="chips">' + allChips + '</div>' : '') +
       '</section>';
@@ -1350,17 +1356,17 @@ function swapSheet(date, slot) {
 }
 
 /* 记录一餐：从下拉选真实吃的 + 份量 */
-function logSheet(date, slot) {
+function logSheet(date, slot, mode) {
   const rec = ((state.logs[date] || {}).meals || {})[slot];
   // 已有记录就把主项+items 全载入 picks；新记录不预选，建议只作参考
   let picks = [];
   if (rec && !rec.skip) {
     picks.push({ foodId: rec.foodId, portion: rec.portion, custom: rec.custom || null });
-    (rec.items || []).forEach(it => picks.push({ foodId: it.foodId, portion: it.portion }));
+    (rec.items || []).forEach(it => picks.push({ foodId: it.foodId, portion: it.portion, custom: it.custom || null }));
   } else {
     picks.push({ foodId: null, portion: 'ok' });
   }
-  ui.logDraft = { date: date, slot: slot, picks: picks };
+  ui.logDraft = { date: date, slot: slot, picks: picks, mode: mode || (rec && !rec.skip ? 'edit' : '') };
   renderLogSheet();
 }
 function renderLogSheet() {
@@ -1392,18 +1398,19 @@ function renderLogSheet() {
 
   // 已选列表 + 每项份量
   let picksRow = '';
-  const picksWithFood = d.picks.filter(p => p.foodId);
+  const picksWithFood = d.picks.filter(p => p.foodId || p.custom);
   if (picksWithFood.length) {
-    const delta = picksWithFood.reduce((s, p) => s + itemScore(foodById(p.foodId), p.portion), 0);
-    const limitPicks = picksWithFood.filter(p => (foodById(p.foodId) || {}).risk >= 3);
+    const delta = picksWithFood.reduce((s, p) => s + itemScore(resolveEntry(p), p.portion), 0);
+    const limitPicks = picksWithFood.filter(p => (resolveEntry(p) || {}).risk >= 3);
     picksRow = '<div class="field" style="margin-top:10px"><span>已选 ' + picksWithFood.length + ' 样（首样为主）</span>' +
       '<div style="margin-top:6px">' + picksWithFood.map((p, i) => {
-        const f = foodById(p.foodId);
+        const f = resolveEntry(p);
         const removeBtn = '<button class="link" style="margin-left:6px" data-act="logremove" data-idx="' + i + '">移除</button>';
         return '<div style="padding:6px 0;border-bottom:1px dashed #F0E6D6">' +
           '<div style="display:flex;align-items:center;gap:6px">' +
             '<span style="flex:1;min-width:0">' + (i === 0 ? '<b>' : '') + esc(f ? f.name : '已删除') + (i === 0 ? '</b> ' : ' ') +
-            (f ? '<span class="chip ' + RISK[f.risk].cls + '" style="font-size:10px;padding:1px 6px">' + RISK[f.risk].label + '</span>' : '') + '</span>' +
+            (f ? '<span class="chip ' + RISK[f.risk].cls + '" style="font-size:10px;padding:1px 6px">' + RISK[f.risk].label + '</span>' : '') +
+            (p.custom ? '<span class="tagadj">手填</span>' : '') + '</span>' +
             removeBtn +
           '</div>' +
           '<div class="chiprow" style="gap:4px;margin-top:5px">' +
@@ -1420,19 +1427,19 @@ function renderLogSheet() {
         : '');
   }
 
-  const totalDelta = picksWithFood.reduce((s, p) => s + itemScore(foodById(p.foodId), p.portion), 0);
+  const totalDelta = picksWithFood.reduce((s, p) => s + itemScore(resolveEntry(p), p.portion), 0);
   const after = +(dayScore(d.date) + totalDelta).toFixed(1);
   const lv = levelOf(after);
 
-  openSheet('<h2>记录 · ' + SLOTS[d.slot].label + '</h2>' +
+  openSheet('<h2>' + (d.mode === 'add' ? '添加 · ' : '记录 · ') + SLOTS[d.slot].label + '</h2>' +
     '<div class="sub">' + mdOf(d.date) + ' ' + wdOf(d.date) + '</div>' +
     '<div class="manual">' +
       '<div class="mh">✍️ 自己填 <em>推荐</em></div>' +
       '<div class="mrow">' +
         '<input id="quickName" maxlength="24" placeholder="吃了什么？例如：番茄鸡蛋面">' +
-        '<button class="mgo" data-act="quickcustom">填</button>' +
+        '<button class="mgo" data-act="quickcustom">加</button>' +
       '</div>' +
-      '<div class="mhint">直接写菜名，自动估分，可以再加一样。列表里没有的也能记。</div>' +
+      '<div class="mhint">写一样点一次「加」，可以连着加很多样；没匹配到食物库就按关键词估分。</div>' +
     '</div>' +
     '<div class="listcap">或者从食物库里选（可多选，首样为主）</div>' +
     '<div class="picklist" style="max-height:30vh;overflow:auto">' + list + '</div>' +
@@ -1548,6 +1555,39 @@ function daySheet(date) {
     '<div class="sheet-foot"><button class="btn primary" data-act="closesheet">完成</button></div>');
 }
 
+/* 手写 → 食物库粗略匹配：去掉括号说明和冰/热/杯份等修饰词 */
+function matchFoodByName(name, slot) {
+  const clean = s => String(s || '').replace(/[（(][^）)]*[）)]/g, '').replace(/\s/g, '');
+  const q = clean(name).replace(/冰|热|一杯|一份|一份儿|大杯|中杯|小杯|杯|碗|份/g, '');
+  if (q.length < 2) return null;
+  let best = null, bestScore = 0;
+  state.foods.forEach(f => {
+    if (slot && f.slots.indexOf(slot) < 0) return;
+    const n = clean(f.name);
+    if (!n) return;
+    let sc = 0;
+    if (n === q) sc = 100;
+    else if (n.indexOf(q) >= 0) sc = 50 + q.length;                  // 用户写得比库名短，如「冰美式」
+    else if (q.indexOf(n) >= 0 && n.length >= 3) sc = 20 + n.length; // 用户写得比库名长，且库名够具体
+    if (sc > bestScore) { best = f; bestScore = sc; }
+  });
+  return best;
+}
+function updateSnackMatch(val) {
+  const el = document.getElementById('snackMatch');
+  if (!el) return;
+  const name = String(val || '').trim();
+  if (!name) { el.textContent = '写名字会自动匹配食物库；没匹配上就按关键词估分。'; return; }
+  const m = matchFoodByName(name, ui.snackSheetSlot || 'snack');
+  if (m) {
+    el.innerHTML = '匹配到 <button class="chipbtn" data-act="snackmatchpick" data-id="' + m.id + '" style="font-size:11.5px;padding:3px 9px">' +
+      esc(m.name) + ' +' + foodBase(m) + ' · 点我加入</button>' +
+      '<span style="display:block;margin-top:4px">点「填」则按你写的名字估分记录。</span>';
+  } else {
+    el.textContent = '没匹配到库里食物，点「填」按关键词估分记录。';
+  }
+}
+
 function snackSheet(slot) {
   const date = ui.snackDate || todayISO();
   const isToday = date === todayISO();
@@ -1566,10 +1606,22 @@ function snackSheet(slot) {
       '<span class="chip ' + RISK[f.risk].cls + '">' + RISK[f.risk].label + '</span></button>';
   }).join('');
 
+  const manualBox = isToday
+    ? '<div class="manual">' +
+        '<div class="mh">✍️ 自己填 <em>推荐</em></div>' +
+        '<div class="mrow">' +
+          '<input id="snackName" maxlength="24" placeholder="吃了什么？例如：冰美式">' +
+          '<button class="mgo" data-act="snackquick">填</button>' +
+        '</div>' +
+        '<div class="mhint" id="snackMatch">写名字会自动匹配食物库；没匹配上就按关键词估分。</div>' +
+      '</div>'
+    : '';
+
   openSheet('<h2>' + SLOTS[slot].label + '吃了什么</h2>' +
     '<div class="sub">可多选 · ' + (isToday ? '今天' : mdOf(date)) + '已 ' + score + ' 分（' + levelOf(score).label + '）</div>' +
+    manualBox +
+    '<div class="listcap">' + (manualBox ? '或者从食物库里选（可多选）' : '点一下选中，可多选') + '</div>' +
     '<div class="picklist">' + list + '</div>' +
-    (isToday ? '<button class="link" style="margin-top:10px" data-act="custom" data-slot="' + slot + '" data-mode="extra">没找到？自己填一项</button>' : '') +
     '<div class="field" style="margin-top:14px"><span>份量</span><div class="chiprow">' +
     Object.keys(PORTION).map(p => '<button class="chipbtn ' + (ui.snackPortion === p ? 'on' : '') + '" data-act="snackportion" data-value="' + p + '">' + PORTION[p] + '</button>').join('') +
     '</div></div>' +
@@ -1763,7 +1815,7 @@ function handle(act, ds) {
       break;
     }
     case 'logmeal':
-      logSheet(ds.date || today, ds.slot);
+      logSheet(ds.date || today, ds.slot, ds.mode || '');
       break;
     case 'logpick': {
       if (!ui.logDraft) break;
@@ -1774,8 +1826,8 @@ function handle(act, ds) {
         picks.splice(idx, 1);
         if (!picks.length) picks.push({ foodId: null, portion: 'ok' });
       } else {
-        // 找到第一个 foodId 为空的 pick 替换，否则 push
-        const emptyIdx = picks.findIndex(p => !p.foodId);
+        // 找到第一个空 pick 替换，否则 push
+        const emptyIdx = picks.findIndex(p => !p.foodId && !p.custom);
         if (emptyIdx >= 0) picks[emptyIdx] = { foodId: ds.id, portion: 'ok' };
         else picks.push({ foodId: ds.id, portion: 'ok' });
       }
@@ -1797,16 +1849,16 @@ function handle(act, ds) {
     case 'logsave': {
       const d = ui.logDraft;
       if (!d) break;
-      const filled = d.picks.filter(p => p.foodId);
+      const filled = d.picks.filter(p => p.foodId || p.custom);
       if (!filled.length) { toast('先选一样吃的'); return; }
       const main = filled[0];
-      const rest = filled.slice(1).map(p => ({ foodId: p.foodId, portion: p.portion }));
+      const rest = filled.slice(1).map(p => ({ foodId: p.foodId, portion: p.portion, custom: p.custom }));
       const log = state.logs[d.date] || (state.logs[d.date] = { meals: {}, extras: [] });
       log.meals = log.meals || {};
       log.extras = log.extras || [];
-      log.meals[d.slot] = { foodId: main.foodId, portion: main.portion, items: rest, ts: Date.now() };
+      log.meals[d.slot] = { foodId: main.foodId, portion: main.portion, custom: main.custom, items: rest, ts: Date.now() };
       // 放纵餐占用：本餐任一食物 risk >= 3 就占用（简化处理）
-      const hasLimit = filled.some(p => (foodById(p.foodId) || {}).risk >= 3);
+      const hasLimit = filled.some(p => (resolveEntry(p) || {}).risk >= 3);
       if (hasLimit && d.date === today) {
         const ws = weekStart(d.date);
         state.treats = state.treats || {};
@@ -1887,14 +1939,27 @@ function handle(act, ds) {
     case 'quickcustom': {
       const inp = document.getElementById('quickName');
       const name = String((inp && inp.value) || '').trim().slice(0, 24);
-      const slot = (ui.logDraft && ui.logDraft.slot) || 'lunch';
-      const est = name ? estimateFood(name) : { risk: 2, tags: [], grp: [] };
-      ui.customDraft = {
-        slot: slot, mode: 'meal', name: name,
-        risk: est.risk, tags: est.tags || [], grp: est.grp || [],
-        portion: 'ok', manual: false, saveToLib: false
-      };
-      customSheet(slot, 'meal');
+      const d = ui.logDraft;
+      if (!d) break;
+      if (!name) { toast('先写吃了什么'); break; }
+      // 先清掉空占位，再加入这一样（可重复多次）
+      d.picks = d.picks.filter(p => p.foodId || p.custom);
+      const m = matchFoodByName(name, d.slot);
+      if (m) {
+        if (d.picks.some(p => p.foodId === m.id)) { toast(m.name + ' 已经在列表里了'); break; }
+        d.picks.push({ foodId: m.id, portion: 'ok' });
+        toast('已加入 ' + m.name);
+      } else {
+        const est = estimateFood(name);
+        d.picks.push({
+          foodId: null, portion: 'ok',
+          custom: { name: name, risk: est.risk, tags: est.tags || [], grp: est.grp || [] }
+        });
+        toast('已加入 ' + name + '（手填估分）');
+      }
+      renderLogSheet();
+      const again = document.getElementById('quickName');
+      if (again) { again.value = ''; again.focus(); }
       break;
     }
     case 'custom': {
@@ -2024,6 +2089,28 @@ function handle(act, ds) {
       ui.snackPortion = ds.value;
       snackSheet(ui.snackSheetSlot || 'snack');
       break;
+    case 'snackmatchpick': {
+      const el = document.getElementById('snackName');
+      if (el) el.value = '';
+      if (ui.snackSel.has(ds.id)) ui.snackSel.delete(ds.id);
+      else ui.snackSel.add(ds.id);
+      snackSheet(ui.snackSheetSlot || 'snack');
+      break;
+    }
+    case 'snackquick': {
+      const el = document.getElementById('snackName');
+      const name = String((el && el.value) || '').trim();
+      if (!name) { toast('先写吃了什么'); break; }
+      const slot = ui.snackSheetSlot || 'snack';
+      const est = estimateFood(name);
+      ui.customDraft = {
+        slot: slot, mode: 'extra', name: name,
+        risk: est.risk, tags: est.tags || [], grp: est.grp || [],
+        portion: ui.snackPortion || 'ok', manual: false, saveToLib: false
+      };
+      customSheet(slot, 'extra');
+      break;
+    }
     case 'snackconfirm': {
       const date = ui.snackDate || today;
       const log = state.logs[date] || (state.logs[date] = { meals: {}, extras: [] });
@@ -2254,6 +2341,7 @@ document.addEventListener('click', e => {
 });
 
 document.addEventListener('input', e => {
+  if (e.target && e.target.id === 'snackName') { updateSnackMatch(e.target.value); return; }
   if (!e.target || e.target.id !== 'customName' || !ui.customDraft) return;
   ui.customDraft.name = e.target.value;
   if (!ui.customDraft.manual) {
@@ -2266,9 +2354,9 @@ document.addEventListener('input', e => {
 });
 
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Enter' || !e.target || e.target.id !== 'quickName') return;
-  e.preventDefault();
-  handle('quickcustom', {});
+  if (e.key !== 'Enter' || !e.target) return;
+  if (e.target.id === 'quickName') { e.preventDefault(); handle('quickcustom', {}); }
+  else if (e.target.id === 'snackName') { e.preventDefault(); handle('snackquick', {}); }
 });
 
 document.addEventListener('change', e => {

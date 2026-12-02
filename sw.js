@@ -1,5 +1,5 @@
 /* 离线缓存：安装后离线也能打开，数据仍存在本机 */
-const CACHE = 'health-diet-v7';
+const CACHE = 'health-diet-v9';
 const ASSETS = [
   './',
   './index.html',
