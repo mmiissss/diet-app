@@ -1,5 +1,5 @@
 /* 离线缓存：安装后离线也能打开，数据仍存在本机 */
-const CACHE = 'health-diet-v4';
+const CACHE = 'health-diet-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -28,6 +28,19 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   if (new URL(e.request.url).origin !== location.origin) return;
+
+  /* 打开页面时先走网络，拿到新版本就顺手更新缓存；断网再用缓存 */
+  if (e.request.mode === 'navigate') {
+    e.respondWith(
+      fetch(e.request).then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, copy));
+        return res;
+      }).catch(() => caches.match(e.request).then(hit => hit || caches.match('./index.html')))
+    );
+    return;
+  }
+
   e.respondWith(
     caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
       const copy = res.clone();

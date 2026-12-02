@@ -220,6 +220,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sheet-top{position:sticky;top:-18px;background:#FFFDF8;padding:4px 0 10px;margin-bottom:2px;z-index:3}
 .sheet-top .grab{margin:0 auto}
 .sheet-x{position:absolute;right:14px;top:10px;width:30px;height:30px;border-radius:50%;border:0;background:#F6EDDF;color:#857254;font-size:17px;line-height:1;padding:0;z-index:4}
+.manual{border:1.5px solid #C89B6E;background:#FDF4E6;border-radius:16px;padding:11px 12px;margin-bottom:12px}
+.manual .mh{font-size:12.5px;font-weight:700;color:#8A6642;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.manual .mh em{font-style:normal;font-size:10px;background:#C89B6E;color:#fff;border-radius:6px;padding:1px 5px;font-weight:600}
+.manual .mrow{display:flex;gap:8px}
+.manual input{flex:1;min-width:0;border:1px solid #E6D2B6;border-radius:11px;padding:10px 11px;font:inherit;font-size:14px;background:#fff}
+.manual input:focus{outline:none;border-color:#C89B6E;box-shadow:0 0 0 3px rgba(200,155,110,.2)}
+.manual .mgo{flex:0 0 auto;border:0;border-radius:11px;background:#C89B6E;color:#fff;font:inherit;font-size:13.5px;font-weight:600;padding:0 16px}
+.manual .mhint{font-size:11.5px;color:#9A8768;margin-top:6px;line-height:1.5}
+.listcap{font-size:12px;color:#9A8768;margin:0 0 7px 2px}
 .picklist{display:flex;flex-direction:column;gap:8px}
 .pick{display:flex;align-items:center;gap:10px;border:1px solid #EDE9DF;border-radius:13px;padding:11px 12px;background:#fff;text-align:left}
 .pick.sel{border-color:#3F7A57;background:#F3F8F3}
@@ -1362,13 +1371,20 @@ function renderLogSheet() {
   const lv = levelOf(after);
 
   openSheet('<h2>记录 · ' + SLOTS[d.slot].label + '</h2>' +
-    '<div class="sub">' + mdOf(d.date) + ' ' + wdOf(d.date) + ' · 可多选，首样为主食</div>' +
-    '<div class="picklist" style="max-height:36vh;overflow:auto">' + list + '</div>' +
+    '<div class="sub">' + mdOf(d.date) + ' ' + wdOf(d.date) + '</div>' +
+    '<div class="manual">' +
+      '<div class="mh">✍️ 自己填 <em>推荐</em></div>' +
+      '<div class="mrow">' +
+        '<input id="quickName" maxlength="24" placeholder="吃了什么？例如：番茄鸡蛋面">' +
+        '<button class="mgo" data-act="quickcustom">填</button>' +
+      '</div>' +
+      '<div class="mhint">直接写菜名，自动估分，可以再加一样。列表里没有的也能记。</div>' +
+    '</div>' +
+    '<div class="listcap">或者从食物库里选（可多选，首样为主）</div>' +
+    '<div class="picklist" style="max-height:30vh;overflow:auto">' + list + '</div>' +
     picksRow +
-    '<div class="hint" style="margin-top:8px">今天将 ' + after + ' 分（' + lv.label + '）</div>' +
-    '<div class="sheet-foot"><div style="display:flex;gap:8px;margin-bottom:8px">' +
-      '<button class="btn" data-act="custom" data-slot="' + d.slot + '" data-mode="meal">列表里没有，自己填</button>' +
-    '</div><button class="btn primary" ' + (picksWithFood.length ? '' : 'disabled style="opacity:.45"') +
+    '<div class="sheet-foot"><div class="hint" style="margin-bottom:8px;text-align:center">今天将 ' + after + ' 分（' + lv.label + '）</div>' +
+      '<button class="btn primary" ' + (picksWithFood.length ? '' : 'disabled style="opacity:.45"') +
       ' data-act="logsave" data-date="' + d.date + '">保存</button></div>');
 }
 
@@ -1811,6 +1827,19 @@ function handle(act, ds) {
       openSwapSheet(ds.date, ds.slot);
       break;
 
+    case 'quickcustom': {
+      const inp = document.getElementById('quickName');
+      const name = String((inp && inp.value) || '').trim().slice(0, 24);
+      const slot = (ui.logDraft && ui.logDraft.slot) || 'lunch';
+      const est = name ? estimateFood(name) : { risk: 2, tags: [], grp: [] };
+      ui.customDraft = {
+        slot: slot, mode: 'meal', name: name,
+        risk: est.risk, tags: est.tags || [], grp: est.grp || [],
+        portion: 'ok', manual: false, saveToLib: false
+      };
+      customSheet(slot, 'meal');
+      break;
+    }
     case 'custom': {
       ui.customDraft = {
         slot: ds.slot, mode: ds.mode || 'meal', name: '', risk: 2, tags: [], grp: [],
@@ -2177,6 +2206,12 @@ document.addEventListener('input', e => {
     ui.customDraft.grp = est.grp || [];
   }
   refreshCustom();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !e.target || e.target.id !== 'quickName') return;
+  e.preventDefault();
+  handle('quickcustom', {});
 });
 
 document.addEventListener('change', e => {
