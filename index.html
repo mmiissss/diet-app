@@ -276,7 +276,8 @@ button{font:inherit;color:inherit;cursor:pointer}
    饮食管家 · 健康版（单机版，数据存本机 localStorage）
    依据《中国居民膳食指南(2022)》
    评分 = 等级分(推荐1/适量2/限制3) + 扣分标签(添加糖/高油/精制/加工肉 各+1)
-          再乘份量系数(没吃饱0.7 / 刚好1.0 / 吃撑1.3)
+          再乘份量系数(尝几口0.4 / 小份0.7 / 正常1.0 / 大份1.4 / 吃撑1.7)
+          推荐级食物多吃不罚；纯茶、黑咖啡、无糖气泡水不计分
    日扣分：≤6 优秀，7-11 良好，≥12 偏高
    ============================================================ */
 
@@ -309,8 +310,8 @@ const SLOTS = {
   dinner:    { label: '晚餐' },
   late:      { label: '夜宵' }
 };
-const PORTION = { less: '没吃饱', ok: '刚好', over: '吃撑了' };
-const PORTION_F = { less: 0.7, ok: 1, over: 1.3 };
+const PORTION = { taste: '尝了几口', less: '小份', ok: '正常一份', big: '大份', over: '吃撑了' };
+const PORTION_F = { taste: 0.4, less: 0.7, ok: 1, big: 1.4, over: 1.7 };
 const DAY_MAX = 18;
 const WD = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
 
@@ -374,7 +375,7 @@ const DEFAULT_FOODS = [
   { id:'s4', name:'毛豆',          cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['soy'] },
   { id:'s5', name:'坚果（一小把）', cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['soy'] },
   { id:'s6', name:'关东煮（萝卜/海带）', cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['veg'] },
-  { id:'s7', name:'美式咖啡（无糖）', cat:'snack', slots:['breakfast','snack','late'], risk:1, tags:[], grp:[] },
+  { id:'s7', name:'美式咖啡（无糖）', cat:'snack', slots:['breakfast','snack','late'], risk:1, tags:[], grp:[], free:true },
   { id:'s8', name:'红枣（几颗）',   cat:'snack', slots:['snack','late'], risk:2, tags:['sugar'], grp:['fruit'] },
   { id:'s9', name:'酸奶（含糖）',   cat:'snack', slots:['snack','late'], risk:2, tags:['sugar'], grp:['dairy'] },
   { id:'s10', name:'黑巧（一小块）', cat:'snack', slots:['snack','late'], risk:2, tags:['sugar'], grp:[] },
@@ -404,7 +405,33 @@ const DEFAULT_FOODS = [
   { id:'m34', name:'荞麦面',        cat:'main', slots:['lunch','dinner'], risk:1, tags:[], grp:['grain'] },
   { id:'s21', name:'圣女果',        cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['veg'] },
   { id:'s22', name:'蓝莓',          cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['fruit'] },
-  { id:'s23', name:'原味坚果',      cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['soy'] }
+  { id:'s23', name:'原味坚果',      cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['soy'] },
+  /* 饮品：咖啡 / 茶 / 奶茶 / 饮料 */
+  { id:'d1', name:'拿铁（无糖）',   cat:'snack', slots:['breakfast','snack','late'], risk:1, tags:[], grp:['dairy'] },
+  { id:'d2', name:'拿铁（加糖/风味）', cat:'snack', slots:['breakfast','snack','late'], risk:3, tags:['sugar'], grp:['dairy'] },
+  { id:'d3', name:'生椰拿铁',       cat:'snack', slots:['breakfast','snack','late'], risk:3, tags:['sugar'], grp:[] },
+  { id:'d4', name:'速溶三合一咖啡', cat:'snack', slots:['breakfast','snack','late'], risk:3, tags:['sugar'], grp:[] },
+  { id:'d5', name:'纯茶（绿茶/乌龙/红茶）', cat:'snack', slots:['breakfast','snack','late'], risk:1, tags:[], grp:[], free:true },
+  { id:'d6', name:'无糖气泡水/苏打水', cat:'snack', slots:['breakfast','snack','late'], risk:1, tags:[], grp:[], free:true },
+  { id:'d7', name:'零度可乐/无糖汽水', cat:'snack', slots:['snack','late'], risk:2, tags:[], grp:[] },
+  { id:'d8', name:'柠檬茶（含糖）', cat:'snack', slots:['snack','late'], risk:3, tags:['sugar'], grp:[] },
+  { id:'d9', name:'奶茶（三分糖/少糖）', cat:'snack', slots:['snack','late'], risk:2, tags:['sugar'], grp:[] },
+  { id:'d10', name:'珍珠奶茶（全糖）', cat:'snack', slots:['snack','late'], risk:3, tags:['sugar','refined'], grp:[] },
+  { id:'d11', name:'鲜榨果汁',      cat:'snack', slots:['breakfast','snack'], risk:2, tags:['sugar'], grp:['fruit'] },
+  { id:'d12', name:'运动饮料（脉动/宝矿力）', cat:'snack', slots:['snack','late'], risk:3, tags:['sugar'], grp:[] },
+  { id:'d13', name:'乳酸菌饮品',    cat:'snack', slots:['snack','late'], risk:3, tags:['sugar'], grp:['dairy'] },
+  { id:'d14', name:'椰子水（无糖）', cat:'snack', slots:['snack','late'], risk:2, tags:[], grp:[] },
+  /* 坚果 & 谷物 */
+  { id:'n1', name:'核桃（2-3 个）', cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['soy'] },
+  { id:'n2', name:'巴旦木/腰果（原味）', cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['soy'] },
+  { id:'n3', name:'每日坚果（一包）', cat:'snack', slots:['breakfast','snack','late'], risk:1, tags:[], grp:['soy'] },
+  { id:'n4', name:'盐焗坚果',       cat:'snack', slots:['snack','late'], risk:2, tags:[], grp:['soy'] },
+  { id:'n5', name:'瓜子（一小把）', cat:'snack', slots:['snack','late'], risk:2, tags:[], grp:['soy'] },
+  { id:'n6', name:'水煮花生',       cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['soy'] },
+  { id:'g1', name:'蒸紫薯',         cat:'breakfast', slots:['breakfast','snack','late'], risk:1, tags:[], grp:['grain'] },
+  { id:'g2', name:'全麦馒头',       cat:'breakfast', slots:['breakfast'], risk:1, tags:[], grp:['grain'] },
+  { id:'g3', name:'玉米片（无糖）', cat:'breakfast', slots:['breakfast','snack'], risk:2, tags:['refined'], grp:['grain'] },
+  { id:'g4', name:'水果麦片（含糖）', cat:'breakfast', slots:['breakfast','snack'], risk:3, tags:['sugar','refined'], grp:['grain'] }
 ];
 
 /* ---------------- 存储 ---------------- */
@@ -445,6 +472,11 @@ if (!state) {
   let added = 0;
   DEFAULT_FOODS.forEach(f => {
     if (!have.has(f.id)) { state.foods.push(JSON.parse(JSON.stringify(f))); added++; }
+    else {
+      /* 已存在的老数据也补上“不计分”标记（如美式咖啡） */
+      const old = state.foods.find(x => x.id === f.id);
+      if (old && f.free && !old.free) old.free = true;
+    }
   });
   if (added) localStorage.setItem(LS_KEY + '_touch', String(Date.now()));
 })();
@@ -499,12 +531,14 @@ function mealAllEntries(m) {
 
 /* 手填关键词估算：按《中国居民膳食指南》粗分类，用户可改 */
 const HEUR_RULES = [
+  { re: /美式|黑咖啡|浓缩|冷萃|挂耳|绿茶|乌龙|红茶|普洱|花茶|大麦茶|气泡水|苏打水/, risk: 1, tags: [], grp: [] },
+  { re: /核桃|腰果|巴旦木|杏仁(?!露)|开心果|夏威夷果|碧根果|花生|瓜子|坚果|芝麻/, risk: 1, tags: [], grp: ['soy'] },
   { re: /奶茶|奶盖|芝士|奶油|拿铁|蛋糕|冰淇淋|雪糕|布丁|蛋挞|奶昔|乳酪|甜品|糖水|西米露|杨枝甘露|芋圆/, risk: 3, tags: ['sugar'], grp: [] },
   { re: /薯片|辣条|方便面|泡面|爆米花|饼干|曲奇/, risk: 3, tags: ['oil','refined'], grp: [] },
   { re: /汉堡|披萨|热狗|培根|香肠|火腿|午餐肉|腊肉|腌/, risk: 3, tags: ['processed','refined'], grp: [] },
   { re: /炸|油条|油饼|酥|薯条|鸡排|鸡米花|烤鸭|干锅|红烧|爆炒|干煸|锅包|油泼|炸串|香煎|手抓饼/, risk: 3, tags: ['oil'], grp: [] },
   { re: /火锅|麻辣|冒菜|烧烤|烤串|串串|小龙虾|香锅|酸辣粉|螺蛳粉/, risk: 3, tags: ['oil'], grp: [] },
-  { re: /可乐|雪碧|汽水|果汁|蜂蜜|果酱|甜|糖|冰红茶|红牛|脉动|功能饮料|乳酸菌/, risk: 3, tags: ['sugar'], grp: [] },
+  { re: /可乐|雪碧|汽水|果汁|蜂蜜|果酱|甜|糖|冰红茶|红牛|脉动|功能饮料|乳酸菌|杏仁露|椰汁|椰奶|柠檬茶/, risk: 3, tags: ['sugar'], grp: [] },
   { re: /炒饭|炒面|拌面|拉面|米线|河粉|粉丝|炒粉|年糕|汤圆|面包|馒头|白粥|粥|米饭|面条|饼|粽|乌冬|意面|挂面|白面|土豆泥|寿司|石锅拌饭|水饺|盖饭/, risk: 2, tags: ['refined'], grp: ['grain'] },
   { re: /酸奶|牛奶|奶酪/, risk: 1, tags: [], grp: ['dairy'] },
   { re: /豆浆|豆腐|毛豆|豆干|腐竹/, risk: 1, tags: [], grp: ['soy'] },
@@ -514,7 +548,9 @@ const HEUR_RULES = [
   { re: /燕麦|全麦|杂粮|藜麦|糙米|玉米|红薯|紫薯|荞麦/, risk: 1, tags: [], grp: ['grain'] }
 ];
 function estimateFood(name) {
-  const q = String(name || '').replace(/无糖|零糖|不加糖|少糖|低脂|脱脂/g, '');
+  const raw = String(name || '');
+  const noSugar = /无糖|零糖|不加糖|不另外加糖|三分糖|少糖|微糖/.test(raw);
+  const q = raw.replace(/无糖|零糖|不加糖|不另外加糖|少糖|低脂|脱脂/g, '');
   let risk = 0;
   const tags = [];
   const grp = [];
@@ -525,6 +561,11 @@ function estimateFood(name) {
     (r.grp || []).forEach(g => { if (grp.indexOf(g) < 0) grp.push(g); });
   });
   if (!risk) return { risk: 2, tags: [], grp: [], hit: false };
+  /* 明确写了无糖/少糖：去掉添加糖扣分，限制级降为适量级 */
+  if (noSugar) {
+    const i = tags.indexOf('sugar');
+    if (i >= 0) { tags.splice(i, 1); if (risk >= 3) risk = 2; }
+  }
   if (tags.indexOf('sugar') >= 0 && tags.indexOf('oil') >= 0) risk = 3;
   return { risk: risk, tags: tags, grp: grp, hit: true };
 }
@@ -532,11 +573,17 @@ function estimateFood(name) {
 /* ---------------- 评分 ---------------- */
 function foodBase(f) {
   if (!f) return 0;
+  if (f.free) return 0;   // 纯茶/黑咖啡/无糖气泡水：适量喝不计分
   return (f.risk || 1) + (f.tags || []).length;
 }
 function itemScore(f, portion) {
   if (!f) return 0;
-  return +(foodBase(f) * (PORTION_F[portion] || 1)).toFixed(1);
+  const base = foodBase(f);
+  if (!base) return 0;
+  let k = PORTION_F[portion] || 1;
+  /* 推荐级且无扣分标签（蔬菜、水果、蛋奶、粗粮）：吃多点不罚，份量系数封顶 1 */
+  if (base <= 1 && k > 1) k = 1;
+  return +(base * k).toFixed(1);
 }
 function hasData(date) {
   const d = state.logs[date];
@@ -699,7 +746,7 @@ function lightPick(date, slot) {
     if (s === slot) return;
     mealAllEntries(meals[s]).forEach(it => { if (it.foodId) used.add(it.foodId); });
   });
-  const cands = state.foods.filter(f => f.slots.indexOf(slot) >= 0).sort((a, b) => foodBase(a) - foodBase(b));
+  const cands = state.foods.filter(f => f.slots.indexOf(slot) >= 0 && !f.free).sort((a, b) => foodBase(a) - foodBase(b));
   if (!cands.length) return null;
   // 优先“推荐级且今天没吃过”；宁可与另一餐重复推荐级菜，也不退回到限制级
   const tiers = [
@@ -889,7 +936,7 @@ function mealCard(date, slot) {
     '<button class="btn primary" style="width:100%;margin-top:12px" data-act="logmeal" data-date="' + date + '" data-slot="' + slot + '">我吃了什么</button>' +
     '<div class="meal-foot">' +
     '<button class="link" data-act="skip" data-slot="' + slot + '">这餐没吃</button>' +
-    '<span class="muted">建议刚好约 +' + foodBase(f) + ' 分</span>' +
+    '<span class="muted">建议正常一份约 +' + foodBase(f) + ' 分</span>' +
     '</div></section>';
 }
 function extraCard(date, slot) {
@@ -900,7 +947,7 @@ function extraCard(date, slot) {
     ? '<div class="extra-list">' + items.map(o => {
         const f = resolveEntry(o.x);
         return '<div class="extra-row"><span class="nm">' + esc(f ? f.name : '已删除') + '</span>' +
-          '<button class="pt" data-act="extraportion" data-idx="' + o.i + '">' + (PORTION[o.x.portion] || '刚好') + ' · +' + itemScore(f, o.x.portion) + '</button>' +
+          '<button class="pt" data-act="extraportion" data-idx="' + o.i + '">' + (PORTION[o.x.portion] || '正常一份') + ' · +' + itemScore(f, o.x.portion) + '</button>' +
           '<button class="iconbtn" data-act="delextra" data-idx="' + o.i + '" aria-label="删除">×</button></div>';
       }).join('') + '</div>'
     : '<div class="empty">还没有加餐记录</div>';
@@ -1348,14 +1395,16 @@ function renderLogSheet() {
       '<div style="margin-top:6px">' + picksWithFood.map((p, i) => {
         const f = foodById(p.foodId);
         const removeBtn = '<button class="link" style="margin-left:6px" data-act="logremove" data-idx="' + i + '">移除</button>';
-        return '<div style="display:flex;align-items:center;gap:6px;padding:4px 0">' +
-          '<span style="flex:1;min-width:0">' + (i === 0 ? '<b>' : '') + esc(f ? f.name : '已删除') + (i === 0 ? '</b> ' : ' ') +
-          (f ? '<span class="chip ' + RISK[f.risk].cls + '" style="font-size:10px;padding:1px 6px">' + RISK[f.risk].label + '</span>' : '') + '</span>' +
-          '<span class="chiprow" style="gap:4px">' +
+        return '<div style="padding:6px 0;border-bottom:1px dashed #F0E6D6">' +
+          '<div style="display:flex;align-items:center;gap:6px">' +
+            '<span style="flex:1;min-width:0">' + (i === 0 ? '<b>' : '') + esc(f ? f.name : '已删除') + (i === 0 ? '</b> ' : ' ') +
+            (f ? '<span class="chip ' + RISK[f.risk].cls + '" style="font-size:10px;padding:1px 6px">' + RISK[f.risk].label + '</span>' : '') + '</span>' +
+            removeBtn +
+          '</div>' +
+          '<div class="chiprow" style="gap:4px;margin-top:5px">' +
             Object.keys(PORTION).map(pn =>
-              '<button class="chipbtn ' + (p.portion === pn ? 'on' : '') + '" style="font-size:11px;padding:2px 8px" data-act="logitemportion" data-idx="' + i + '" data-value="' + pn + '">' + PORTION[pn] + '</button>').join('') +
-          '</span>' +
-          removeBtn +
+              '<button class="chipbtn ' + (p.portion === pn ? 'on' : '') + '" style="font-size:11px;padding:3px 7px" data-act="logitemportion" data-idx="' + i + '" data-value="' + pn + '">' + PORTION[pn] + '</button>').join('') +
+          '</div>' +
         '</div>';
       }).join('') + '</div>' +
       '<div class="hint">本餐约 +' + (+delta.toFixed(1)) + ' 分</div>' +
@@ -1567,8 +1616,7 @@ function customChipsHTML(d) {
     '<div class="field"><span>标签</span><div class="chiprow">' + tags + '</div></div>';
 }
 function customPreviewHTML(d) {
-  const base = (d.risk || 2) + (d.tags || []).length;
-  const delta = +(base * (PORTION_F[d.portion] || 1)).toFixed(1);
+  const delta = itemScore({ risk: d.risk, tags: d.tags }, d.portion);
   const cur = dayScore(todayISO());
   const proj = +(cur + delta).toFixed(1);
   const lv = levelOf(proj);
@@ -1590,6 +1638,8 @@ function customPreviewHTML(d) {
   else if (lv.key === 'mid') adv = '还在合理范围：下一餐多一份蔬菜，饮料换白水。';
   else adv = '结构不错，可以放心记。';
   if (d.portion === 'over' && d.mode === 'meal') adv = '吃撑了：下一餐会自动减量并加蔬菜。' + adv;
+  else if (d.portion === 'big') adv = '大份按 1.4 份算；蔬菜、蛋奶、粗粮这类推荐级食物不额外加分。' + adv;
+  else if (d.portion === 'taste') adv = '只尝了几口，按 0.4 份算，解馋不耽误成绩。' + adv;
   return (analysis ? '<div class="hint" style="margin-bottom:4px">' + analysis + '</div>' : '') +
     '<div class="proj ' + (lv.key === 'high' ? 'bad' : '') + '">这份约 +' + delta + ' 分 · 今天 ' + proj + ' 分（' + lv.label + '）</div>' +
     '<div class="hint">' + adv + '</div>';
@@ -1628,10 +1678,12 @@ function explainSheet() {
     '<div class="small" style="line-height:1.9">' +
     '<b>1. 等级分</b>：推荐 1 / 适量 2 / 限制 3。参考膳食宝塔的推荐量与“少盐少油控糖”原则。<br>' +
     '<b>2. 扣分标签</b>：添加糖 +1，高油/油炸 +1，精制/低纤维 +1，加工肉/腌制 +1。<br>' +
-    '<b>3. 份量系数</b>：1 份 = 常规大众份量（一碗饭/一杯/一小份）。没吃饱 ×0.7，刚好 ×1，吃撑 ×1.3。<br>' +
-    '<b>4. 自己填</b>：按关键词自动分析等级和标签，确认前可手动改，记录后才计分。<br><br>' +
+    '<b>3. 份量系数</b>：1 份 = 常规大众份量（一碗饭/一杯/一小份）。尝了几口 ×0.4，小份 ×0.7，正常一份 ×1，大份 ×1.4，吃撑了 ×1.7。<br>' +
+    '<b>4. 多吃不罚</b>：推荐级且无扣分标签的食物（蔬菜、水果、蛋奶、粗粮），大份或吃撑都按 1 份算，不额外扣分。<br>' +
+    '<b>5. 零分饮品</b>：纯茶、黑咖啡、无糖气泡水适量喝不计分，随手记一下不影响成绩。<br>' +
+    '<b>6. 自己填</b>：按关键词自动分析等级和标签，写了“无糖/三分糖”会自动去掉添加糖扣分，确认前可手动改。<br><br>' +
     '<b>日扣分</b>：全部相加。≤6 优秀，7-11 良好，≥12 偏高（圆环满分 18）。<br><br>' +
-    '例：蛋炒饭（限制 3 + 高油 1 + 精制 1 = 5 分），吃撑后 6.5 分。<br><br>' +
+    '例：蛋炒饭（限制 3 + 高油 1 + 精制 1 = 5 分），吃撑后 8.5 分，小份则 3.5 分。<br><br>' +
     '<b>参考要点</b>：每天谷薯 250-400g（一半粗粮）、蔬菜 300-500g、水果 200-350g、奶 300ml、鱼禽蛋瘦肉 120-200g、大豆坚果 25-35g；油 25-30g、盐＜5g、添加糖＜25g。<br><br>' +
     '这套规则是简化粗筛，不是医学判断；有慢性病或特殊需求请遵医嘱。' +
     '</div><div class="sheet-foot"><button class="btn primary" data-act="closesheet">知道了</button></div>');
@@ -1999,9 +2051,9 @@ function handle(act, ds) {
     case 'extraportion': {
       const log = state.logs[today];
       if (log && log.extras && log.extras[ds.idx]) {
-        const order = ['less', 'ok', 'over'];
+        const order = Object.keys(PORTION);
         const cur = log.extras[ds.idx].portion || 'ok';
-        log.extras[ds.idx].portion = order[(order.indexOf(cur) + 1) % 3];
+        log.extras[ds.idx].portion = order[(order.indexOf(cur) + 1) % order.length];
         save(); render(true);
       }
       break;
