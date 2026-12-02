@@ -1,5 +1,5 @@
 /* 离线缓存：安装后离线也能打开，数据仍存在本机 */
-const CACHE = 'acne-diet-v6';
+const CACHE = 'health-diet-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -19,13 +19,15 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      /* 只清理本应用自己的旧缓存，不影响同域名下的其他版本 */
+      .then(keys => Promise.all(keys.filter(k => k.indexOf('health-diet-') === 0 && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  if (new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
     caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
       const copy = res.clone();

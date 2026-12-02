@@ -6,27 +6,30 @@
 <meta name="theme-color" content="#F6F4EE">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="饮食管家">
+<meta name="apple-mobile-web-app-title" content="饮食健康">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="application-name" content="饮食管家">
+<meta name="application-name" content="饮食健康">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<title>饮食管家 · 痘痘版</title>
+<title>饮食管家 · 健康版</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
-  background:#EDEAE1;color:#20241F;line-height:1.55;font-size:15px;
+  background:#FDF1DE;color:#4A3728;line-height:1.55;font-size:15px;
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
 }
-#app{max-width:520px;margin:0 auto;padding:18px 16px 104px;min-height:100vh;background:#F6F4EE}
+#app{max-width:520px;margin:0 auto;padding:18px 16px 104px;min-height:100vh;background:#FFFBF3}
 h1,h2,h3,p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
-.muted{color:#8B8F86;font-size:12.5px}
-.kicker{font-size:12px;letter-spacing:.08em;color:#8B8F86;text-transform:uppercase}
+.muted{color:#9A8768;font-size:12.5px}
+.kicker{font-size:12px;letter-spacing:.08em;color:#9A8768;text-transform:uppercase}
 
 /* 顶部 */
+.bear{flex:0 0 auto;filter:drop-shadow(0 6px 12px rgba(200,155,110,.3));animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion: reduce){.bear{animation:none}}
 .hero{padding:6px 2px 16px}
 .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .hero h1{font-size:23px;letter-spacing:-.01em;margin-top:2px}
@@ -34,47 +37,47 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ring{position:relative;width:96px;height:96px;flex:0 0 auto}
 .ring svg{width:96px;height:96px;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:7;stroke-linecap:round}
-.ring .track{stroke:#E8E4D8}
+.ring .track{stroke:#F0E4D2}
 .ring .bar{transition:stroke-dashoffset .5s ease}
 .ring-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
 .ring-num b{font-size:23px;font-weight:650}
-.ring-num span{font-size:11px;color:#9A9E95}
+.ring-num span{font-size:11px;color:#B3A188}
 .hero-info{flex:1;min-width:0}
 .lv{font-size:13px;font-weight:650;letter-spacing:.02em}
-.hero-info p{font-size:13px;color:#5C6159;margin-top:4px}
-.mini{margin-top:7px;font-size:12px;color:#9A9E95}
+.hero-info p{font-size:13px;color:#6B5A45;margin-top:4px}
+.mini{margin-top:7px;font-size:12px;color:#B3A188}
 
 /* 卡片 */
-.card{background:#fff;border-radius:18px;padding:14px 15px;margin-bottom:12px;box-shadow:0 1px 2px rgba(32,36,31,.04),0 6px 18px rgba(32,36,31,.035)}
+.card{background:#fff;border-radius:22px;padding:16px 16px;margin-bottom:13px;box-shadow:0 2px 4px rgba(176,134,79,.05),0 10px 24px rgba(176,134,79,.07)}
 .card.meal{position:relative;overflow:hidden}
 .meal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.slot{display:inline-block;font-size:11.5px;color:#7C8178;letter-spacing:.04em}
+.slot{display:inline-block;font-size:11.5px;color:#8C7A62;letter-spacing:.04em}
 .meal-head h3{font-size:17.5px;margin-top:1px;letter-spacing:-.01em}
-.ghost{background:#F4F2EC;border:0;border-radius:9px;padding:5px 10px;font-size:12.5px;color:#5C6159}
-.ghost:active{background:#ECE9E0}
+.ghost{background:#FAF3E7;border:0;border-radius:9px;padding:5px 10px;font-size:12.5px;color:#6B5A45}
+.ghost:active{background:#F3EAD9}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{font-size:11.5px;padding:3px 8px;border-radius:999px;background:#F2F0E9;color:#6C7169}
+.chip{font-size:11.5px;padding:3px 8px;border-radius:999px;background:#F2F0E9;color:#857254}
 .chip.low{background:#E7F1E8;color:#356B4C}
 .chip.mid{background:#FBF0DF;color:#9A651F}
 .chip.high{background:#FAE6E3;color:#9E3F35}
-.hint{margin-top:9px;font-size:12.5px;color:#8B8F86;background:#F7F5EF;border-radius:10px;padding:7px 9px}
+.hint{margin-top:9px;font-size:12.5px;color:#9A8768;background:#FBF4E8;border-radius:10px;padding:7px 9px}
 .hint.warn{background:#FBF0DF;color:#8A5A1C}
 
 /* 份量三键 */
 .portion{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
 .portion button{
-  border:1px solid #E8E4D8;background:#FCFBF7;border-radius:12px;padding:10px 4px;
-  font-size:13px;color:#4C514A;transition:.12s;
+  border:1px solid #F0E4D2;background:#FFFDF8;border-radius:12px;padding:10px 4px;
+  font-size:13px;color:#5E4C38;transition:.12s;
 }
 .portion button:active{transform:scale(.97);background:#F1EEE5}
 .portion button.over{color:#9E3F35}
 .meal-foot{display:flex;justify-content:space-between;align-items:center;margin-top:9px}
-.link{background:none;border:0;padding:2px 0;font-size:12.5px;color:#8B8F86;text-decoration:underline;text-underline-offset:2px}
+.link{background:none;border:0;padding:2px 0;font-size:12.5px;color:#9A8768;text-decoration:underline;text-underline-offset:2px}
 
 /* 已记录状态 */
 .done-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .done-title{font-size:16px;font-weight:600}
-.done-meta{font-size:12.5px;color:#8B8F86;margin-top:2px}
+.done-meta{font-size:12.5px;color:#9A8768;margin-top:2px}
 .done-score{font-size:13px;font-weight:650;color:#356B4C;white-space:nowrap}
 .card.done{background:#FBFCF9;border:1px solid #E9EFE7;box-shadow:none}
 .tagadj{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:#E7F1E8;color:#356B4C;margin-left:6px;vertical-align:2px}
@@ -85,24 +88,28 @@ button{font:inherit;color:inherit;cursor:pointer}
 .adj-list{margin:9px 0 0;padding-left:17px;font-size:13px;color:#6B5B42}
 .adj-list li{margin:4px 0}
 .adj-actions{display:flex;gap:8px;margin-top:12px}
-.btn{flex:1;border:1px solid #E4DFD2;background:#fff;border-radius:11px;padding:9px;font-size:13px}
-.btn.primary{background:#3F7A57;border-color:#3F7A57;color:#fff;font-weight:600}
-.btn.primary:active{background:#356B4C}
+.btn{flex:1;border:1px solid #EDE0CB;background:#fff;border-radius:11px;padding:9px;font-size:13px}
+.btn.primary{background:#C89B6E;border-color:#C89B6E;color:#fff;font-weight:600;box-shadow:0 3px 10px rgba(200,155,110,.28)}
+.btn.primary:active{background:#B0864F}
 
 /* 加餐卡 */
 .extra-list{margin-top:10px;display:flex;flex-direction:column;gap:7px}
-.extra-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#F7F5EF;border-radius:11px;padding:8px 10px;font-size:13px}
+.extra-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#FBF4E8;border-radius:11px;padding:8px 10px;font-size:13px}
 .extra-row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.extra-row .pt{font-size:11.5px;color:#8B8F86}
+.extra-row .pt{font-size:11.5px;color:#9A8768}
 .iconbtn{background:none;border:0;color:#A6AAA1;font-size:16px;padding:0 2px;line-height:1}
 .addbtn{background:#E7F1E8;border:0;border-radius:10px;padding:6px 11px;font-size:12.5px;color:#356B4C;font-weight:600}
 
-/* 皮肤打卡 */
+/* 今日状态 */
 .skin .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:11px 0}
+.gcell{display:flex;align-items:center;gap:5px;border:1px solid #EDE9DF;background:#FFFDF8;border-radius:10px;padding:8px 9px;font-size:12px;color:#9A8768}
+.gcell.on{background:#E7F1E8;border-color:#B9D6C1;color:#2F5C43;font-weight:600}
+.gcell .gm{font-size:11px}
 .skin-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:11px 0}
-.skin-chips button{border:1px solid #E8E4D8;background:#FCFBF7;border-radius:10px;padding:9px 0;font-size:13px;color:#6C7169}
+.skin-chips button{border:1px solid #F0E4D2;background:#FFFDF8;border-radius:10px;padding:9px 0;font-size:13px;color:#857254}
 .skin-chips button.on{background:#3F7A57;border-color:#3F7A57;color:#fff;font-weight:600}
-.pill{border:1px solid #E8E4D8;background:#FCFBF7;border-radius:999px;padding:5px 12px;font-size:12.5px;color:#6C7169}
+.pill{border:1px solid #F0E4D2;background:#FFFDF8;border-radius:999px;padding:5px 12px;font-size:12.5px;color:#857254}
 .pill.on{background:#FAE6E3;border-color:#F2D3CE;color:#9E3F35}
 
 /* 提示条 */
@@ -112,63 +119,76 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* 一周 */
 .week-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.seg{display:inline-flex;background:#EFECE3;border-radius:11px;padding:3px}
-.seg button{border:0;background:none;border-radius:9px;padding:6px 13px;font-size:12.5px;color:#7C8178}
-.seg button.on{background:#fff;color:#20241F;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.wrow{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #EFECE3}
+.seg{display:inline-flex;background:#F6EDDF;border-radius:11px;padding:3px}
+.seg button{border:0;background:none;border-radius:9px;padding:6px 13px;font-size:12.5px;color:#8C7A62}
+.seg button.on{background:#fff;color:#4A3728;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.wrow{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #F6EDDF}
 .wrow:last-child{border-bottom:0}
 .wrow.today{background:#FBFCF9;margin:0 -8px;padding:10px 8px;border-radius:12px}
 .wdate b{display:block;font-size:13px}
-.wdate span{font-size:11.5px;color:#9A9E95}
+.wdate span{font-size:11.5px;color:#B3A188}
 .wmeals{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .wchip{text-align:left;border:1px solid #EDE9DF;background:#fff;border-radius:10px;padding:7px 8px;min-width:0}
-.wchip .k{display:block;font-size:10.5px;color:#A0A49B}
+.wchip .k{display:block;font-size:10.5px;color:#B5A48C}
 .wchip .v{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .wchip.r3 .v{color:#9E3F35}
 .wchip.r2 .v{color:#8A5A1C}
 .wchip .dn{color:#9A651F;font-size:10px;margin-left:2px}
-.legend{font-size:12px;color:#8B8F86;margin-top:12px;line-height:1.7}
-.legend b{color:#4C514A;font-weight:600}
+.legend{font-size:12px;color:#9A8768;margin-top:12px;line-height:1.7}
+.legend b{color:#5E4C38;font-weight:600}
 
 /* 记录 */
+/* 月历 */
+.cal-head{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:6px}
+.cal-head span{text-align:center;font-size:11px;color:#B5A48C}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-cell{aspect-ratio:1;border:1px solid #F6EDDF;background:#FFFDF8;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;font-size:12px;color:#9A8768}
+.cal-cell.blank{border:0;background:transparent}
+.cal-cell.has{font-weight:600;border-color:transparent}
+.cal-cell.today{box-shadow:0 0 0 2px #3F7A57 inset}
+.cal-cell .cs{font-size:9.5px;opacity:.85;line-height:1}
+.g3{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.stat{background:#FBF4E8;border-radius:11px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.stat b{font-size:18px}
+.stat span{font-size:11.5px;color:#9A8768}
 .bars{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:14px}
 .barwrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
 .bar{width:100%;border-radius:6px 6px 3px 3px;min-height:4px;transition:height .4s}
-.barlabel{font-size:10.5px;color:#9A9E95}
+.barlabel{font-size:10.5px;color:#B3A188}
 .histrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #F0EDE4;font-size:13px}
 .histrow:last-child{border-bottom:0}
 .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
-.histrow .d{width:52px;color:#6C7169}
+.histrow .d{width:52px;color:#857254}
 .histrow .s{margin-left:auto;font-variant-numeric:tabular-nums}
 
 /* 设置 */
 .sec{background:#fff;border-radius:18px;padding:15px;margin-bottom:12px;box-shadow:0 1px 2px rgba(32,36,31,.04)}
 .sec h3{font-size:14.5px;margin-bottom:3px}
-.sec .desc{font-size:12.5px;color:#8B8F86;margin-bottom:11px}
+.sec .desc{font-size:12.5px;color:#9A8768;margin-bottom:11px}
 .optlist{display:flex;flex-direction:column;gap:8px}
-.opt{display:flex;align-items:center;gap:10px;border:1px solid #EDE9DF;border-radius:12px;padding:10px 12px;background:#FCFBF7;text-align:left}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid #EDE9DF;border-radius:12px;padding:10px 12px;background:#FFFDF8;text-align:left}
 .opt.on{border-color:#3F7A57;background:#F3F8F3}
 .opt .t{font-size:13.5px;font-weight:600}
-.opt .s{font-size:11.5px;color:#8B8F86;margin-top:1px}
+.opt .s{font-size:11.5px;color:#9A8768;margin-top:1px}
 .opt .mrk{margin-left:auto;width:16px;height:16px;border-radius:50%;border:1.5px solid #D8D3C6;flex:0 0 auto}
 .opt.on .mrk{border-color:#3F7A57;background:#3F7A57;box-shadow:inset 0 0 0 3px #fff}
 .stepper{display:flex;align-items:center;gap:12px}
-.stepper button{width:34px;height:34px;border-radius:10px;border:1px solid #E4DFD2;background:#FCFBF7;font-size:17px;line-height:1}
+.stepper button{width:34px;height:34px;border-radius:10px;border:1px solid #EDE0CB;background:#FFFDF8;font-size:17px;line-height:1}
 .stepper b{font-size:16px;min-width:26px;text-align:center}
 .foodrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #F2EFE7}
 .foodrow:last-child{border-bottom:0}
 .foodrow .nm{font-size:13.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.foodgroup{font-size:11.5px;color:#A0A49B;letter-spacing:.05em;margin:12px 0 2px}
+.foodgroup{font-size:11.5px;color:#B5A48C;letter-spacing:.05em;margin:12px 0 2px}
 .danger{color:#9E3F35}
-.small{font-size:12px;color:#8B8F86;line-height:1.7}
+.small{font-size:12px;color:#9A8768;line-height:1.7}
 
 /* 底部导航 */
 #tabbar{
   position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;
   display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));
-  background:rgba(252,251,247,.94);backdrop-filter:blur(14px);border-top:1px solid #E8E4D8;z-index:40;
+  background:rgba(252,251,247,.94);backdrop-filter:blur(14px);border-top:1px solid #F0E4D2;z-index:40;
 }
-#tabbar button{border:0;background:none;border-radius:12px;padding:8px 0;font-size:12px;color:#8B8F86}
+#tabbar button{border:0;background:none;border-radius:12px;padding:8px 0;font-size:12px;color:#9A8768}
 #tabbar button.on{color:#2F5C43;font-weight:650;background:#E7F1E8}
 
 /* 弹层 */
@@ -176,33 +196,33 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sheet-bg{position:absolute;inset:0;background:rgba(32,36,31,.32);opacity:0;transition:.2s}
 .sheet{
   position:absolute;left:50%;bottom:0;transform:translate(-50%,100%);width:100%;max-width:520px;
-  background:#FCFBF7;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+  background:#FFFDF8;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));
   max-height:84vh;overflow:auto;transition:transform .24s cubic-bezier(.2,.8,.3,1);
 }
 .sheet-wrap.open{pointer-events:auto}
 .sheet-wrap.open .sheet-bg{opacity:1}
 .sheet-wrap.open .sheet{transform:translate(-50%,0)}
 .sheet h2{font-size:17px;margin-bottom:3px}
-.sheet .sub{font-size:12.5px;color:#8B8F86;margin-bottom:12px}
+.sheet .sub{font-size:12.5px;color:#9A8768;margin-bottom:12px}
 .grab{width:38px;height:4px;border-radius:2px;background:#DFDACC;margin:0 auto 14px}
-.sheet-top{position:sticky;top:-18px;background:#FCFBF7;padding:4px 0 10px;margin-bottom:2px;z-index:3}
+.sheet-top{position:sticky;top:-18px;background:#FFFDF8;padding:4px 0 10px;margin-bottom:2px;z-index:3}
 .sheet-top .grab{margin:0 auto}
-.sheet-x{position:absolute;right:14px;top:10px;width:30px;height:30px;border-radius:50%;border:0;background:#EFECE3;color:#6C7169;font-size:17px;line-height:1;padding:0;z-index:4}
+.sheet-x{position:absolute;right:14px;top:10px;width:30px;height:30px;border-radius:50%;border:0;background:#F6EDDF;color:#857254;font-size:17px;line-height:1;padding:0;z-index:4}
 .picklist{display:flex;flex-direction:column;gap:8px}
 .pick{display:flex;align-items:center;gap:10px;border:1px solid #EDE9DF;border-radius:13px;padding:11px 12px;background:#fff;text-align:left}
 .pick.sel{border-color:#3F7A57;background:#F3F8F3}
 .pick .nm{font-size:14px;flex:1;min-width:0}
-.pick .sc{font-size:12px;color:#8B8F86}
+.pick .sc{font-size:12px;color:#9A8768}
 .pick .box{width:18px;height:18px;border-radius:6px;border:1.5px solid #D8D3C6;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
 .pick.sel .box{background:#3F7A57;border-color:#3F7A57}
-.sheet-foot{position:sticky;bottom:-18px;background:linear-gradient(to top,#FCFBF7 70%,rgba(252,251,247,0));padding:12px 0 18px;margin-top:6px}
+.sheet-foot{position:sticky;bottom:-18px;background:linear-gradient(to top,#FFFDF8 70%,rgba(252,251,247,0));padding:12px 0 18px;margin-top:6px}
 .sheet-foot .btn.primary{width:100%;flex:none;padding:12px;font-size:14px}
 .field{display:block;margin-bottom:14px}
-.field>span{display:block;font-size:12.5px;color:#7C8178;margin-bottom:6px}
-.field input{width:100%;border:1px solid #E4DFD2;border-radius:11px;padding:11px 12px;font:inherit;font-size:14px;background:#fff}
+.field>span{display:block;font-size:12.5px;color:#8C7A62;margin-bottom:6px}
+.field input{width:100%;border:1px solid #EDE0CB;border-radius:11px;padding:11px 12px;font:inherit;font-size:14px;background:#fff}
 .field input:focus{outline:2px solid #DCEBDF;border-color:#3F7A57}
 .chiprow{display:flex;flex-wrap:wrap;gap:7px}
-.chipbtn{border:1px solid #E4DFD2;background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;color:#6C7169}
+.chipbtn{border:1px solid #EDE0CB;background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;color:#857254}
 .chipbtn.on{background:#E7F1E8;border-color:#B9D6C1;color:#2F5C43;font-weight:600}
 .sheet-actions{display:flex;gap:8px;margin-top:6px}
 .toast{
@@ -213,7 +233,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .proj{font-size:12.5px;margin-top:8px}
 .proj.bad{color:#9E3F35}
-.empty{text-align:center;color:#A0A49B;font-size:12.5px;padding:18px 0}
+.empty{text-align:center;color:#B5A48C;font-size:12.5px;padding:18px 0}
 </style>
 </head>
 <body>
@@ -232,23 +252,34 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <script>
 /* ============================================================
-   饮食管家 · 痘痘版（单机版，数据存本机 localStorage）
-   评分 = 风险分(低1/中2/高3) + 标签分(高糖GI+1 / 乳制品+1 / 油炸+1)
+   饮食管家 · 健康版（单机版，数据存本机 localStorage）
+   依据《中国居民膳食指南(2022)》
+   评分 = 等级分(推荐1/适量2/限制3) + 扣分标签(添加糖/高油/精制/加工肉 各+1)
           再乘份量系数(没吃饱0.7 / 刚好1.0 / 吃撑1.3)
-   日负荷：≤8 低，9-15 中，≥16 高
+   日扣分：≤6 优秀，7-11 良好，≥12 偏高
    ============================================================ */
 
-const LS_KEY = 'acne_diet_v1';
+const LS_KEY = 'healthy_diet_v1';
 
 const RISK = {
-  1: { label: '低', cls: 'low', color: '#356B4C' },
-  2: { label: '中', cls: 'mid', color: '#9A651F' },
-  3: { label: '高', cls: 'high', color: '#9E3F35' }
+  1: { label: '推荐', cls: 'low', color: '#356B4C' },
+  2: { label: '适量', cls: 'mid', color: '#9A651F' },
+  3: { label: '限制', cls: 'high', color: '#9E3F35' }
 };
 const TAGS = {
-  gi:    { label: '高糖/GI' },
-  dairy: { label: '乳制品' },
-  fried: { label: '油炸/油多' }
+  sugar:     { label: '添加糖' },
+  oil:       { label: '高油/油炸' },
+  refined:   { label: '精制/低纤维' },
+  processed: { label: '加工肉/腌制' }
+};
+/* 膳食结构分组（对应膳食宝塔） */
+const GROUPS = {
+  grain:   { label: '谷薯类' },
+  veg:     { label: '蔬菜' },
+  fruit:   { label: '水果' },
+  protein: { label: '鱼肉蛋' },
+  dairy:   { label: '奶类' },
+  soy:     { label: '大豆坚果' }
 };
 const SLOTS = {
   breakfast: { label: '早餐' },
@@ -265,74 +296,94 @@ const WD = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'
 const DEFAULT_SETTINGS = {
   mode: 'gentle',        // gentle 温和 / strict 严格 / notice 只提示
   cut: 15,               // 吃撑后下一餐减量百分比
-  weeklyHighLimit: 4,    // 每周高致痘主餐上限
-  snackAlert: true,      // 高致痘零食预警
+  weeklyHighLimit: 4,    // 每周限制级主餐上限
+  snackAlert: true,      // 高油高糖零食预警
   intro: false           // 是否已看过引导
 };
 
 const DEFAULT_FOODS = [
-  { id:'b1', name:'肉包',        cat:'breakfast', slots:['breakfast'], risk:2, tags:['gi'] },
-  { id:'b2', name:'素包',        cat:'breakfast', slots:['breakfast'], risk:1, tags:['gi'] },
-  { id:'b3', name:'甜豆浆',      cat:'breakfast', slots:['breakfast'], risk:2, tags:['gi'] },
-  { id:'b4', name:'无糖豆浆',    cat:'breakfast', slots:['breakfast','snack','late'], risk:1, tags:[] },
-  { id:'b5', name:'水煮蛋',      cat:'breakfast', slots:['breakfast','snack','late'], risk:1, tags:[] },
-  { id:'b6', name:'白粥',        cat:'breakfast', slots:['breakfast','late'], risk:2, tags:['gi'] },
-  { id:'b7', name:'煎饼',        cat:'breakfast', slots:['breakfast'], risk:2, tags:['gi','fried'] },
-  { id:'b8', name:'红薯',        cat:'breakfast', slots:['breakfast','late'], risk:1, tags:['gi'] },
-  { id:'b9', name:'小米粥',      cat:'breakfast', slots:['breakfast','late'], risk:1, tags:['gi'] },
-  { id:'b10', name:'茶叶蛋',     cat:'breakfast', slots:['breakfast','snack','late'], risk:1, tags:[] },
-  { id:'b11', name:'蒸玉米',     cat:'breakfast', slots:['breakfast','snack','late'], risk:1, tags:[] },
-  { id:'b12', name:'馒头',       cat:'breakfast', slots:['breakfast'], risk:2, tags:['gi'] },
-  { id:'b13', name:'蒸饺（素）', cat:'breakfast', slots:['breakfast'], risk:2, tags:['gi'] },
-  { id:'m1', name:'食堂二荤一素', cat:'main', slots:['lunch','dinner'], risk:2, tags:['fried'] },
-  { id:'m2', name:'健康自选菜',   cat:'main', slots:['lunch','dinner','late'], risk:1, tags:[] },
-  { id:'m3', name:'兰州拉面',     cat:'main', slots:['lunch','dinner','late'], risk:2, tags:['gi'] },
-  { id:'m4', name:'蛋炒饭',       cat:'main', slots:['lunch','dinner'], risk:3, tags:['gi','fried'] },
-  { id:'m5', name:'鸡公煲',       cat:'main', slots:['lunch','dinner'], risk:3, tags:['fried','gi'] },
-  { id:'m6', name:'烤鸭饭',       cat:'main', slots:['lunch','dinner'], risk:3, tags:['fried','gi'] },
-  { id:'m7', name:'冒菜',         cat:'main', slots:['lunch','dinner'], risk:3, tags:['fried'] },
-  { id:'m8', name:'炒面',         cat:'main', slots:['lunch','dinner'], risk:3, tags:['gi','fried'] },
-  { id:'m9', name:'米饭套餐（清淡窗口）', cat:'main', slots:['lunch','dinner'], risk:1, tags:[] },
-  { id:'m10', name:'黄焖鸡米饭',  cat:'main', slots:['lunch','dinner'], risk:2, tags:['gi'] },
-  { id:'m11', name:'番茄鸡蛋面',  cat:'main', slots:['lunch','dinner','late'], risk:1, tags:['gi'] },
-  { id:'m12', name:'清汤麻辣烫（多菜）', cat:'main', slots:['lunch','dinner'], risk:2, tags:[] },
-  { id:'m13', name:'水饺',        cat:'main', slots:['lunch','dinner','late'], risk:2, tags:['gi'] },
-  { id:'m14', name:'麻辣香锅',    cat:'main', slots:['lunch','dinner'], risk:3, tags:['fried','gi'] },
-  { id:'m15', name:'烤冷面',      cat:'main', slots:['lunch','dinner','late'], risk:3, tags:['gi','fried'] },
-  { id:'s1', name:'酸奶',         cat:'snack', slots:['snack','late'], risk:2, tags:['dairy','gi'] },
-  { id:'s2', name:'坚果（一小把）', cat:'snack', slots:['snack','late'], risk:2, tags:[] },
-  { id:'s3', name:'饼干',         cat:'snack', slots:['snack','late'], risk:3, tags:['gi','fried'] },
-  { id:'s4', name:'奶茶',         cat:'snack', slots:['snack','late'], risk:3, tags:['dairy','gi'] },
-  { id:'s5', name:'水果（苹果/蓝莓）', cat:'snack', slots:['snack','late'], risk:1, tags:[] },
-  { id:'s6', name:'毛豆',         cat:'snack', slots:['snack','late'], risk:1, tags:[] },
-  { id:'s7', name:'黑巧（一小块）', cat:'snack', slots:['snack','late'], risk:2, tags:['gi'] },
-  { id:'s8', name:'关东煮（萝卜/海带）', cat:'snack', slots:['snack','late'], risk:1, tags:[] },
-  { id:'s9', name:'无糖酸奶',     cat:'snack', slots:['snack','late'], risk:1, tags:['dairy'] },
-  { id:'s10', name:'美式咖啡（无糖）', cat:'snack', slots:['breakfast','snack','late'], risk:1, tags:[] },
-  { id:'s11', name:'烤肠',        cat:'snack', slots:['snack','late'], risk:3, tags:['fried'] },
-  { id:'s12', name:'冰红茶（含糖饮料）', cat:'snack', slots:['snack','late'], risk:3, tags:['gi'] },
-  { id:'b14', name:'油条',        cat:'breakfast', slots:['breakfast'], risk:3, tags:['gi','fried'] },
-  { id:'b15', name:'豆腐脑（咸）', cat:'breakfast', slots:['breakfast','snack','late'], risk:1, tags:[] },
-  { id:'b16', name:'燕麦（无糖）', cat:'breakfast', slots:['breakfast'], risk:1, tags:[] },
-  { id:'m16', name:'酸辣粉',      cat:'main', slots:['lunch','dinner','late'], risk:3, tags:['gi','fried'] },
-  { id:'m17', name:'螺蛳粉',      cat:'main', slots:['lunch','dinner','late'], risk:3, tags:['gi','fried'] },
-  { id:'m18', name:'汉堡',        cat:'main', slots:['lunch','dinner','late'], risk:3, tags:['gi','fried'] },
-  { id:'m19', name:'披萨',        cat:'main', slots:['lunch','dinner','late'], risk:3, tags:['gi','fried','dairy'] },
-  { id:'m20', name:'寿司',        cat:'main', slots:['lunch','dinner'], risk:2, tags:['gi'] },
-  { id:'m21', name:'石锅拌饭',    cat:'main', slots:['lunch','dinner'], risk:2, tags:['gi'] },
-  { id:'m22', name:'清蒸鱼套餐',  cat:'main', slots:['lunch','dinner'], risk:1, tags:[] },
-  { id:'m23', name:'白切鸡饭',    cat:'main', slots:['lunch','dinner'], risk:1, tags:[] },
-  { id:'m24', name:'番茄炒蛋盖饭', cat:'main', slots:['lunch','dinner'], risk:2, tags:['gi'] },
-  { id:'m25', name:'麻婆豆腐饭',  cat:'main', slots:['lunch','dinner'], risk:2, tags:['gi'] },
-  { id:'m26', name:'牛肉汤面',    cat:'main', slots:['lunch','dinner','late'], risk:2, tags:['gi'] },
-  { id:'s13', name:'薯片',        cat:'snack', slots:['snack','late'], risk:3, tags:['gi','fried'] },
-  { id:'s14', name:'可乐',        cat:'snack', slots:['snack','late'], risk:3, tags:['gi'] },
-  { id:'s15', name:'果汁（瓶装）', cat:'snack', slots:['snack','late'], risk:3, tags:['gi'] },
-  { id:'s16', name:'冰淇淋',      cat:'snack', slots:['snack','late'], risk:3, tags:['dairy','gi'] },
-  { id:'s17', name:'蛋糕',        cat:'snack', slots:['snack','late'], risk:3, tags:['dairy','gi'] },
-  { id:'s18', name:'黄瓜/小番茄', cat:'snack', slots:['snack','late'], risk:1, tags:[] },
-  { id:'s19', name:'红枣（几颗）', cat:'snack', slots:['snack','late'], risk:1, tags:[] },
-  { id:'s20', name:'爆米花',      cat:'snack', slots:['snack','late'], risk:3, tags:['gi','fried'] }
+  /* 早餐 */
+  { id:'b1', name:'水煮蛋',        cat:'breakfast', slots:['breakfast','snack','late'], risk:1, tags:[], grp:['protein'] },
+  { id:'b2', name:'茶叶蛋',        cat:'breakfast', slots:['breakfast','snack','late'], risk:1, tags:[], grp:['protein'] },
+  { id:'b3', name:'无糖豆浆',      cat:'breakfast', slots:['breakfast','snack','late'], risk:1, tags:[], grp:['soy'] },
+  { id:'b4', name:'燕麦（无糖）',  cat:'breakfast', slots:['breakfast'], risk:1, tags:[], grp:['grain'] },
+  { id:'b5', name:'小米粥',        cat:'breakfast', slots:['breakfast','late'], risk:1, tags:[], grp:['grain'] },
+  { id:'b6', name:'蒸玉米',        cat:'breakfast', slots:['breakfast','snack','late'], risk:1, tags:[], grp:['grain'] },
+  { id:'b7', name:'红薯',          cat:'breakfast', slots:['breakfast','late'], risk:1, tags:[], grp:['grain'] },
+  { id:'b8', name:'豆腐脑（咸）',  cat:'breakfast', slots:['breakfast','snack'], risk:1, tags:[], grp:['soy'] },
+  { id:'b9', name:'素包',          cat:'breakfast', slots:['breakfast'], risk:2, tags:['refined'], grp:['grain'] },
+  { id:'b10', name:'肉包',         cat:'breakfast', slots:['breakfast'], risk:2, tags:['refined'], grp:['grain','protein'] },
+  { id:'b11', name:'白粥',         cat:'breakfast', slots:['breakfast','late'], risk:2, tags:['refined'], grp:['grain'] },
+  { id:'b12', name:'馒头',         cat:'breakfast', slots:['breakfast'], risk:2, tags:['refined'], grp:['grain'] },
+  { id:'b13', name:'蒸饺（素）',   cat:'breakfast', slots:['breakfast'], risk:2, tags:['refined'], grp:['grain'] },
+  { id:'b14', name:'甜豆浆',       cat:'breakfast', slots:['breakfast'], risk:3, tags:['sugar'], grp:['soy'] },
+  { id:'b15', name:'煎饼',         cat:'breakfast', slots:['breakfast'], risk:3, tags:['oil','refined'], grp:['grain'] },
+  { id:'b16', name:'油条',         cat:'breakfast', slots:['breakfast'], risk:3, tags:['oil','refined'], grp:['grain'] },
+  /* 正餐 */
+  { id:'m1', name:'健康自选菜（半荤半素）', cat:'main', slots:['lunch','dinner'], risk:1, tags:[], grp:['veg','protein'] },
+  { id:'m2', name:'米饭套餐（清淡窗口）', cat:'main', slots:['lunch','dinner'], risk:1, tags:[], grp:['grain','veg'] },
+  { id:'m3', name:'清蒸鱼套餐',    cat:'main', slots:['lunch','dinner'], risk:1, tags:[], grp:['protein','grain'] },
+  { id:'m4', name:'白切鸡饭',      cat:'main', slots:['lunch','dinner'], risk:1, tags:[], grp:['protein','grain'] },
+  { id:'m5', name:'番茄鸡蛋面',    cat:'main', slots:['lunch','dinner','late'], risk:2, tags:['refined'], grp:['grain','protein'] },
+  { id:'m6', name:'清汤麻辣烫（多菜）', cat:'main', slots:['lunch','dinner'], risk:2, tags:[], grp:['veg'] },
+  { id:'m7', name:'食堂二荤一素',  cat:'main', slots:['lunch','dinner'], risk:2, tags:['oil'], grp:['protein','veg'] },
+  { id:'m8', name:'兰州拉面',      cat:'main', slots:['lunch','dinner','late'], risk:2, tags:['refined'], grp:['grain'] },
+  { id:'m9', name:'水饺',          cat:'main', slots:['lunch','dinner','late'], risk:2, tags:['refined'], grp:['grain','protein'] },
+  { id:'m10', name:'黄焖鸡米饭',   cat:'main', slots:['lunch','dinner'], risk:2, tags:['oil','refined'], grp:['protein','grain'] },
+  { id:'m11', name:'寿司',         cat:'main', slots:['lunch','dinner'], risk:2, tags:['refined'], grp:['grain'] },
+  { id:'m12', name:'石锅拌饭',     cat:'main', slots:['lunch','dinner'], risk:2, tags:['refined'], grp:['grain','veg'] },
+  { id:'m13', name:'番茄炒蛋盖饭', cat:'main', slots:['lunch','dinner'], risk:2, tags:['refined'], grp:['grain','protein'] },
+  { id:'m14', name:'麻婆豆腐饭',   cat:'main', slots:['lunch','dinner'], risk:2, tags:['oil','refined'], grp:['grain','soy'] },
+  { id:'m15', name:'牛肉汤面',     cat:'main', slots:['lunch','dinner','late'], risk:2, tags:['refined'], grp:['grain','protein'] },
+  { id:'m16', name:'蛋炒饭',       cat:'main', slots:['lunch','dinner'], risk:3, tags:['oil','refined'], grp:['grain'] },
+  { id:'m17', name:'炒面',         cat:'main', slots:['lunch','dinner'], risk:3, tags:['oil','refined'], grp:['grain'] },
+  { id:'m18', name:'鸡公煲',       cat:'main', slots:['lunch','dinner'], risk:3, tags:['oil'], grp:['protein'] },
+  { id:'m19', name:'烤鸭饭',       cat:'main', slots:['lunch','dinner'], risk:3, tags:['oil'], grp:['protein','grain'] },
+  { id:'m20', name:'冒菜',         cat:'main', slots:['lunch','dinner'], risk:3, tags:['oil'], grp:['veg'] },
+  { id:'m21', name:'麻辣香锅',     cat:'main', slots:['lunch','dinner'], risk:3, tags:['oil','processed'], grp:['veg'] },
+  { id:'m22', name:'烤冷面',       cat:'main', slots:['lunch','dinner','late'], risk:3, tags:['oil','refined'], grp:['grain'] },
+  { id:'m23', name:'酸辣粉',       cat:'main', slots:['lunch','dinner','late'], risk:3, tags:['oil','refined'], grp:['grain'] },
+  { id:'m24', name:'螺蛳粉',       cat:'main', slots:['lunch','dinner','late'], risk:3, tags:['oil','processed'], grp:['grain'] },
+  { id:'m25', name:'汉堡',         cat:'main', slots:['lunch','dinner','late'], risk:3, tags:['refined','processed'], grp:['grain','protein'] },
+  { id:'m26', name:'披萨',         cat:'main', slots:['lunch','dinner'], risk:3, tags:['refined','oil'], grp:['grain'] },
+  /* 加餐 */
+  { id:'s1', name:'水果（苹果/橙）', cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['fruit'] },
+  { id:'s2', name:'黄瓜/小番茄',   cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['veg'] },
+  { id:'s3', name:'无糖酸奶',      cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['dairy'] },
+  { id:'s4', name:'毛豆',          cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['soy'] },
+  { id:'s5', name:'坚果（一小把）', cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['soy'] },
+  { id:'s6', name:'关东煮（萝卜/海带）', cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['veg'] },
+  { id:'s7', name:'美式咖啡（无糖）', cat:'snack', slots:['breakfast','snack','late'], risk:1, tags:[], grp:[] },
+  { id:'s8', name:'红枣（几颗）',   cat:'snack', slots:['snack','late'], risk:2, tags:['sugar'], grp:['fruit'] },
+  { id:'s9', name:'酸奶（含糖）',   cat:'snack', slots:['snack','late'], risk:2, tags:['sugar'], grp:['dairy'] },
+  { id:'s10', name:'黑巧（一小块）', cat:'snack', slots:['snack','late'], risk:2, tags:['sugar'], grp:[] },
+  { id:'s11', name:'烤肠',         cat:'snack', slots:['snack','late'], risk:3, tags:['oil','processed'], grp:[] },
+  { id:'s12', name:'饼干',         cat:'snack', slots:['snack','late'], risk:3, tags:['sugar','refined'], grp:[] },
+  { id:'s13', name:'奶茶',         cat:'snack', slots:['snack','late'], risk:3, tags:['sugar'], grp:[] },
+  { id:'s14', name:'薯片',         cat:'snack', slots:['snack','late'], risk:3, tags:['oil','refined'], grp:[] },
+  { id:'s15', name:'可乐/含糖饮料', cat:'snack', slots:['snack','late'], risk:3, tags:['sugar'], grp:[] },
+  { id:'s16', name:'果汁（瓶装）',  cat:'snack', slots:['snack','late'], risk:3, tags:['sugar'], grp:[] },
+  { id:'s17', name:'冰淇淋',       cat:'snack', slots:['snack','late'], risk:3, tags:['sugar'], grp:[] },
+  { id:'s18', name:'蛋糕',         cat:'snack', slots:['snack','late'], risk:3, tags:['sugar','refined'], grp:[] },
+  { id:'s19', name:'爆米花',       cat:'snack', slots:['snack','late'], risk:3, tags:['oil','refined'], grp:['grain'] },
+  { id:'s20', name:'冰红茶（含糖）', cat:'snack', slots:['snack','late'], risk:3, tags:['sugar'], grp:[] },
+  /* 补充：推荐级 */
+  { id:'b17', name:'全麦面包',      cat:'breakfast', slots:['breakfast'], risk:1, tags:[], grp:['grain'] },
+  { id:'b18', name:'鸡蛋羹',        cat:'breakfast', slots:['breakfast','snack','late'], risk:1, tags:[], grp:['protein'] },
+  { id:'b19', name:'牛奶',          cat:'breakfast', slots:['breakfast','snack','late'], risk:1, tags:[], grp:['dairy'] },
+  { id:'b20', name:'杂粮粥',        cat:'breakfast', slots:['breakfast','late'], risk:1, tags:[], grp:['grain'] },
+  { id:'b21', name:'蒸南瓜',        cat:'breakfast', slots:['breakfast','snack','late'], risk:1, tags:[], grp:['grain'] },
+  { id:'m27', name:'杂粮饭套餐',    cat:'main', slots:['lunch','dinner'], risk:1, tags:[], grp:['grain','veg'] },
+  { id:'m28', name:'清炒时蔬',      cat:'main', slots:['lunch','dinner'], risk:1, tags:[], grp:['veg'] },
+  { id:'m29', name:'白灼虾',        cat:'main', slots:['lunch','dinner'], risk:1, tags:[], grp:['protein'] },
+  { id:'m30', name:'鸡胸沙拉',      cat:'main', slots:['lunch','dinner'], risk:1, tags:[], grp:['protein','veg'] },
+  { id:'m31', name:'番茄牛腩',      cat:'main', slots:['lunch','dinner'], risk:1, tags:[], grp:['protein','veg'] },
+  { id:'m32', name:'菌菇汤面',      cat:'main', slots:['lunch','dinner','late'], risk:1, tags:[], grp:['grain','veg'] },
+  { id:'m33', name:'清蒸鸡',        cat:'main', slots:['lunch','dinner'], risk:1, tags:[], grp:['protein'] },
+  { id:'m34', name:'荞麦面',        cat:'main', slots:['lunch','dinner'], risk:1, tags:[], grp:['grain'] },
+  { id:'s21', name:'圣女果',        cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['veg'] },
+  { id:'s22', name:'蓝莓',          cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['fruit'] },
+  { id:'s23', name:'原味坚果',      cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['soy'] }
 ];
 
 /* ---------------- 存储 ---------------- */
@@ -344,7 +395,7 @@ const storeOK = (() => {
 let memStore = null;
 
 let state = loadState();
-const ui = { tab: 'today', weekView: 'current', snackSel: new Set(), snackPortion: 'ok', foodDraft: null, customDraft: null, snackSheetSlot: 'snack' };
+const ui = { tab: 'today', weekView: 'current', snackSel: new Set(), snackPortion: 'ok', foodDraft: null, customDraft: null, snackSheetSlot: 'snack', logDraft: null, treatDraft: null, calMonth: null };
 
 function loadState() {
   try {
@@ -376,6 +427,7 @@ if (!state) {
   });
   if (added) localStorage.setItem(LS_KEY + '_touch', String(Date.now()));
 })();
+state.treats = state.treats || {};
 function save() {
   try {
     const raw = JSON.stringify(state);
@@ -413,34 +465,40 @@ const foodById = id => state.foods.find(f => f.id === id);
 // 记录项可以是食物库里的，也可以是临时手填的
 function resolveEntry(e) {
   if (!e) return null;
-  if (e.custom) return { name: e.custom.name, risk: e.custom.risk || 2, tags: e.custom.tags || [], custom: true };
+  if (e.custom) return { name: e.custom.name, risk: e.custom.risk || 2, tags: e.custom.tags || [], grp: e.custom.grp || [], custom: true };
   return foodById(e.foodId) || null;
 }
 
-/* 手填关键词估算：只做粗筛，用户可改 */
+/* 手填关键词估算：按《中国居民膳食指南》粗分类，用户可改 */
 const HEUR_RULES = [
-  { re: /奶茶|奶盖|芝士|奶油|拿铁|蛋糕|冰淇淋|雪糕|布丁|蛋挞|奶昔|乳酪/, tags: ['dairy', 'gi'], risk: 3 },
-  { re: /酸奶|牛奶|奶酪/, tags: ['dairy'], risk: 2 },
-  { re: /薯片|辣条|方便面|泡面|爆米花/, tags: ['gi', 'fried'], risk: 3 },
-  { re: /炸|油条|油饼|酥|薯条|鸡排|鸡米花|烤鸭|烤肉|干锅|红烧|爆炒|干煸|锅包|煎|油泼|炸串|香煎/, tags: ['fried'], risk: 3 },
-  { re: /火锅|麻辣|冒菜|烧烤|烤串|串串|小龙虾|香锅|酸辣粉|螺蛳粉/, tags: ['fried'], risk: 3 },
-  { re: /饼干|曲奇|巧克力|糖|甜|可乐|雪碧|汽水|果汁|蜂蜜|果酱|派|西米露|杨枝甘露|芋圆|糖水|冰红茶|红牛|脉动|功能饮料/, tags: ['gi'], risk: 3 },
-  { re: /炒饭|炒面|拌面|拉面|米线|河粉|粉丝|炒粉|年糕|汤圆|面包|馒头|白粥|粥|米饭|面条|饼|粽|乌冬|意面|挂面|白面|土豆泥|披萨|汉堡|寿司|石锅拌饭/, tags: ['gi'], risk: 2 },
-  { re: /水果|苹果|香蕉|蓝莓|草莓|橙|梨|黄瓜|番茄|生菜|沙拉|水煮|清蒸|白灼|白切|凉拌|鸡胸|鸡蛋|豆腐|豆浆|毛豆|玉米|红薯|西兰花|菠菜|青菜|燕麦|全麦|杂粮|藜麦|南瓜|木耳|海带|菌菇|蘑菇|冬瓜|萝卜|白菜|油麦菜|蒸|虾|鱼汤|牛肉汤/, tags: [], risk: 1 }
+  { re: /奶茶|奶盖|芝士|奶油|拿铁|蛋糕|冰淇淋|雪糕|布丁|蛋挞|奶昔|乳酪|甜品|糖水|西米露|杨枝甘露|芋圆/, risk: 3, tags: ['sugar'], grp: [] },
+  { re: /薯片|辣条|方便面|泡面|爆米花|饼干|曲奇/, risk: 3, tags: ['oil','refined'], grp: [] },
+  { re: /汉堡|披萨|热狗|培根|香肠|火腿|午餐肉|腊肉|腌/, risk: 3, tags: ['processed','refined'], grp: [] },
+  { re: /炸|油条|油饼|酥|薯条|鸡排|鸡米花|烤鸭|干锅|红烧|爆炒|干煸|锅包|油泼|炸串|香煎|手抓饼/, risk: 3, tags: ['oil'], grp: [] },
+  { re: /火锅|麻辣|冒菜|烧烤|烤串|串串|小龙虾|香锅|酸辣粉|螺蛳粉/, risk: 3, tags: ['oil'], grp: [] },
+  { re: /可乐|雪碧|汽水|果汁|蜂蜜|果酱|甜|糖|冰红茶|红牛|脉动|功能饮料|乳酸菌/, risk: 3, tags: ['sugar'], grp: [] },
+  { re: /炒饭|炒面|拌面|拉面|米线|河粉|粉丝|炒粉|年糕|汤圆|面包|馒头|白粥|粥|米饭|面条|饼|粽|乌冬|意面|挂面|白面|土豆泥|寿司|石锅拌饭|水饺|盖饭/, risk: 2, tags: ['refined'], grp: ['grain'] },
+  { re: /酸奶|牛奶|奶酪/, risk: 1, tags: [], grp: ['dairy'] },
+  { re: /豆浆|豆腐|毛豆|豆干|腐竹/, risk: 1, tags: [], grp: ['soy'] },
+  { re: /水果|苹果|香蕉|蓝莓|草莓|橙|梨|葡萄|西瓜|猕猴桃|柚/, risk: 1, tags: [], grp: ['fruit'] },
+  { re: /黄瓜|番茄|生菜|沙拉|西兰花|菠菜|青菜|白菜|油麦菜|冬瓜|萝卜|海带|木耳|菌菇|蘑菇|南瓜|清蒸|白灼|水煮|凉拌|蔬菜/, risk: 1, tags: [], grp: ['veg'] },
+  { re: /鸡胸|鸡蛋|水煮蛋|茶叶蛋|鱼|虾|牛肉|瘦肉|鸡腿/, risk: 1, tags: [], grp: ['protein'] },
+  { re: /燕麦|全麦|杂粮|藜麦|糙米|玉米|红薯|紫薯|荞麦/, risk: 1, tags: [], grp: ['grain'] }
 ];
 function estimateFood(name) {
-  const q = String(name || '').replace(/无糖|零糖|不加糖|少糖/g, '');
+  const q = String(name || '').replace(/无糖|零糖|不加糖|少糖|低脂|脱脂/g, '');
   let risk = 0;
   const tags = [];
+  const grp = [];
   HEUR_RULES.forEach(r => {
     if (!r.re.test(q)) return;
     risk = Math.max(risk, r.risk);
-    r.tags.forEach(t => { if (tags.indexOf(t) < 0) tags.push(t); });
+    (r.tags || []).forEach(t => { if (tags.indexOf(t) < 0) tags.push(t); });
+    (r.grp || []).forEach(g => { if (grp.indexOf(g) < 0) grp.push(g); });
   });
-  if (!risk) return { risk: 2, tags: [], hit: false };
-  if (tags.indexOf('gi') >= 0 && tags.indexOf('fried') >= 0) risk = 3;
-  if (tags.indexOf('gi') >= 0 && tags.indexOf('dairy') >= 0) risk = 3;
-  return { risk: risk, tags: tags, hit: true };
+  if (!risk) return { risk: 2, tags: [], grp: [], hit: false };
+  if (tags.indexOf('sugar') >= 0 && tags.indexOf('oil') >= 0) risk = 3;
+  return { risk: risk, tags: tags, grp: grp, hit: true };
 }
 
 /* ---------------- 评分 ---------------- */
@@ -472,9 +530,9 @@ function dayScore(date) {
   return +s.toFixed(1);
 }
 function levelOf(score) {
-  if (score >= 12) return { key: 'high', label: '高', color: '#9E3F35', soft: '#FAE6E3' };
-  if (score >= 7)  return { key: 'mid',  label: '中', color: '#9A651F', soft: '#FBF0DF' };
-  return { key: 'low', label: '低', color: '#356B4C', soft: '#E7F1E8' };
+  if (score >= 12) return { key: 'high', label: '偏高', color: '#9E3F35', soft: '#FAE6E3' };
+  if (score >= 7)  return { key: 'mid',  label: '良好', color: '#9A651F', soft: '#FBF0DF' };
+  return { key: 'low', label: '优秀', color: '#356B4C', soft: '#E7F1E8' };
 }
 function todayMealCount(date) {
   const d = state.logs[date];
@@ -495,11 +553,9 @@ function generateWeekPlan(start) {
   const bfs = state.foods.filter(f => f.cat === 'breakfast');
   const mains = state.foods.filter(f => f.cat === 'main');
   if (!mains.length || mains.length < 2) return null;
-  const baseLimit = Math.max(1, Number(state.settings.weeklyHighLimit) || 4);
 
   for (let relax = 0; relax < 4; relax++) {
     const perCap = 4 + relax;
-    let hiLeft = baseLimit + relax;
     const days = {};
     const cnt = {};
     const prev = { breakfast: null, lunch: null, dinner: null };
@@ -509,33 +565,25 @@ function generateWeekPlan(start) {
       const date = addDays(start, i);
       const day = {};
       for (const slot of ['breakfast', 'lunch', 'dinner']) {
-        const pool = (slot === 'breakfast' ? bfs : mains).filter(f => {
-          if (!f) return false;
+        /* 日常推荐只用推荐级和适量级，限制级留给「放纵餐」手动安排 */
+        let pool = (slot === 'breakfast' ? bfs : mains).filter(f => {
+          if (!f || f.risk >= 3) return false;
           if (f.id === prev[slot]) return false;
           if ((cnt[f.id] || 0) >= perCap) return false;
-          if (f.risk >= 3 && hiLeft <= 0) return false;
           if (slot === 'dinner' && day.lunch === f.id) return false;
-          if (slot === 'dinner' && (foodById(day.lunch) || {}).risk >= 3 && f.risk >= 3) return false;
           return true;
         });
-        if (!pool.length && slot === 'breakfast') {
-          const alt = bfs.filter(f => f.id !== prev[slot]);
-          if (alt.length) pool.push(...alt);
+        if (!pool.length) {
+          pool = (slot === 'breakfast' ? bfs : mains).filter(f =>
+            f && f.risk < 3 && f.id !== prev[slot] && (cnt[f.id] || 0) < perCap + 2);
         }
         if (!pool.length) { ok = false; break; }
-        /* 正餐优先低中风险：高致痘主餐只占少数，受每周上限约束 */
-        let usePool = pool;
-        if (slot !== 'breakfast') {
-          const low = pool.filter(f => f.risk <= 2);
-          if (low.length && Math.random() < 0.8) usePool = low;
-        }
-        const minUse = Math.min(...usePool.map(f => cnt[f.id] || 0));
-        const cands = shuffle(usePool.filter(f => (cnt[f.id] || 0) <= minUse + (Math.random() < 0.4 ? 1 : 0)));
+        const minUse = Math.min(...pool.map(f => cnt[f.id] || 0));
+        const cands = shuffle(pool.filter(f => (cnt[f.id] || 0) <= minUse + (Math.random() < 0.4 ? 1 : 0)));
         const f = cands[0] || pool[0];
         day[slot] = f.id;
         cnt[f.id] = (cnt[f.id] || 0) + 1;
         prev[slot] = f.id;
-        if (f.risk >= 3) hiLeft--;
       }
       if (!ok) break;
       days[date] = day;
@@ -570,7 +618,7 @@ function lightPick(date, slot) {
   ['breakfast', 'lunch', 'dinner'].forEach(s => { if (s !== slot && meals[s] && meals[s].foodId) used.add(meals[s].foodId); });
   const cands = state.foods.filter(f => f.slots.indexOf(slot) >= 0).sort((a, b) => foodBase(a) - foodBase(b));
   if (!cands.length) return null;
-  // 优先“低风险且今天没吃过”；宁可与另一餐重复低风险菜，也不退回到中高风险
+  // 优先“推荐级且今天没吃过”；宁可与另一餐重复推荐级菜，也不退回到限制级
   const tiers = [
     cands.filter(f => f.risk === 1 && !used.has(f.id)),
     cands.filter(f => f.risk === 1),
@@ -634,31 +682,31 @@ function adjSteps(adj) {
   const who = adj.slot ? SLOTS[adj.slot].label : '明天早餐';
   if (mode === 'strict') {
     return [
-      who + '只选低风险，分量减 ' + Math.min(cut + 5, 30) + '%',
-      '今天不再加任何零食，奶茶、饼干直接跳过',
-      '接下来两天主餐优先健康自选菜'
+      who + '只选推荐级，分量减 ' + Math.min(cut + 5, 30) + '%',
+      '今天不再加任何零食，含糖饮料直接跳过',
+      '接下来两天主餐优先清淡套餐'
     ];
   }
   if (mode === 'notice') {
     return [
       '已记录，不做自动调整',
-      '如果想吃回来，' + who + '选健康自选菜',
+      '如果想吃回来，' + who + '选清淡套餐',
       '明天照常按计划吃就行'
     ];
   }
   return [
     who + '减量约 ' + cut + '%，主食减半，加一份蔬菜',
-    '今天剩余零食只选低风险：无糖豆浆、毛豆、水果',
-    '下一餐别再叠奶茶或饼干，渴了先喝水'
+    '今天剩余加餐只选推荐级：水果、无糖酸奶、黄瓜',
+    '下一餐别再叠含糖饮料，渴了先喝水'
   ];
 }
 function dayAdvice(score, lv) {
   const log = state.logs[todayISO()] || {};
   const meals = log.meals || {};
   if (!meals.breakfast && !meals.lunch && !(log.extras || []).length) return '先记一餐，系统才知道怎么帮你调。';
-  if (lv.key === 'high') return '已经偏高：后面只选低风险，零食换成无糖豆浆、毛豆或水果。';
-  if (lv.key === 'mid') return '还在可控范围：下一餐选健康自选菜，别再叠一杯奶茶。';
-  return '今天很稳，照这个节奏吃就行。';
+  if (lv.key === 'high') return '今天扣分偏高：后面选清淡套餐，零食换成水果、无糖酸奶或黄瓜。';
+  if (lv.key === 'mid') return '整体还行：下一餐多要一份蔬菜，饮料换成白水或无糖茶。';
+  return '今天吃得不错，照这个结构继续。';
 }
 function currentSlotByClock() {
   const d = new Date();
@@ -683,7 +731,7 @@ function ringHTML(score, lv) {
 }
 function chipsHTML(f) {
   if (!f) return '';
-  let h = '<span class="chip ' + RISK[f.risk].cls + '">致痘风险 ' + RISK[f.risk].label + '</span>';
+  let h = '<span class="chip ' + RISK[f.risk].cls + '">' + RISK[f.risk].label + '</span>';
   (f.tags || []).forEach(t => { if (TAGS[t]) h += '<span class="chip">' + TAGS[t].label + '</span>'; });
   return h;
 }
@@ -707,6 +755,7 @@ function mealCard(date, slot) {
       '<div class="done-title">' + esc(f ? f.name : '已删除食物') + (f && f.custom ? '<span class="tagadj">手填</span>' : '') + '</div>' +
       '<div class="done-meta">' + PORTION[rec.portion] + ' · 已记录</div></div>' +
       '<div style="text-align:right"><div class="done-score">+' + itemScore(f, rec.portion) + ' 分</div>' +
+      '<button class="link" data-act="logmeal" data-date="' + date + '" data-slot="' + slot + '">改</button> ' +
       '<button class="link" data-act="clear" data-slot="' + slot + '">撤销</button></div>' +
       '</div>' + (f ? '<div class="chips">' + chipsHTML(f) + '</div>' : '') +
       '</section>';
@@ -727,27 +776,21 @@ function mealCard(date, slot) {
   const hint = r.adjusted
     ? '按“吃撑”反馈，这一餐自动换成更轻的组合：主食减半、加蔬菜，别再加饮料。'
     : (r.downgraded
-      ? '昨天负荷偏高，今天这道高致痘主餐自动换成了更轻的选择；明天会恢复原计划。'
+      ? '昨天扣分偏高，今天这道限制级主餐自动换成了更清淡的选择；明天会恢复原计划。'
       : (prevLess
         ? '上一餐没吃饱：这一餐正常吃，可以加一份鸡蛋或蔬菜，别用零食补。'
         : (slot === 'breakfast' ? '来不及就点“没吃”。建议再配个水煮蛋或无糖豆浆，可在下面的加餐里补记。' : '')));
 
   return '<section class="card meal">' +
     '<div class="meal-head"><div><span class="slot">' + SLOTS[slot].label + '</span>' +
-    '<h3>' + esc(f.name) + badge + '</h3></div>' +
-    '<span style="display:flex;gap:6px;flex:0 0 auto">' +
-    '<button class="ghost" data-act="custom" data-slot="' + slot + '" data-mode="meal">自己填</button>' +
-    '<button class="ghost" data-act="swap" data-slot="' + slot + '">换一个</button></span></div>' +
+    '<h3 style="font-size:15px;color:#9A8768;font-weight:500">建议 · ' + esc(f.name) + badge + '</h3></div>' +
+    '<button class="ghost" data-act="swap" data-slot="' + slot + '">换个建议</button></div>' +
     '<div class="chips">' + chipsHTML(f) + '</div>' +
     (hint ? '<div class="hint">' + hint + '</div>' : '') +
-    '<div class="portion">' +
-    '<button data-act="record" data-slot="' + slot + '" data-portion="less">没吃饱</button>' +
-    '<button data-act="record" data-slot="' + slot + '" data-portion="ok">刚好</button>' +
-    '<button class="over" data-act="record" data-slot="' + slot + '" data-portion="over">吃撑了</button>' +
-    '</div>' +
+    '<button class="btn primary" style="width:100%;margin-top:12px" data-act="logmeal" data-date="' + date + '" data-slot="' + slot + '">我吃了什么</button>' +
     '<div class="meal-foot">' +
     '<button class="link" data-act="skip" data-slot="' + slot + '">这餐没吃</button>' +
-    '<span class="muted">刚好约 +' + foodBase(f) + ' 分</span>' +
+    '<span class="muted">建议刚好约 +' + foodBase(f) + ' 分</span>' +
     '</div></section>';
 }
 function extraCard(date, slot) {
@@ -787,16 +830,72 @@ function adjCard(date) {
     '<button class="btn" data-act="adjdismiss" data-slot="' + (adj.slot || 'none') + '">不用了</button>' +
     '</div></section>';
 }
-function skinCard(date) {
+/* 今日膳食结构：按膳食宝塔六大类统计当天吃到的类别 */
+function groupsOf(date) {
+  const g = { grain: 0, veg: 0, fruit: 0, protein: 0, dairy: 0, soy: 0 };
+  const d = state.logs[date] || {};
+  const push = f => { if (!f) return; (f.grp || []).forEach(k => { if (g[k] !== undefined) g[k]++; }); };
+  if (d.meals) Object.keys(d.meals).forEach(k => { const m = d.meals[k]; if (m && !m.skip) push(resolveEntry(m)); });
+  (d.extras || []).forEach(x => push(resolveEntry(x)));
+  return g;
+}
+function structureCard(date) {
+  const g = groupsOf(date);
+  const keys = ['grain', 'veg', 'fruit', 'protein', 'dairy', 'soy'];
+  const logged = hasData(date);
+  const cells = keys.map(k => {
+    const on = g[k] > 0;
+    return '<div class="gcell' + (on ? ' on' : '') + '"><span class="gm">' + (on ? '✓' : '·') + '</span>' + GROUPS[k].label + '</div>';
+  }).join('');
+  let adv;
+  if (!logged) adv = '🐻 先记一餐，我就告诉你今天哪几类还没吃到。';
+  else {
+    const miss = keys.filter(k => g[k] === 0);
+    const tips = {
+      veg: '还差蔬菜：这一餐加一份绿叶菜（约一拳头）。',
+      fruit: '还差水果：加餐吃个苹果或橙子（200–350g/天）。',
+      dairy: '还差奶类：一杯无糖酸奶或牛奶（300ml/天）。',
+      soy: '还差大豆坚果：一杯豆浆或一小把坚果。',
+      protein: '还差鱼肉蛋：加个鸡蛋或一份鱼虾。',
+      grain: '主食别省：谷薯类每天 250–400g，可换一半粗粮。'
+    };
+    adv = miss.length === 0 ? '六类都吃到了，今天结构很完整。' : miss.slice(0, 2).map(k => tips[k]).join(' ');
+  }
+  return '<section class="card"><div class="row" style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
+    '<h3 style="font-size:14.5px">今日膳食结构</h3><span class="muted">膳食宝塔六类</span></div>' +
+    '<div class="ggrid">' + cells + '</div>' +
+    '<div class="hint">' + adv + '</div></section>';
+}
+function stateCard(date) {
   const log = state.logs[date] || {};
   return '<section class="card skin">' +
-    '<div class="row"><h3 style="font-size:14.5px">皮肤打卡</h3><span class="muted">1 秒，帮规则校准</span></div>' +
+    '<div class="row"><h3 style="font-size:14.5px">今日状态</h3><span class="muted">1 秒，帮你找规律</span></div>' +
     '<div class="skin-chips">' + [1, 2, 3, 4, 5].map(n =>
-      '<button class="' + (log.skin === n ? 'on' : '') + '" data-act="skin" data-score="' + n + '">' + n + '</button>').join('') + '</div>' +
-    '<div class="row"><span class="muted">今天有没有新痘</span>' +
-    '<button class="pill ' + (log.newPods ? 'on' : '') + '" data-act="pods">' + (log.newPods ? '有新痘' : '没有') + '</button></div>' +
+      '<button class="' + (log.state === n ? 'on' : '') + '" data-act="state" data-score="' + n + '">' + n + '</button>').join('') + '</div>' +
+    '<div class="row"><span class="muted">今天有运动吗</span>' +
+    '<button class="pill ' + (log.exercise ? 'on' : '') + '" data-act="exercise">' + (log.exercise ? '有运动' : '没有') + '</button></div>' +
+    '<div class="muted" style="margin-top:6px">1 = 很疲惫 · 5 = 很有精神</div>' +
     '</section>';
 }
+/* 小熊：low 眯眼笑 / mid 正常 / high 鼓嘴 */
+function bearSVG(mood, size) {
+  const s = size || 60;
+  const eyes = mood === 'low'
+    ? '<path d="M27 39 Q32 34 37 39" stroke="#4A3728" stroke-width="2.8" fill="none" stroke-linecap="round"/>' +
+      '<path d="M43 39 Q48 34 53 39" stroke="#4A3728" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
+    : '<circle cx="32" cy="40" r="3" fill="#4A3728"/><circle cx="48" cy="40" r="3" fill="#4A3728"/>';
+  const mouth = mood === 'high'
+    ? '<path d="M35 56 Q40 51 45 56" stroke="#4A3728" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+    : '<path d="M35 53 Q40 58 45 53" stroke="#4A3728" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 80 80" aria-hidden="true">' +
+    '<circle cx="23" cy="25" r="10" fill="#C89B6E"/><circle cx="57" cy="25" r="10" fill="#C89B6E"/>' +
+    '<circle cx="23" cy="25" r="5" fill="#EBD3B4"/><circle cx="57" cy="25" r="5" fill="#EBD3B4"/>' +
+    '<circle cx="40" cy="45" r="22" fill="#D9AE80"/>' + eyes +
+    '<ellipse cx="40" cy="52" rx="7" ry="5" fill="#F6E6D3"/>' +
+    '<circle cx="40" cy="49" r="2.5" fill="#4A3728"/>' + mouth +
+    '</svg>';
+}
+
 function viewToday() {
   const date = todayISO();
   const score = dayScore(date);
@@ -807,15 +906,16 @@ function viewToday() {
 
   let tip = '';
   if (!state.settings.intro) {
-    tip = '<div class="tip"><div><b>计划已按你的饭食库生成</b>点“换一个”可替换，设置里能改食物和规则。数据只存在这台手机上。</div>' +
+    tip = '<div class="tip"><div><b>🐻 计划已按你的饭食库生成</b>点“换个建议”可替换，设置里能改食物和规则。数据只存在这台手机上。</div>' +
       '<button data-act="introok">×</button></div>';
   }
 
   return '<header class="hero">' +
-    '<div class="hero-top"><div><div class="kicker">' + mdOf(date) + ' · ' + wdOf(date) + '</div><h1>今天吃什么</h1></div>' +
-    '<button class="ghost" data-act="explain">评分规则</button></div>' +
+    '<div class="hero-top"><div><div class="kicker">' + mdOf(date) + ' · ' + wdOf(date) + '</div><h1>今天吃什么</h1>' +
+    '<button class="ghost" style="margin-top:8px" data-act="explain">评分规则</button></div>' +
+    '<div class="bear">' + bearSVG(lv.key, 64) + '</div></div>' +
     '<div class="hero-main">' + ringHTML(score, lv) +
-    '<div class="hero-info"><div class="lv" style="color:' + lv.color + '">' + lv.label + '负荷' +
+    '<div class="hero-info"><div class="lv" style="color:' + lv.color + '">今日' + lv.label +
     (todayMealCount(date) < 3 ? '<span class="muted" style="font-weight:400"> · 未记全</span>' : '') + '</div>' +
     '<p>' + dayAdvice(score, lv) + '</p>' +
     '<div class="mini">已记录 ' + todayMealCount(date) + '/3 餐 · 加餐 ' + extras.length + ' 次 · 现在：' + SLOTS[now].label + '</div>' +
@@ -826,7 +926,8 @@ function viewToday() {
     extraCard(date, 'snack') +
     mealCard(date, 'dinner') +
     extraCard(date, 'late') +
-    skinCard(date);
+    structureCard(date) +
+    stateCard(date);
 }
 
 /* ---------------- 一周视图 ---------------- */
@@ -865,11 +966,14 @@ function viewWeek() {
   return '<div class="week-head"><h1 style="font-size:21px">一周安排</h1>' +
     '<div class="seg"><button class="' + (ui.weekView === 'current' ? 'on' : '') + '" data-act="weekview" data-value="current">本周</button>' +
     '<button class="' + (ui.weekView === 'next' ? 'on' : '') + '" data-act="weekview" data-value="next">下周</button></div></div>' +
-    '<div class="card" style="padding:13px 15px"><div style="display:flex;justify-content:space-between;align-items:center">' +
+    '<div class="card" style="padding:13px 15px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px">' +
     '<span class="muted">' + mdOf(base) + ' — ' + mdOf(addDays(base, 6)) + '</span>' +
-    '<span class="muted">高致痘主餐 <b style="color:#20241F">' + hi + '/' + state.settings.weeklyHighLimit + '</b></span></div></div>' +
+    '<span class="muted">放纵餐 <b style="color:#4A3728">' + (treatUsed(base) ? '已用' : '未用') + '</b></span></div>' +
+    (ui.weekView === 'current'
+      ? '<button class="btn" style="width:100%;margin-top:10px" data-act="treat">安排本周放纵餐（每周 1 次）</button>'
+      : '<div class="small" style="margin-top:8px">放纵餐请在「本周」里安排</div>') + '</div>' +
     rows.join('') +
-    '<div class="legend"><b>约束：</b>午餐≠晚餐 · 同一道菜不连续两天 · 每周同一道菜≤4 次 · 高致痘主餐≤' + state.settings.weeklyHighLimit + ' 次 · 前一天吃撑，次日主餐自动降级</div>' +
+    '<div class="legend"><b>规则：</b>日常只排推荐级和适量级 · 午餐≠晚餐 · 同一道菜不连续两天 · 限制级只在「放纵餐」出现，每周 1 次 · 前一天吃撑，次日主餐自动降级</div>' +
     '<div style="display:flex;gap:8px;margin-top:14px">' +
     '<button class="btn" data-act="regen" data-value="' + base + '">重排这一周</button>' +
     '<button class="btn primary" data-act="gennext">生成下周</button></div>' +
@@ -879,57 +983,61 @@ function viewWeek() {
 /* ---------------- 记录视图 ---------------- */
 function viewHistory() {
   const today = todayISO();
-  const days = [];
-  for (let i = 13; i >= 0; i--) {
-    const date = addDays(today, -i);
-    const s = dayScore(date);
-    days.push({ date: date, score: s, lv: levelOf(s), data: hasData(date), skin: (state.logs[date] || {}).skin || 0, pods: !!(state.logs[date] || {}).newPods });
-  }
-  const last7 = days.slice(7);
-  const bars = last7.map(d => {
-    const h = d.data ? Math.max(4, Math.round(Math.min(d.score / DAY_MAX, 1) * 100)) : 3;
-    const color = d.data ? d.lv.color : '#E3DFD4';
-    return '<div class="barwrap"><div class="bar" style="height:' + h + '%;background:' + color + ';opacity:' + (d.data ? 0.9 : 1) + '"></div>' +
-      '<div class="barlabel">' + Number(d.date.split('-')[2]) + '</div></div>';
-  }).join('');
+  const ym = ui.calMonth || today.slice(0, 7);
+  const [y, m] = ym.split('-').map(Number);
+  const daysInMonth = new Date(y, m, 0).getDate();
+  const lead = (new Date(y, m - 1, 1).getDay() + 6) % 7; /* 周一为第一列 */
 
-  const withSkin = days.filter(d => d.data && d.skin);
-  const hi = withSkin.filter(d => d.score >= 12);
-  const lo = withSkin.filter(d => d.score <= 6);
-  const avg = arr => arr.length ? (arr.reduce((s, d) => s + d.skin, 0) / arr.length) : 0;
+  let cells = '';
+  for (let i = 0; i < lead; i++) cells += '<div class="cal-cell blank"></div>';
 
-  let insight = '记录还太少：先攒 7 天“负荷 + 痘痘分”，才看得出你自己的规律。';
-  if (hi.length >= 2 && lo.length >= 2) {
-    const ahi = avg(hi), alo = avg(lo);
-    if (ahi > alo + 0.4) {
-      insight = '观察：负荷≥12 的那几天，痘痘评分平均 ' + ahi.toFixed(1) + '，低负荷日 ' + alo.toFixed(1) +
-        '（样本 ' + hi.length + '/' + lo.length + ' 天）。高负荷确实更不友好，继续保持低负荷。';
-    } else {
-      insight = '观察：目前高低负荷日的痘痘评分差别不明显（' + ahi.toFixed(1) + ' vs ' + alo.toFixed(1) +
-        '）。可能与作息、压力、护肤或激素更相关，继续记录。';
-    }
+  const monthDays = [];
+  let recDays = 0, sumScore = 0, goodDays = 0, vegDays = 0;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = ym + '-' + String(d).padStart(2, '0');
+    const data = hasData(iso);
+    const s = dayScore(iso);
+    const lv = levelOf(s);
+    const log = state.logs[iso] || {};
+    if (data) { recDays++; sumScore += s; if (s <= 6) goodDays++; if (groupsOf(iso).veg > 0) vegDays++; }
+    monthDays.push({ date: iso, score: s, lv: lv, data: data, state: log.state || 0 });
+    cells += '<button class="cal-cell' + (data ? ' has' : '') + (iso === today ? ' today' : '') + '"' +
+      (data ? ' style="background:' + lv.soft + ';color:' + lv.color + '"' : '') +
+      ' data-act="dayedit" data-date="' + iso + '">' +
+      '<span class="cd">' + d + '</span>' +
+      (data ? '<span class="cs">' + s + '</span>' : '') + '</button>';
   }
 
-  const list = days.slice().reverse().map(d => {
-    const detail = d.data
-      ? '<span class="s">' + d.score + ' 分 · ' + d.lv.label + (d.skin ? ' · 痘 ' + d.skin : '') + '</span>'
-      : '<span class="muted">未记 · 点我补</span>';
-    return '<div class="histrow" data-act="dayedit" data-date="' + d.date + '" style="cursor:pointer">' +
-      '<span class="dot" style="background:' + (d.data ? d.lv.color : '#E3DFD4') + '"></span>' +
-      '<span class="d">' + mdOf(d.date) + ' ' + wdOf(d.date) + '</span>' +
-      '<span class="muted">' + (d.pods ? '有新痘' : '') + '</span>' + detail +
-      '<span class="muted" style="flex:0 0 auto">›</span></div>';
-  }).join('');
+  const withState = monthDays.filter(d => d.data && d.state);
+  const hiD = withState.filter(d => d.score >= 12);
+  const loD = withState.filter(d => d.score <= 6);
+  const avgOf = arr => arr.length ? (arr.reduce((s, d) => s + d.state, 0) / arr.length) : 0;
+  let insight = '记录还太少：先攒几天的“扣分 + 状态分”，才看得出规律。';
+  if (hiD.length >= 2 && loD.length >= 2) {
+    const ahi = avgOf(hiD), alo = avgOf(loD);
+    insight = alo > ahi + 0.4
+      ? '观察：扣分≤6 的日子状态平均 ' + alo.toFixed(1) + ' 分，≥12 的日子 ' + ahi.toFixed(1) + '（' + loD.length + '/' + hiD.length + ' 天）。吃得清淡时状态更好。'
+      : '观察：高低扣分日的状态差别不明显（' + ahi.toFixed(1) + ' vs ' + alo.toFixed(1) + '）。状态还受睡眠、压力和运动影响。';
+  }
+  const avgScore = recDays ? (sumScore / recDays).toFixed(1) : '—';
 
-  return '<h1 style="font-size:21px;margin-bottom:4px">记录与规律</h1>' +
-    '<p class="muted" style="margin-bottom:14px">近 7 天致痘负荷</p>' +
-    '<div class="card"><div class="bars">' + bars + '</div>' +
-    '<div class="legend" style="margin-top:12px">绿 ≤8 · 黄 9-15 · 红 ≥16（满分 24）</div></div>' +
-    '<div class="card"><h3 style="font-size:14.5px;margin-bottom:6px">你的规律</h3>' +
-    '<div class="small">' + insight + '</div></div>' +
-    '<div class="card"><h3 style="font-size:14.5px;margin-bottom:2px">近 14 天</h3>' +
-    '<div class="small" style="margin-bottom:6px">点任意一天可补记 / 修改三餐、加餐和皮肤分</div>' + list + '</div>' +
-    '<div class="small">这是饮食记录工具，不构成医疗建议。反复严重爆痘请看皮肤科。</div>';
+  return '<div class="week-head"><h1 style="font-size:21px">记录</h1>' +
+    '<div class="seg"><button data-act="calprev">‹</button>' +
+    '<span style="display:inline-flex;align-items:center;padding:0 6px;font-size:12.5px">' + y + ' 年 ' + m + ' 月</span>' +
+    '<button data-act="calnext">›</button></div></div>' +
+    '<div class="card"><div class="cal-head">' + ['一', '二', '三', '四', '五', '六', '日'].map(w => '<span>' + w + '</span>').join('') + '</div>' +
+    '<div class="cal-grid">' + cells + '</div>' +
+    '<div class="legend" style="margin-top:12px">绿 ≤6 优秀 · 黄 7-11 良好 · 红 ≥12 偏高 · 小数字是当天扣分</div></div>' +
+    '<div class="card"><h3 style="font-size:14.5px;margin-bottom:8px">本月概览</h3>' +
+    '<div class="g3">' +
+    '<div class="stat"><b>' + recDays + '</b><span>记录天数</span></div>' +
+    '<div class="stat"><b>' + avgScore + '</b><span>平均扣分</span></div>' +
+    '<div class="stat"><b>' + goodDays + '</b><span>优秀天数</span></div>' +
+    '<div class="stat"><b>' + vegDays + '</b><span>有蔬菜天数</span></div>' +
+    '</div></div>' +
+    '<div class="card"><h3 style="font-size:14.5px;margin-bottom:6px">你的规律</h3><div class="small">' + insight + '</div></div>' +
+    '<div class="small">点月历里任意一天可补记 / 修改。数据永久保存在本机，切换月份可查看更早记录。</div>' +
+    '<div class="small">参考《中国居民膳食指南(2022)》，只做日常记录与参考，不构成医疗建议。</div>';
 }
 
 /* ---------------- 设置视图 ---------------- */
@@ -986,7 +1094,7 @@ function viewSettings() {
   const s = state.settings;
   const modes = [
     { k: 'gentle', t: '温和（推荐）', d: '吃撑后下一餐减量，加蔬菜，不训你' },
-    { k: 'strict', t: '严格', d: '减量更多，当天零食清零，主餐只留低风险' },
+    { k: 'strict', t: '严格', d: '减量更多，当天零食清零，主餐只留推荐级' },
     { k: 'notice', t: '只提示不改', d: '只记录和提醒，计划不动' }
   ];
   const cats = { breakfast: '早餐', main: '正餐', snack: '加餐' };
@@ -1014,15 +1122,13 @@ function viewSettings() {
       '<button class="chipbtn ' + (Number(s.cut) === v ? 'on' : '') + '" data-act="cut" data-value="' + v + '">' + v + '%</button>'
     ).join('') + '</div></div>' +
 
-    '<div class="sec"><h3>每周高致痘主餐上限</h3><div class="desc">蛋炒饭、鸡公煲、烤鸭饭、冒菜、炒面</div>' +
-    '<div class="stepper"><button data-act="limitdec">−</button><b>' + s.weeklyHighLimit + '</b><button data-act="limitinc">+</button>' +
-    '<span class="muted" style="margin-left:6px">次 / 周</span></div></div>' +
+    '<div class="sec"><h3>放纵餐</h3><div class="desc">日常只排推荐级和适量级；每周可在「一周」页安排 1 次放纵餐，从限制级里挑一道写进计划</div></div>' +
 
     '<div class="sec"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
-    '<div><h3>高致痘零食预警</h3><div class="desc" style="margin:2px 0 0">加奶茶、饼干时先提醒一次</div></div>' +
+    '<div><h3>高油高糖零食预警</h3><div class="desc" style="margin:2px 0 0">加奶茶、饼干、薯片时先提醒一次</div></div>' +
     '<button class="pill ' + (s.snackAlert ? 'on' : '') + '" data-act="snackalert">' + (s.snackAlert ? '开' : '关') + '</button></div></div>' +
 
-    '<div class="sec"><h3>食物库</h3><div class="desc">改名称、风险、标签；改风险会影响历史评分</div>' +
+    '<div class="sec"><h3>食物库</h3><div class="desc">改名称、等级、标签；改等级会影响历史扣分</div>' +
     foodRows +
     '<button class="btn" style="width:100%;margin-top:12px" data-act="addfood">+ 新增一道</button></div>' +
 
@@ -1036,8 +1142,8 @@ function viewSettings() {
     '<button class="btn danger" style="width:100%;margin-top:8px" data-act="reset">清空所有记录</button>' +
     '<input type="file" id="importFile" accept=".json,application/json" style="display:none"></div>' +
 
-    '<div class="small" style="padding:0 4px">评分 = 风险分（低1/中2/高3）+ 标签分（高糖GI、乳制品、油炸各+1），再乘份量系数（0.7 / 1 / 1.3）。<br>' +
-    '本工具只做饮食管理与记录，不是医疗建议；正在用药或有内分泌问题，以医生意见为准。</div>';
+    '<div class="small" style="padding:0 4px">扣分 = 等级分（推荐1/适量2/限制3）+ 标签分（添加糖、高油、精制、加工肉各+1），再乘份量系数（0.7 / 1 / 1.3）。扣分越少越好。<br>' +
+    '参考《中国居民膳食指南(2022)》，只做日常记录与结构提示，不构成医疗建议。</div>';
 }
 
 /* ---------------- 弹层 ---------------- */
@@ -1062,13 +1168,93 @@ function swapSheet(date, slot) {
     '<span class="nm">' + esc(f.name) + '</span><span class="sc">+' + foodBase(f) + '</span>' +
     '<span class="chip ' + RISK[f.risk].cls + '">' + RISK[f.risk].label + '</span></button>'
   ).join('');
-  openSheet('<h2>换一道 · ' + SLOTS[slot].label + '</h2><div class="sub">分数是该食物“刚好”时的致痘负荷，越低越安全</div>' +
+  openSheet('<h2>换一道 · ' + SLOTS[slot].label + '</h2><div class="sub">分数是该食物“刚好”时的扣分，越低越接近膳食指南推荐</div>' +
     '<div class="picklist">' + list + '</div>' +
     (date === todayISO()
       ? '<div class="sheet-foot"><div style="display:flex;gap:8px">' +
         '<button class="btn" data-act="custom" data-slot="' + slot + '" data-mode="meal">列表里没有，自己填</button>' +
         '<button class="btn" data-act="skip" data-slot="' + slot + '" data-date="' + date + '">这餐没吃</button></div></div>'
       : ''));
+}
+
+/* 记录一餐：从下拉选真实吃的 + 份量 */
+function logSheet(date, slot) {
+  const rec = ((state.logs[date] || {}).meals || {})[slot];
+  const day = planDay(date);
+  ui.logDraft = {
+    date: date, slot: slot,
+    foodId: (rec && rec.foodId) ? rec.foodId : (day[slot] || null),
+    portion: (rec && rec.portion) || 'ok'
+  };
+  renderLogSheet();
+}
+function renderLogSheet() {
+  const d = ui.logDraft;
+  if (!d) return;
+  const pool = state.foods.filter(f => f.slots.indexOf(d.slot) >= 0).slice()
+    .sort((a, b) => foodBase(a) - foodBase(b));
+  const day = planDay(d.date);
+  const list = pool.map(f =>
+    '<button class="pick ' + (f.id === d.foodId ? 'sel' : '') + '" data-act="logpick" data-id="' + f.id + '">' +
+    '<span class="nm">' + esc(f.name) + (f.id === day[d.slot] ? ' <span class="muted">建议</span>' : '') + '</span>' +
+    '<span class="sc">+' + foodBase(f) + '</span>' +
+    '<span class="chip ' + RISK[f.risk].cls + '">' + RISK[f.risk].label + '</span></button>'
+  ).join('') || '<div class="empty">这个时段的食物库是空的</div>';
+  const f = foodById(d.foodId);
+  const delta = itemScore(f, d.portion);
+  const after = +(dayScore(d.date) + delta).toFixed(1);
+  const lv = levelOf(after);
+  let tip = '';
+  if (f && f.risk >= 3) {
+    tip = treatUsed(weekStart(d.date))
+      ? '<div class="hint warn">限制级食物：本周放纵名额已用完，仍然可以记录。</div>'
+      : '<div class="hint warn">这是限制级食物：保存后会占用本周 1 次「放纵餐」名额。</div>';
+  }
+  openSheet('<h2>记录 · ' + SLOTS[d.slot].label + '</h2>' +
+    '<div class="sub">' + mdOf(d.date) + ' ' + wdOf(d.date) + ' · 选你实际吃的</div>' +
+    '<div class="picklist" style="max-height:36vh;overflow:auto">' + list + '</div>' +
+    '<div class="field" style="margin-top:14px"><span>份量</span><div class="chiprow">' +
+      Object.keys(PORTION).map(p =>
+        '<button class="chipbtn ' + (d.portion === p ? 'on' : '') + '" data-act="logportion" data-value="' + p + '">' + PORTION[p] + '</button>').join('') +
+    '</div></div>' +
+    '<div class="hint">这份约 +' + delta + ' 分 · 今天将 ' + after + ' 分（' + lv.label + '）</div>' +
+    tip +
+    '<div class="sheet-foot"><div style="display:flex;gap:8px;margin-bottom:8px">' +
+      '<button class="btn" data-act="custom" data-slot="' + d.slot + '" data-mode="meal">列表里没有，自己填</button>' +
+    '</div><button class="btn primary" data-act="logsave">保存</button></div>');
+}
+
+/* 放纵餐：每周 1 次，安排到本周某天的午/晚餐 */
+function treatUsed(ws) { return !!(state.treats && state.treats[ws]); }
+function treatSheet() {
+  ui.treatDraft = { date: todayISO(), slot: 'dinner', foodId: null };
+  renderTreatSheet();
+}
+function renderTreatSheet() {
+  const d = ui.treatDraft;
+  const ws = weekStart(todayISO());
+  const used = treatUsed(ws);
+  const days = [];
+  for (let i = 0; i < 7; i++) days.push(addDays(ws, i));
+  const dayBtns = days.map(dt =>
+    '<button class="chipbtn ' + (dt === d.date ? 'on' : '') + '" data-act="treatday" data-date="' + dt + '">' +
+      wdOf(dt).replace('周', '') + ' <span style="font-size:11px">' + Number(dt.split('-')[2]) + '</span></button>').join('');
+  const pool = state.foods.filter(f => f.risk >= 3 && f.slots.indexOf(d.slot) >= 0)
+    .sort((a, b) => foodBase(a) - foodBase(b));
+  const list = pool.map(f =>
+    '<button class="pick ' + (f.id === d.foodId ? 'sel' : '') + '" data-act="treatpick" data-id="' + f.id + '">' +
+    '<span class="nm">' + esc(f.name) + '</span><span class="sc">+' + foodBase(f) + '</span></button>').join('')
+    || '<div class="empty">这个时段没有限制级食物</div>';
+  openSheet('<h2>安排放纵餐</h2>' +
+    '<div class="sub">每周 1 次，从限制级里挑一道写进计划' + (used ? ' · 本周已用过，可再次调整' : '') + '</div>' +
+    '<div class="field"><span>哪天</span><div class="chiprow" style="gap:6px">' + dayBtns + '</div></div>' +
+    '<div class="field"><span>哪一餐</span><div class="chiprow">' +
+      ['lunch', 'dinner'].map(s =>
+        '<button class="chipbtn ' + (d.slot === s ? 'on' : '') + '" data-act="treatslot" data-value="' + s + '">' + SLOTS[s].label + '</button>').join('') +
+    '</div></div>' +
+    '<div class="field"><span>吃什么（限制级）</span></div>' +
+    '<div class="picklist" style="max-height:32vh;overflow:auto">' + list + '</div>' +
+    '<div class="sheet-foot"><button class="btn primary" data-act="treatsave">安排到计划</button></div>');
 }
 
 /* 补记某天的某一餐：直接写进那天的记录（不动计划） */
@@ -1122,18 +1308,18 @@ function daySheet(date) {
       ' <span class="muted">' + slotLabel + ' +' + itemScore(f, x.portion) + ' 分</span></span>' +
       '<button class="ghost" data-act="delextra" data-date="' + date + '" data-idx="' + i + '">删</button></div>';
   }).join('') || '<div class="muted" style="padding:6px 0">没有加餐</div>';
-  const skin = log.skin || 0;
-  const skinChips = [1, 2, 3, 4, 5].map(n =>
-    '<button class="chipbtn ' + (skin === n ? 'on' : '') + '" data-act="skin" data-date="' + date + '" data-score="' + n + '">' + n + '</button>'
+  const st = log.state || 0;
+  const stateChips = [1, 2, 3, 4, 5].map(n =>
+    '<button class="chipbtn ' + (st === n ? 'on' : '') + '" data-act="state" data-date="' + date + '" data-score="' + n + '">' + n + '</button>'
   ).join('');
   openSheet('<h2>' + mdOf(date) + ' ' + wdOf(date) + ' · 补记/修改</h2>' +
     '<div class="sub">改完立即生效：补了「吃撑了」，第二天的午/晚餐会自动降级</div>' +
     slotRows +
     '<div class="field" style="margin-top:12px"><span>加餐</span></div>' + extraRows +
     '<button class="btn" style="width:100%;margin-top:6px" data-act="snackday" data-date="' + date + '" data-slot="snack">+ 补记加餐</button>' +
-    '<div class="field" style="margin-top:14px"><span>皮肤评分（1 最好 · 5 最差）</span><div class="chiprow">' + skinChips + '</div></div>' +
-    '<div class="field"><span>新痘</span><div class="chiprow">' +
-    '<button class="chipbtn ' + (log.newPods ? 'on' : '') + '" data-act="pods" data-date="' + date + '">' + (log.newPods ? '有新痘' : '没有') + '</button></div></div>' +
+    '<div class="field" style="margin-top:14px"><span>状态评分（1 很疲惫 · 5 很有精神）</span><div class="chiprow">' + stateChips + '</div></div>' +
+    '<div class="field"><span>运动</span><div class="chiprow">' +
+    '<button class="chipbtn ' + (log.exercise ? 'on' : '') + '" data-act="exercise" data-date="' + date + '">' + (log.exercise ? '有运动' : '没有') + '</button></div></div>' +
     '<div class="sheet-foot"><button class="btn primary" data-act="closesheet">完成</button></div>');
 }
 
@@ -1145,7 +1331,7 @@ function snackSheet(slot) {
   const selScore = Array.from(ui.snackSel).reduce((s, id) => s + itemScore(foodById(id), ui.snackPortion), 0);
   const proj = +(score + selScore).toFixed(1);
   const projLv = levelOf(proj);
-  const warnHigh = state.settings.snackAlert && proj >= 16 && score < 16;
+  const warnHigh = state.settings.snackAlert && proj >= 12 && score < 12;
 
   const list = pool.map(f => {
     const on = ui.snackSel.has(f.id);
@@ -1163,7 +1349,7 @@ function snackSheet(slot) {
     Object.keys(PORTION).map(p => '<button class="chipbtn ' + (ui.snackPortion === p ? 'on' : '') + '" data-act="snackportion" data-value="' + p + '">' + PORTION[p] + '</button>').join('') +
     '</div></div>' +
     (ui.snackSel.size ? '<div class="proj ' + (warnHigh ? 'bad' : '') + '">加入后' + (isToday ? '今天' : '那天') + ' ' + proj + ' 分（' + projLv.label + '）' +
-      (warnHigh ? ' · 会进入高负荷，明天主餐会被自动降级' : '') + '</div>' : '') +
+      (warnHigh ? ' · 会进入偏高区间，明天主餐会被自动降级' : '') + '</div>' : '') +
     '<div class="sheet-foot"><button class="btn primary" ' + (ui.snackSel.size ? '' : 'disabled style="opacity:.45"') +
     ' data-act="snackconfirm" data-slot="' + slot + '">' + (ui.snackSel.size ? (isToday ? '加入今日' : '补到 ' + mdOf(date)) + ' (+' + selScore + ')' : '先选点东西') + '</button></div>');
 }
@@ -1180,10 +1366,10 @@ function foodSheet() {
     '<button class="chipbtn ' + (d.tags.indexOf(t) >= 0 ? 'on' : '') + '" data-act="foodtag" data-value="' + t + '">' + TAGS[t].label + '</button>'
   ).join('');
 
-  openSheet('<h2>' + (d.isNew ? '新增食物' : '编辑食物') + '</h2><div class="sub">风险分越高，越容易被自动避开</div>' +
+  openSheet('<h2>' + (d.isNew ? '新增食物' : '编辑食物') + '</h2><div class="sub">等级越高，越容易被自动少排</div>' +
     '<label class="field"><span>名称</span><input id="foodName" value="' + esc(d.name) + '" placeholder="例如：番茄鸡蛋面"></label>' +
     '<div class="field"><span>出现在哪些时段（可多选）</span><div class="chiprow">' + slotOpts + '</div></div>' +
-    '<div class="field"><span>致痘风险</span><div class="chiprow">' + riskOpts + '</div></div>' +
+    '<div class="field"><span>健康等级</span><div class="chiprow">' + riskOpts + '</div></div>' +
     '<div class="field"><span>标签</span><div class="chiprow">' + tagOpts + '</div></div>' +
     '<div class="sheet-actions">' +
     (d.isNew ? '' : '<button class="btn danger" data-act="delfood">删除</button>') +
@@ -1206,7 +1392,7 @@ function customChipsHTML(d) {
   const tags = Object.keys(TAGS).map(t =>
     '<button class="chipbtn ' + (d.tags.indexOf(t) >= 0 ? 'on' : '') + '" data-act="ctag" data-value="' + t + '">' + TAGS[t].label + '</button>'
   ).join('');
-  return '<div class="field"><span>风险（自动判断，可改）</span><div class="chiprow">' + risk + '</div></div>' +
+  return '<div class="field"><span>健康等级（自动判断，可改）</span><div class="chiprow">' + risk + '</div></div>' +
     '<div class="field"><span>标签</span><div class="chiprow">' + tags + '</div></div>';
 }
 function customPreviewHTML(d) {
@@ -1219,18 +1405,19 @@ function customPreviewHTML(d) {
   let analysis = '';
   if (d.name.trim()) {
     const parts = [];
-    if (d.tags.indexOf('gi') >= 0) parts.push('高糖/高GI');
-    if (d.tags.indexOf('fried') >= 0) parts.push('高油/油炸');
-    if (d.tags.indexOf('dairy') >= 0) parts.push('乳制品');
-    if (!parts.length && d.risk === 1) analysis = '✅ 分析：健康 · 低脂低GI';
-    else if (!parts.length) analysis = '⚠️ 没识别出特征，按中风险估算，可手动改';
-    else analysis = '🔍 分析：' + parts.join(' + ') + ' · ' + RISK[d.risk].label + '风险';
+    if (d.tags.indexOf('sugar') >= 0) parts.push('添加糖多');
+    if (d.tags.indexOf('oil') >= 0) parts.push('高油/油炸');
+    if (d.tags.indexOf('refined') >= 0) parts.push('精制主食/纤维少');
+    if (d.tags.indexOf('processed') >= 0) parts.push('加工肉/腌制');
+    if (!parts.length && d.risk === 1) analysis = '✅ 分析：清淡 · 接近膳食指南推荐';
+    else if (!parts.length) analysis = '⚠️ 没识别出明显问题，按“适量”估算，可手动改';
+    else analysis = '🔍 分析：' + parts.join(' + ') + ' · ' + RISK[d.risk].label + '级';
   }
   let adv;
-  if (!d.name.trim()) adv = '开始输入后自动估算；估得不准，直接改上面的风险和标签。';
-  else if (lv.key === 'high') adv = '加入后进入高负荷：下一餐会自动降级，今晚建议不再加零食。';
-  else if (lv.key === 'mid') adv = '还在可控范围：下一餐选健康自选菜，别再叠加饮料。';
-  else adv = '很稳，可以放心记。';
+  if (!d.name.trim()) adv = '开始输入后自动估算；估得不准，直接改上面的等级和标签。';
+  else if (lv.key === 'high') adv = '加入后今天扣分偏高：下一餐自动降级，晚上别再叠加零食。';
+  else if (lv.key === 'mid') adv = '还在合理范围：下一餐多一份蔬菜，饮料换白水。';
+  else adv = '结构不错，可以放心记。';
   if (d.portion === 'over' && d.mode === 'meal') adv = '吃撑了：下一餐会自动减量并加蔬菜。' + adv;
   return (analysis ? '<div class="hint" style="margin-bottom:4px">' + analysis + '</div>' : '') +
     '<div class="proj ' + (lv.key === 'high' ? 'bad' : '') + '">这份约 +' + delta + ' 分 · 今天 ' + proj + ' 分（' + lv.label + '）</div>' +
@@ -1266,22 +1453,23 @@ function refreshCustom() {
 }
 
 function explainSheet() {
-  openSheet('<h2>评分怎么算</h2><div class="sub">不用算热量，只看致痘相关的三件事</div>' +
+  openSheet('<h2>评分怎么算</h2><div class="sub">依据《中国居民膳食指南(2022)》，只看食物结构，不算热量</div>' +
     '<div class="small" style="line-height:1.9">' +
-    '<b>1. 风险分</b>：低 1 / 中 2 / 高 3。基于你给的饭食清单逐条判定。<br>' +
-    '<b>2. 标签分</b>：高糖或高 GI +1，乳制品 +1，油炸或油多 +1。<br>' +
+    '<b>1. 等级分</b>：推荐 1 / 适量 2 / 限制 3。参考膳食宝塔的推荐量与“少盐少油控糖”原则。<br>' +
+    '<b>2. 扣分标签</b>：添加糖 +1，高油/油炸 +1，精制/低纤维 +1，加工肉/腌制 +1。<br>' +
     '<b>3. 份量系数</b>：1 份 = 常规大众份量（一碗饭/一杯/一小份）。没吃饱 ×0.7，刚好 ×1，吃撑 ×1.3。<br>' +
-    '<b>4. 自己填</b>：按关键词自动分析（高 GI / 高油 / 高糖 / 乳制品 / 健康），确认前可手动改，记录后才计分。<br><br>' +
-    '<b>日负荷</b>：全部相加。≤6 低，7-11 中，≥12 高（圆环满分 18）。<br><br>' +
-    '例：蛋炒饭（高 3 + 高糖GI 1 + 油炸 1 = 5 分），吃撑后 6.5 分。<br><br>' +
-    '这套规则是可解释的粗筛，不是医学判断；它只负责帮你把“高风险 + 高频”降下来。' +
+    '<b>4. 自己填</b>：按关键词自动分析等级和标签，确认前可手动改，记录后才计分。<br><br>' +
+    '<b>日扣分</b>：全部相加。≤6 优秀，7-11 良好，≥12 偏高（圆环满分 18）。<br><br>' +
+    '例：蛋炒饭（限制 3 + 高油 1 + 精制 1 = 5 分），吃撑后 6.5 分。<br><br>' +
+    '<b>参考要点</b>：每天谷薯 250-400g（一半粗粮）、蔬菜 300-500g、水果 200-350g、奶 300ml、鱼禽蛋瘦肉 120-200g、大豆坚果 25-35g；油 25-30g、盐＜5g、添加糖＜25g。<br><br>' +
+    '这套规则是简化粗筛，不是医学判断；有慢性病或特殊需求请遵医嘱。' +
     '</div><div class="sheet-foot"><button class="btn primary" data-act="closesheet">知道了</button></div>');
 }
 
 let toastTimer = null;
 function toast(msg) {
   const el = document.getElementById('toast');
-  el.textContent = msg;
+  el.textContent = '🐻 ' + msg;
   el.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('show'), 4200);
@@ -1304,7 +1492,7 @@ function recordMeal(date, slot, portion, foodId) {
   } else if (portion === 'less') {
     msg += '。下一餐可以正常吃，别用零食补。';
   } else if (lv.key === 'high') {
-    msg += '。已经偏高，下一餐只选低风险。';
+    msg += '。已经偏高，下一餐只选推荐级。';
   }
   toast(msg);
 }
@@ -1319,12 +1507,76 @@ function handle(act, ds) {
       render(false);
       break;
 
+    case 'calprev': {
+      const cur = ui.calMonth || today.slice(0, 7);
+      const [yy, mm] = cur.split('-').map(Number);
+      const d = new Date(yy, mm - 2, 1);
+      ui.calMonth = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      render(true);
+      break;
+    }
+    case 'calnext': {
+      const cur = ui.calMonth || today.slice(0, 7);
+      const [yy, mm] = cur.split('-').map(Number);
+      const d = new Date(yy, mm, 1);
+      ui.calMonth = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      render(true);
+      break;
+    }
+
     case 'record': {
       const r = getRec(today, ds.slot);
       if (!r.food) return;
       recordMeal(today, ds.slot, ds.portion, r.food.id);
       closeSheet();
       render(true);
+      break;
+    }
+    case 'logmeal':
+      logSheet(ds.date || today, ds.slot);
+      break;
+    case 'logpick':
+      if (ui.logDraft) { ui.logDraft.foodId = ds.id; renderLogSheet(); }
+      break;
+    case 'logportion':
+      if (ui.logDraft) { ui.logDraft.portion = ds.value; renderLogSheet(); }
+      break;
+    case 'logsave': {
+      const d = ui.logDraft;
+      if (!d || !d.foodId) { toast('先选一样吃的'); return; }
+      const f = foodById(d.foodId);
+      recordMeal(d.date, d.slot, d.portion, d.foodId);
+      if (f && f.risk >= 3 && d.date === today) {
+        const ws = weekStart(d.date);
+        state.treats = state.treats || {};
+        state.treats[ws] = true;
+        save();
+      }
+      closeSheet(); render(true);
+      break;
+    }
+    case 'treat':
+      treatSheet();
+      break;
+    case 'treatday':
+      if (ui.treatDraft) { ui.treatDraft.date = ds.date; renderTreatSheet(); }
+      break;
+    case 'treatslot':
+      if (ui.treatDraft) { ui.treatDraft.slot = ds.value; ui.treatDraft.foodId = null; renderTreatSheet(); }
+      break;
+    case 'treatpick':
+      if (ui.treatDraft) { ui.treatDraft.foodId = ds.id; renderTreatSheet(); }
+      break;
+    case 'treatsave': {
+      const d = ui.treatDraft;
+      if (!d || !d.foodId) { toast('先选一道'); return; }
+      const ws = weekStart(today);
+      ensureWeek(ws);
+      state.plans[ws].days[d.date] = Object.assign({}, state.plans[ws].days[d.date], { [d.slot]: d.foodId });
+      state.treats = state.treats || {};
+      state.treats[ws] = true;
+      save(); closeSheet(); render(true);
+      toast('已安排 ' + mdOf(d.date) + ' ' + SLOTS[d.slot].label + '：' + ((foodById(d.foodId) || {}).name || ''));
       break;
     }
     case 'skip': {
@@ -1365,7 +1617,7 @@ function handle(act, ds) {
 
     case 'custom': {
       ui.customDraft = {
-        slot: ds.slot, mode: ds.mode || 'meal', name: '', risk: 2, tags: [],
+        slot: ds.slot, mode: ds.mode || 'meal', name: '', risk: 2, tags: [], grp: [],
         portion: 'ok', manual: false, saveToLib: false
       };
       customSheet(ds.slot, ui.customDraft.mode);
@@ -1401,7 +1653,7 @@ function handle(act, ds) {
       const d = ui.customDraft;
       const name = String(d.name || '').trim().slice(0, 24);
       if (!name) { toast('先写吃了什么'); return; }
-      const custom = { name: name, risk: d.risk, tags: d.tags.slice() };
+      const custom = { name: name, risk: d.risk, tags: d.tags.slice(), grp: (d.grp || []).slice() };
       const dayLog = state.logs[today] || (state.logs[today] = { meals: {}, extras: [] });
       dayLog.meals = dayLog.meals || {};
       dayLog.extras = dayLog.extras || [];
@@ -1409,7 +1661,7 @@ function handle(act, ds) {
       else dayLog.extras.push({ custom: custom, portion: d.portion, slot: d.slot, ts: Date.now() });
       if (d.saveToLib) {
         const cat = d.slot === 'breakfast' ? 'breakfast' : ((d.slot === 'lunch' || d.slot === 'dinner') ? 'main' : 'snack');
-        state.foods.push({ id: 'f' + Date.now(), name: name, cat: cat, slots: [d.slot], risk: d.risk, tags: d.tags.slice() });
+        state.foods.push({ id: 'f' + Date.now(), name: name, cat: cat, slots: [d.slot], risk: d.risk, tags: d.tags.slice(), grp: (d.grp || []).slice() });
       }
       save(); closeSheet();
       const after = dayScore(today);
@@ -1497,7 +1749,7 @@ function handle(act, ds) {
       const delta = ids.reduce((s, id) => s + itemScore(foodById(id), ui.snackPortion), 0);
       const after = dayScore(date);
       toast('加餐 +' + (+delta.toFixed(1)) + ' 分 · ' + (date === today ? '今天' : mdOf(date)) + ' ' + after + ' 分（' + levelOf(after).label + '）' +
-        (after >= 16 ? '。下一餐按建议减量。' : ''));
+        (after >= 12 ? '。下一餐按建议减量。' : ''));
       ui.snackDate = today;
       if (date === today) closeSheet();
       else daySheet(date);
@@ -1521,18 +1773,18 @@ function handle(act, ds) {
       }
       break;
     }
-    case 'skin': {
+    case 'state': {
       const date = ds.date || today;
       const log = state.logs[date] || (state.logs[date] = { meals: {}, extras: [] });
-      log.skin = Number(ds.score);
+      log.state = Number(ds.score);
       save(); render(true);
       if (date !== today) daySheet(date);
       break;
     }
-    case 'pods': {
+    case 'exercise': {
       const date = ds.date || today;
       const log = state.logs[date] || (state.logs[date] = { meals: {}, extras: [] });
-      log.newPods = !log.newPods;
+      log.exercise = !log.exercise;
       save(); render(true);
       if (date !== today) daySheet(date);
       break;
@@ -1718,6 +1970,7 @@ document.addEventListener('input', e => {
     const est = estimateFood(ui.customDraft.name);
     ui.customDraft.risk = est.risk;
     ui.customDraft.tags = est.tags;
+    ui.customDraft.grp = est.grp || [];
   }
   refreshCustom();
 });
