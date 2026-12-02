@@ -17,16 +17,30 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
-  background:#EDEAE1;color:#20241F;line-height:1.55;font-size:15px;
+  background:#FDF1DE;color:#4A3728;line-height:1.55;font-size:15px;
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
 }
-#app{max-width:520px;margin:0 auto;padding:18px 16px 104px;min-height:100vh;background:#F6F4EE}
+#app{max-width:520px;margin:0 auto;padding:18px 16px 104px;min-height:100vh;background:#FFFBF3}
 h1,h2,h3,p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
-.muted{color:#8B8F86;font-size:12.5px}
-.kicker{font-size:12px;letter-spacing:.08em;color:#8B8F86;text-transform:uppercase}
+.muted{color:#9A8768;font-size:12.5px}
+.kicker{font-size:12px;letter-spacing:.08em;color:#9A8768;text-transform:uppercase}
 
 /* 顶部 */
+.bear{flex:0 0 auto;filter:drop-shadow(0 6px 12px rgba(200,155,110,.3));animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes bounce{
+  0%{transform:translateY(0) scale(1)}
+  25%{transform:translateY(-10px) scale(1.08)}
+  50%{transform:translateY(0) scale(.95)}
+  75%{transform:translateY(-5px) scale(1.04)}
+  100%{transform:translateY(0) scale(1)}
+}
+.bear.bounce{animation:bounce .65s ease-out}
+@media (prefers-reduced-motion: reduce){.bear{animation:none}}
+/* 爪印标记：餐卡左上角 */
+.card{position:relative}
+.paw-mark{position:absolute;top:8px;left:10px;opacity:.55;pointer-events:none}
 .hero{padding:6px 2px 16px}
 .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .hero h1{font-size:23px;letter-spacing:-.01em;margin-top:2px}
@@ -34,47 +48,47 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ring{position:relative;width:96px;height:96px;flex:0 0 auto}
 .ring svg{width:96px;height:96px;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:7;stroke-linecap:round}
-.ring .track{stroke:#E8E4D8}
+.ring .track{stroke:#F0E4D2}
 .ring .bar{transition:stroke-dashoffset .5s ease}
 .ring-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
 .ring-num b{font-size:23px;font-weight:650}
-.ring-num span{font-size:11px;color:#9A9E95}
+.ring-num span{font-size:11px;color:#B3A188}
 .hero-info{flex:1;min-width:0}
 .lv{font-size:13px;font-weight:650;letter-spacing:.02em}
-.hero-info p{font-size:13px;color:#5C6159;margin-top:4px}
-.mini{margin-top:7px;font-size:12px;color:#9A9E95}
+.hero-info p{font-size:13px;color:#6B5A45;margin-top:4px}
+.mini{margin-top:7px;font-size:12px;color:#B3A188}
 
 /* 卡片 */
-.card{background:#fff;border-radius:18px;padding:14px 15px;margin-bottom:12px;box-shadow:0 1px 2px rgba(32,36,31,.04),0 6px 18px rgba(32,36,31,.035)}
+.card{background:#fff;border-radius:22px;padding:16px 16px;margin-bottom:13px;box-shadow:0 2px 4px rgba(176,134,79,.05),0 10px 24px rgba(176,134,79,.07)}
 .card.meal{position:relative;overflow:hidden}
 .meal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.slot{display:inline-block;font-size:11.5px;color:#7C8178;letter-spacing:.04em}
+.slot{display:inline-block;font-size:11.5px;color:#8C7A62;letter-spacing:.04em}
 .meal-head h3{font-size:17.5px;margin-top:1px;letter-spacing:-.01em}
-.ghost{background:#F4F2EC;border:0;border-radius:9px;padding:5px 10px;font-size:12.5px;color:#5C6159}
-.ghost:active{background:#ECE9E0}
+.ghost{background:#FAF3E7;border:0;border-radius:9px;padding:5px 10px;font-size:12.5px;color:#6B5A45}
+.ghost:active{background:#F3EAD9}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{font-size:11.5px;padding:3px 8px;border-radius:999px;background:#F2F0E9;color:#6C7169}
+.chip{font-size:11.5px;padding:3px 8px;border-radius:999px;background:#F2F0E9;color:#857254}
 .chip.low{background:#E7F1E8;color:#356B4C}
 .chip.mid{background:#FBF0DF;color:#9A651F}
 .chip.high{background:#FAE6E3;color:#9E3F35}
-.hint{margin-top:9px;font-size:12.5px;color:#8B8F86;background:#F7F5EF;border-radius:10px;padding:7px 9px}
+.hint{margin-top:9px;font-size:12.5px;color:#9A8768;background:#FBF4E8;border-radius:10px;padding:7px 9px}
 .hint.warn{background:#FBF0DF;color:#8A5A1C}
 
 /* 份量三键 */
 .portion{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
 .portion button{
-  border:1px solid #E8E4D8;background:#FCFBF7;border-radius:12px;padding:10px 4px;
-  font-size:13px;color:#4C514A;transition:.12s;
+  border:1px solid #F0E4D2;background:#FFFDF8;border-radius:12px;padding:10px 4px;
+  font-size:13px;color:#5E4C38;transition:.12s;
 }
 .portion button:active{transform:scale(.97);background:#F1EEE5}
 .portion button.over{color:#9E3F35}
 .meal-foot{display:flex;justify-content:space-between;align-items:center;margin-top:9px}
-.link{background:none;border:0;padding:2px 0;font-size:12.5px;color:#8B8F86;text-decoration:underline;text-underline-offset:2px}
+.link{background:none;border:0;padding:2px 0;font-size:12.5px;color:#9A8768;text-decoration:underline;text-underline-offset:2px}
 
 /* 已记录状态 */
 .done-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .done-title{font-size:16px;font-weight:600}
-.done-meta{font-size:12.5px;color:#8B8F86;margin-top:2px}
+.done-meta{font-size:12.5px;color:#9A8768;margin-top:2px}
 .done-score{font-size:13px;font-weight:650;color:#356B4C;white-space:nowrap}
 .card.done{background:#FBFCF9;border:1px solid #E9EFE7;box-shadow:none}
 .tagadj{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:#E7F1E8;color:#356B4C;margin-left:6px;vertical-align:2px}
@@ -85,28 +99,28 @@ button{font:inherit;color:inherit;cursor:pointer}
 .adj-list{margin:9px 0 0;padding-left:17px;font-size:13px;color:#6B5B42}
 .adj-list li{margin:4px 0}
 .adj-actions{display:flex;gap:8px;margin-top:12px}
-.btn{flex:1;border:1px solid #E4DFD2;background:#fff;border-radius:11px;padding:9px;font-size:13px}
-.btn.primary{background:#3F7A57;border-color:#3F7A57;color:#fff;font-weight:600}
-.btn.primary:active{background:#356B4C}
+.btn{flex:1;border:1px solid #EDE0CB;background:#fff;border-radius:11px;padding:9px;font-size:13px}
+.btn.primary{background:#C89B6E;border-color:#C89B6E;color:#fff;font-weight:600;box-shadow:0 3px 10px rgba(200,155,110,.28)}
+.btn.primary:active{background:#B0864F}
 
 /* 加餐卡 */
 .extra-list{margin-top:10px;display:flex;flex-direction:column;gap:7px}
-.extra-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#F7F5EF;border-radius:11px;padding:8px 10px;font-size:13px}
+.extra-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#FBF4E8;border-radius:11px;padding:8px 10px;font-size:13px}
 .extra-row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.extra-row .pt{font-size:11.5px;color:#8B8F86}
+.extra-row .pt{font-size:11.5px;color:#9A8768}
 .iconbtn{background:none;border:0;color:#A6AAA1;font-size:16px;padding:0 2px;line-height:1}
 .addbtn{background:#E7F1E8;border:0;border-radius:10px;padding:6px 11px;font-size:12.5px;color:#356B4C;font-weight:600}
 
 /* 今日状态 */
 .skin .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:11px 0}
-.gcell{display:flex;align-items:center;gap:5px;border:1px solid #EDE9DF;background:#FCFBF7;border-radius:10px;padding:8px 9px;font-size:12px;color:#8B8F86}
+.gcell{display:flex;align-items:center;gap:5px;border:1px solid #EDE9DF;background:#FFFDF8;border-radius:10px;padding:8px 9px;font-size:12px;color:#9A8768}
 .gcell.on{background:#E7F1E8;border-color:#B9D6C1;color:#2F5C43;font-weight:600}
 .gcell .gm{font-size:11px}
 .skin-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:11px 0}
-.skin-chips button{border:1px solid #E8E4D8;background:#FCFBF7;border-radius:10px;padding:9px 0;font-size:13px;color:#6C7169}
+.skin-chips button{border:1px solid #F0E4D2;background:#FFFDF8;border-radius:10px;padding:9px 0;font-size:13px;color:#857254}
 .skin-chips button.on{background:#3F7A57;border-color:#3F7A57;color:#fff;font-weight:600}
-.pill{border:1px solid #E8E4D8;background:#FCFBF7;border-radius:999px;padding:5px 12px;font-size:12.5px;color:#6C7169}
+.pill{border:1px solid #F0E4D2;background:#FFFDF8;border-radius:999px;padding:5px 12px;font-size:12.5px;color:#857254}
 .pill.on{background:#FAE6E3;border-color:#F2D3CE;color:#9E3F35}
 
 /* 提示条 */
@@ -116,63 +130,77 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* 一周 */
 .week-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.seg{display:inline-flex;background:#EFECE3;border-radius:11px;padding:3px}
-.seg button{border:0;background:none;border-radius:9px;padding:6px 13px;font-size:12.5px;color:#7C8178}
-.seg button.on{background:#fff;color:#20241F;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.wrow{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #EFECE3}
+.seg{display:inline-flex;background:#F6EDDF;border-radius:11px;padding:3px}
+.seg button{border:0;background:none;border-radius:9px;padding:6px 13px;font-size:12.5px;color:#8C7A62}
+.seg button.on{background:#fff;color:#4A3728;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.wrow{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #F6EDDF}
 .wrow:last-child{border-bottom:0}
 .wrow.today{background:#FBFCF9;margin:0 -8px;padding:10px 8px;border-radius:12px}
 .wdate b{display:block;font-size:13px}
-.wdate span{font-size:11.5px;color:#9A9E95}
+.wdate span{font-size:11.5px;color:#B3A188}
 .wmeals{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .wchip{text-align:left;border:1px solid #EDE9DF;background:#fff;border-radius:10px;padding:7px 8px;min-width:0}
-.wchip .k{display:block;font-size:10.5px;color:#A0A49B}
+.wchip .k{display:block;font-size:10.5px;color:#B5A48C}
 .wchip .v{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .wchip.r3 .v{color:#9E3F35}
 .wchip.r2 .v{color:#8A5A1C}
 .wchip .dn{color:#9A651F;font-size:10px;margin-left:2px}
-.legend{font-size:12px;color:#8B8F86;margin-top:12px;line-height:1.7}
-.legend b{color:#4C514A;font-weight:600}
+.legend{font-size:12px;color:#9A8768;margin-top:12px;line-height:1.7}
+.legend b{color:#5E4C38;font-weight:600}
 
 /* 记录 */
+/* 月历 */
+.cal-head{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:6px}
+.cal-head span{text-align:center;font-size:11px;color:#B5A48C}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-cell{aspect-ratio:1;border:1px solid #F6EDDF;background:#FFFDF8;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;font-size:12px;color:#9A8768}
+.cal-cell.blank{border:0;background:transparent}
+.cal-cell.has{font-weight:600;border-color:transparent}
+.cal-cell.today{box-shadow:0 0 0 2px #B07D4F inset;padding-top:16px;position:relative}
+.cal-cell.today .paw{position:absolute;top:2px;left:3px;opacity:.6}
+.cal-cell .cs{font-size:9.5px;opacity:.85;line-height:1}
+.g3{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.stat{background:#FBF4E8;border-radius:11px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.stat b{font-size:18px}
+.stat span{font-size:11.5px;color:#9A8768}
 .bars{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:14px}
 .barwrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
 .bar{width:100%;border-radius:6px 6px 3px 3px;min-height:4px;transition:height .4s}
-.barlabel{font-size:10.5px;color:#9A9E95}
+.barlabel{font-size:10.5px;color:#B3A188}
 .histrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #F0EDE4;font-size:13px}
 .histrow:last-child{border-bottom:0}
 .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
-.histrow .d{width:52px;color:#6C7169}
+.histrow .d{width:52px;color:#857254}
 .histrow .s{margin-left:auto;font-variant-numeric:tabular-nums}
 
 /* 设置 */
 .sec{background:#fff;border-radius:18px;padding:15px;margin-bottom:12px;box-shadow:0 1px 2px rgba(32,36,31,.04)}
 .sec h3{font-size:14.5px;margin-bottom:3px}
-.sec .desc{font-size:12.5px;color:#8B8F86;margin-bottom:11px}
+.sec .desc{font-size:12.5px;color:#9A8768;margin-bottom:11px}
 .optlist{display:flex;flex-direction:column;gap:8px}
-.opt{display:flex;align-items:center;gap:10px;border:1px solid #EDE9DF;border-radius:12px;padding:10px 12px;background:#FCFBF7;text-align:left}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid #EDE9DF;border-radius:12px;padding:10px 12px;background:#FFFDF8;text-align:left}
 .opt.on{border-color:#3F7A57;background:#F3F8F3}
 .opt .t{font-size:13.5px;font-weight:600}
-.opt .s{font-size:11.5px;color:#8B8F86;margin-top:1px}
+.opt .s{font-size:11.5px;color:#9A8768;margin-top:1px}
 .opt .mrk{margin-left:auto;width:16px;height:16px;border-radius:50%;border:1.5px solid #D8D3C6;flex:0 0 auto}
 .opt.on .mrk{border-color:#3F7A57;background:#3F7A57;box-shadow:inset 0 0 0 3px #fff}
 .stepper{display:flex;align-items:center;gap:12px}
-.stepper button{width:34px;height:34px;border-radius:10px;border:1px solid #E4DFD2;background:#FCFBF7;font-size:17px;line-height:1}
+.stepper button{width:34px;height:34px;border-radius:10px;border:1px solid #EDE0CB;background:#FFFDF8;font-size:17px;line-height:1}
 .stepper b{font-size:16px;min-width:26px;text-align:center}
 .foodrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #F2EFE7}
 .foodrow:last-child{border-bottom:0}
 .foodrow .nm{font-size:13.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.foodgroup{font-size:11.5px;color:#A0A49B;letter-spacing:.05em;margin:12px 0 2px}
+.foodgroup{font-size:11.5px;color:#B5A48C;letter-spacing:.05em;margin:12px 0 2px}
 .danger{color:#9E3F35}
-.small{font-size:12px;color:#8B8F86;line-height:1.7}
+.small{font-size:12px;color:#9A8768;line-height:1.7}
 
 /* 底部导航 */
 #tabbar{
   position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;
   display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));
-  background:rgba(252,251,247,.94);backdrop-filter:blur(14px);border-top:1px solid #E8E4D8;z-index:40;
+  background:rgba(252,251,247,.94);backdrop-filter:blur(14px);border-top:1px solid #F0E4D2;z-index:40;
 }
-#tabbar button{border:0;background:none;border-radius:12px;padding:8px 0;font-size:12px;color:#8B8F86}
+#tabbar button{border:0;background:none;border-radius:12px;padding:8px 0;font-size:12px;color:#9A8768}
 #tabbar button.on{color:#2F5C43;font-weight:650;background:#E7F1E8}
 
 /* 弹层 */
@@ -180,33 +208,33 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sheet-bg{position:absolute;inset:0;background:rgba(32,36,31,.32);opacity:0;transition:.2s}
 .sheet{
   position:absolute;left:50%;bottom:0;transform:translate(-50%,100%);width:100%;max-width:520px;
-  background:#FCFBF7;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+  background:#FFFDF8;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));
   max-height:84vh;overflow:auto;transition:transform .24s cubic-bezier(.2,.8,.3,1);
 }
 .sheet-wrap.open{pointer-events:auto}
 .sheet-wrap.open .sheet-bg{opacity:1}
 .sheet-wrap.open .sheet{transform:translate(-50%,0)}
 .sheet h2{font-size:17px;margin-bottom:3px}
-.sheet .sub{font-size:12.5px;color:#8B8F86;margin-bottom:12px}
+.sheet .sub{font-size:12.5px;color:#9A8768;margin-bottom:12px}
 .grab{width:38px;height:4px;border-radius:2px;background:#DFDACC;margin:0 auto 14px}
-.sheet-top{position:sticky;top:-18px;background:#FCFBF7;padding:4px 0 10px;margin-bottom:2px;z-index:3}
+.sheet-top{position:sticky;top:-18px;background:#FFFDF8;padding:4px 0 10px;margin-bottom:2px;z-index:3}
 .sheet-top .grab{margin:0 auto}
-.sheet-x{position:absolute;right:14px;top:10px;width:30px;height:30px;border-radius:50%;border:0;background:#EFECE3;color:#6C7169;font-size:17px;line-height:1;padding:0;z-index:4}
+.sheet-x{position:absolute;right:14px;top:10px;width:30px;height:30px;border-radius:50%;border:0;background:#F6EDDF;color:#857254;font-size:17px;line-height:1;padding:0;z-index:4}
 .picklist{display:flex;flex-direction:column;gap:8px}
 .pick{display:flex;align-items:center;gap:10px;border:1px solid #EDE9DF;border-radius:13px;padding:11px 12px;background:#fff;text-align:left}
 .pick.sel{border-color:#3F7A57;background:#F3F8F3}
 .pick .nm{font-size:14px;flex:1;min-width:0}
-.pick .sc{font-size:12px;color:#8B8F86}
+.pick .sc{font-size:12px;color:#9A8768}
 .pick .box{width:18px;height:18px;border-radius:6px;border:1.5px solid #D8D3C6;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
 .pick.sel .box{background:#3F7A57;border-color:#3F7A57}
-.sheet-foot{position:sticky;bottom:-18px;background:linear-gradient(to top,#FCFBF7 70%,rgba(252,251,247,0));padding:12px 0 18px;margin-top:6px}
+.sheet-foot{position:sticky;bottom:-18px;background:linear-gradient(to top,#FFFDF8 70%,rgba(252,251,247,0));padding:12px 0 18px;margin-top:6px}
 .sheet-foot .btn.primary{width:100%;flex:none;padding:12px;font-size:14px}
 .field{display:block;margin-bottom:14px}
-.field>span{display:block;font-size:12.5px;color:#7C8178;margin-bottom:6px}
-.field input{width:100%;border:1px solid #E4DFD2;border-radius:11px;padding:11px 12px;font:inherit;font-size:14px;background:#fff}
+.field>span{display:block;font-size:12.5px;color:#8C7A62;margin-bottom:6px}
+.field input{width:100%;border:1px solid #EDE0CB;border-radius:11px;padding:11px 12px;font:inherit;font-size:14px;background:#fff}
 .field input:focus{outline:2px solid #DCEBDF;border-color:#3F7A57}
 .chiprow{display:flex;flex-wrap:wrap;gap:7px}
-.chipbtn{border:1px solid #E4DFD2;background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;color:#6C7169}
+.chipbtn{border:1px solid #EDE0CB;background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;color:#857254}
 .chipbtn.on{background:#E7F1E8;border-color:#B9D6C1;color:#2F5C43;font-weight:600}
 .sheet-actions{display:flex;gap:8px;margin-top:6px}
 .toast{
@@ -217,7 +245,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .proj{font-size:12.5px;margin-top:8px}
 .proj.bad{color:#9E3F35}
-.empty{text-align:center;color:#A0A49B;font-size:12.5px;padding:18px 0}
+.empty{text-align:center;color:#B5A48C;font-size:12.5px;padding:18px 0}
 </style>
 </head>
 <body>
@@ -350,7 +378,24 @@ const DEFAULT_FOODS = [
   { id:'s17', name:'冰淇淋',       cat:'snack', slots:['snack','late'], risk:3, tags:['sugar'], grp:[] },
   { id:'s18', name:'蛋糕',         cat:'snack', slots:['snack','late'], risk:3, tags:['sugar','refined'], grp:[] },
   { id:'s19', name:'爆米花',       cat:'snack', slots:['snack','late'], risk:3, tags:['oil','refined'], grp:['grain'] },
-  { id:'s20', name:'冰红茶（含糖）', cat:'snack', slots:['snack','late'], risk:3, tags:['sugar'], grp:[] }
+  { id:'s20', name:'冰红茶（含糖）', cat:'snack', slots:['snack','late'], risk:3, tags:['sugar'], grp:[] },
+  /* 补充：推荐级 */
+  { id:'b17', name:'全麦面包',      cat:'breakfast', slots:['breakfast'], risk:1, tags:[], grp:['grain'] },
+  { id:'b18', name:'鸡蛋羹',        cat:'breakfast', slots:['breakfast','snack','late'], risk:1, tags:[], grp:['protein'] },
+  { id:'b19', name:'牛奶',          cat:'breakfast', slots:['breakfast','snack','late'], risk:1, tags:[], grp:['dairy'] },
+  { id:'b20', name:'杂粮粥',        cat:'breakfast', slots:['breakfast','late'], risk:1, tags:[], grp:['grain'] },
+  { id:'b21', name:'蒸南瓜',        cat:'breakfast', slots:['breakfast','snack','late'], risk:1, tags:[], grp:['grain'] },
+  { id:'m27', name:'杂粮饭套餐',    cat:'main', slots:['lunch','dinner'], risk:1, tags:[], grp:['grain','veg'] },
+  { id:'m28', name:'清炒时蔬',      cat:'main', slots:['lunch','dinner'], risk:1, tags:[], grp:['veg'] },
+  { id:'m29', name:'白灼虾',        cat:'main', slots:['lunch','dinner'], risk:1, tags:[], grp:['protein'] },
+  { id:'m30', name:'鸡胸沙拉',      cat:'main', slots:['lunch','dinner'], risk:1, tags:[], grp:['protein','veg'] },
+  { id:'m31', name:'番茄牛腩',      cat:'main', slots:['lunch','dinner'], risk:1, tags:[], grp:['protein','veg'] },
+  { id:'m32', name:'菌菇汤面',      cat:'main', slots:['lunch','dinner','late'], risk:1, tags:[], grp:['grain','veg'] },
+  { id:'m33', name:'清蒸鸡',        cat:'main', slots:['lunch','dinner'], risk:1, tags:[], grp:['protein'] },
+  { id:'m34', name:'荞麦面',        cat:'main', slots:['lunch','dinner'], risk:1, tags:[], grp:['grain'] },
+  { id:'s21', name:'圣女果',        cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['veg'] },
+  { id:'s22', name:'蓝莓',          cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['fruit'] },
+  { id:'s23', name:'原味坚果',      cat:'snack', slots:['snack','late'], risk:1, tags:[], grp:['soy'] }
 ];
 
 /* ---------------- 存储 ---------------- */
@@ -362,7 +407,7 @@ const storeOK = (() => {
 let memStore = null;
 
 let state = loadState();
-const ui = { tab: 'today', weekView: 'current', snackSel: new Set(), snackPortion: 'ok', foodDraft: null, customDraft: null, snackSheetSlot: 'snack' };
+const ui = { tab: 'today', weekView: 'current', snackSel: new Set(), snackPortion: 'ok', foodDraft: null, customDraft: null, snackSheetSlot: 'snack', logDraft: null, treatDraft: null, calMonth: null };
 
 function loadState() {
   try {
@@ -394,6 +439,7 @@ if (!state) {
   });
   if (added) localStorage.setItem(LS_KEY + '_touch', String(Date.now()));
 })();
+state.treats = state.treats || {};
 function save() {
   try {
     const raw = JSON.stringify(state);
@@ -433,6 +479,13 @@ function resolveEntry(e) {
   if (!e) return null;
   if (e.custom) return { name: e.custom.name, risk: e.custom.risk || 2, tags: e.custom.tags || [], grp: e.custom.grp || [], custom: true };
   return foodById(e.foodId) || null;
+}
+// 一餐可能选多样：主项 + items 额外项，skip/null 返回空数组
+function mealAllEntries(m) {
+  if (!m || m.skip) return [];
+  const arr = [{ foodId: m.foodId, portion: m.portion, custom: m.custom }];
+  if (m.items) m.items.forEach(it => arr.push(it));
+  return arr;
 }
 
 /* 手填关键词估算：按《中国居民膳食指南》粗分类，用户可改 */
@@ -488,17 +541,69 @@ function dayScore(date) {
   let s = 0;
   if (d.meals) {
     Object.keys(d.meals).forEach(k => {
-      const m = d.meals[k];
-      if (m && (m.foodId || m.custom)) s += itemScore(resolveEntry(m), m.portion);
+      mealAllEntries(d.meals[k]).forEach(it => {
+        s += itemScore(resolveEntry(it), it.portion);
+      });
     });
   }
   (d.extras || []).forEach(x => { s += itemScore(resolveEntry(x), x.portion); });
   return +s.toFixed(1);
 }
 function levelOf(score) {
-  if (score >= 12) return { key: 'high', label: '偏高', color: '#9E3F35', soft: '#FAE6E3' };
-  if (score >= 7)  return { key: 'mid',  label: '良好', color: '#9A651F', soft: '#FBF0DF' };
-  return { key: 'low', label: '优秀', color: '#356B4C', soft: '#E7F1E8' };
+  if (score >= 12) return { key: 'high', label: '偏高', color: '#B56563', soft: '#F9E3DF' };
+  if (score >= 7)  return { key: 'mid',  label: '良好', color: '#B07D4F', soft: '#FBF0DF' };
+  return { key: 'low', label: '优秀', color: '#5C8B6F', soft: '#ECF4EE' };
+}
+// 吃对了给表扬，等级越高（扣分越低）表扬越甜
+function praise(lvKey, slotLabel) {
+  const lowQuips = [
+    ' 小熊竖起大拇指 👍',
+    ' 干得漂亮！',
+    ' 吃得好，也吃得稳 🐻',
+    ' 继续保持这份节奏～',
+    ' 健康第一名就是你！',
+    ' 这餐选得太对了 👏',
+    ' 今天你是膳食小能手～',
+    ' 一口吃得对，一整天轻盈！'
+  ];
+  const midQuips = [
+    ' 还不错～下餐多补点蔬菜吧',
+    ' 保持住，别放松呀',
+    ' 七分稳，再差一点点就优秀了',
+    ' 好的开始，后面继续加油'
+  ];
+  const highQuips = [
+    ' 分高了，下一餐别碰限制级哦',
+    ' 小熊皱起眉头，但不怪你 🐻',
+    ' 吃得有点猛，下餐收一收'
+  ];
+  const pool = lvKey === 'low' ? lowQuips : (lvKey === 'mid' ? midQuips : highQuips);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+// 今日视图里圆环下方的鼓励条（只有有记录才显示）
+function praiseBanner(date) {
+  if (!hasData(date)) return '';
+  const score = dayScore(date);
+  const lv = levelOf(score);
+  if (lv.key === 'low') {
+    const pool = [
+      '🐻 今天吃得健康又均衡，小熊给你比心 ❤️',
+      '🐻 分数稳稳的，身体会谢你～',
+      '🐻 优秀！照这个节奏过一天 🌟',
+      '🐻 膳食宝塔今天差不多踩满啦，棒！'
+    ];
+    return '<div style="margin-top:12px;padding:10px 14px;background:' + lv.soft + ';border-radius:14px;color:' + lv.color + ';font-size:13px;line-height:1.5">' + pool[Math.floor(Math.random() * pool.length)] + '</div>';
+  }
+  if (lv.key === 'mid') {
+    const pool = [
+      '🐻 还不错哦，下一餐多要份蔬菜就更好了～',
+      '🐻 保持住！今天还差一点点就优秀了 💪',
+      '🐻 节奏正常，饮料可以换成无糖的'
+    ];
+    return '<div style="margin-top:12px;padding:10px 14px;background:' + lv.soft + ';border-radius:14px;color:' + lv.color + ';font-size:13px;line-height:1.5">' + pool[Math.floor(Math.random() * pool.length)] + '</div>';
+  }
+  // high: 偏高时不给表扬，只给温和提醒（已经有 adj 调整卡了）
+  return '';
 }
 function todayMealCount(date) {
   const d = state.logs[date];
@@ -519,11 +624,9 @@ function generateWeekPlan(start) {
   const bfs = state.foods.filter(f => f.cat === 'breakfast');
   const mains = state.foods.filter(f => f.cat === 'main');
   if (!mains.length || mains.length < 2) return null;
-  const baseLimit = Math.max(1, Number(state.settings.weeklyHighLimit) || 4);
 
   for (let relax = 0; relax < 4; relax++) {
     const perCap = 4 + relax;
-    let hiLeft = baseLimit + relax;
     const days = {};
     const cnt = {};
     const prev = { breakfast: null, lunch: null, dinner: null };
@@ -533,33 +636,25 @@ function generateWeekPlan(start) {
       const date = addDays(start, i);
       const day = {};
       for (const slot of ['breakfast', 'lunch', 'dinner']) {
-        const pool = (slot === 'breakfast' ? bfs : mains).filter(f => {
-          if (!f) return false;
+        /* 日常推荐只用推荐级和适量级，限制级留给「放纵餐」手动安排 */
+        let pool = (slot === 'breakfast' ? bfs : mains).filter(f => {
+          if (!f || f.risk >= 3) return false;
           if (f.id === prev[slot]) return false;
           if ((cnt[f.id] || 0) >= perCap) return false;
-          if (f.risk >= 3 && hiLeft <= 0) return false;
           if (slot === 'dinner' && day.lunch === f.id) return false;
-          if (slot === 'dinner' && (foodById(day.lunch) || {}).risk >= 3 && f.risk >= 3) return false;
           return true;
         });
-        if (!pool.length && slot === 'breakfast') {
-          const alt = bfs.filter(f => f.id !== prev[slot]);
-          if (alt.length) pool.push(...alt);
+        if (!pool.length) {
+          pool = (slot === 'breakfast' ? bfs : mains).filter(f =>
+            f && f.risk < 3 && f.id !== prev[slot] && (cnt[f.id] || 0) < perCap + 2);
         }
         if (!pool.length) { ok = false; break; }
-        /* 正餐优先推荐级和适量级：限制级主餐只占少数，受每周上限约束 */
-        let usePool = pool;
-        if (slot !== 'breakfast') {
-          const low = pool.filter(f => f.risk <= 2);
-          if (low.length && Math.random() < 0.8) usePool = low;
-        }
-        const minUse = Math.min(...usePool.map(f => cnt[f.id] || 0));
-        const cands = shuffle(usePool.filter(f => (cnt[f.id] || 0) <= minUse + (Math.random() < 0.4 ? 1 : 0)));
+        const minUse = Math.min(...pool.map(f => cnt[f.id] || 0));
+        const cands = shuffle(pool.filter(f => (cnt[f.id] || 0) <= minUse + (Math.random() < 0.4 ? 1 : 0)));
         const f = cands[0] || pool[0];
         day[slot] = f.id;
         cnt[f.id] = (cnt[f.id] || 0) + 1;
         prev[slot] = f.id;
-        if (f.risk >= 3) hiLeft--;
       }
       if (!ok) break;
       days[date] = day;
@@ -591,7 +686,10 @@ function planDay(date) {
 function lightPick(date, slot) {
   const used = new Set();
   const meals = (state.logs[date] || {}).meals || {};
-  ['breakfast', 'lunch', 'dinner'].forEach(s => { if (s !== slot && meals[s] && meals[s].foodId) used.add(meals[s].foodId); });
+  ['breakfast', 'lunch', 'dinner'].forEach(s => {
+    if (s === slot) return;
+    mealAllEntries(meals[s]).forEach(it => { if (it.foodId) used.add(it.foodId); });
+  });
   const cands = state.foods.filter(f => f.slots.indexOf(slot) >= 0).sort((a, b) => foodBase(a) - foodBase(b));
   if (!cands.length) return null;
   // 优先“推荐级且今天没吃过”；宁可与另一餐重复推荐级菜，也不退回到限制级
@@ -611,10 +709,13 @@ function weekPenalty(date, slot) {
   const log = state.logs[prev];
   if (!log) return false;
   const meals = log.meals || {};
-  const anyOver = ['breakfast', 'lunch', 'dinner'].some(s => meals[s] && meals[s].portion === 'over');
-  const anyVeryHigh = ['breakfast', 'lunch', 'dinner'].some(s => {
-    const f = resolveEntry(meals[s]);
-    return !!f && foodBase(f) >= 5;
+  let anyOver = false, anyVeryHigh = false;
+  ['breakfast', 'lunch', 'dinner'].forEach(s => {
+    mealAllEntries(meals[s]).forEach(it => {
+      if (it.portion === 'over') anyOver = true;
+      const f = resolveEntry(it);
+      if (f && foodBase(f) >= 5) anyVeryHigh = true;
+    });
   });
   return anyOver || anyVeryHigh || dayScore(prev) >= 12;
 }
@@ -638,14 +739,14 @@ function computeAdj(date) {
   const log = state.logs[date];
   if (!log || !log.meals) return null;
   const order = ['breakfast', 'lunch', 'dinner'];
-  const overs = order.filter(s => log.meals[s] && log.meals[s].portion === 'over');
+  const overs = order.filter(s => mealAllEntries(log.meals[s]).some(it => it.portion === 'over'));
   if (!overs.length) return null;
   const last = overs[overs.length - 1];
   const idx = order.indexOf(last);
 
   let target = null;
   for (let i = idx + 1; i < 3; i++) {
-    if (!log.meals[order[i]]) { target = order[i]; break; }
+    if (!log.meals[order[i]] || mealAllEntries(log.meals[order[i]]).length === 0) { target = order[i]; break; }
   }
   const tag = overs.length >= 2 ? '连续两餐吃撑了' : SLOTS[last].label + '吃撑了';
   if (!target) return { slot: null, tag: tag, nextDay: true };
@@ -714,10 +815,11 @@ function chipsHTML(f) {
 function mealCard(date, slot) {
   const log = state.logs[date] || {};
   const rec = log.meals && log.meals[slot];
+  const pawMark = '<span class="paw-mark">' + pawSVG(18) + '</span>';
 
   if (rec) {
     if (rec.skip) {
-      return '<section class="card done"><div class="done-head"><div>' +
+      return '<section class="card done">' + pawMark + '<div class="done-head"><div>' +
         '<div class="slot">' + SLOTS[slot].label + '</div>' +
         '<div class="done-title">没吃</div>' +
         '<div class="done-meta">已记录 · 不计分</div></div>' +
@@ -725,21 +827,34 @@ function mealCard(date, slot) {
         (slot === 'breakfast' ? '<div class="hint">跳过早餐容易午餐吃撑，午餐优先选健康自选菜。</div>' : '') +
         '</section>';
     }
-    const f = resolveEntry(rec);
-    return '<section class="card done"><div class="done-head"><div>' +
+    const mainEntry = { foodId: rec.foodId, portion: rec.portion, custom: rec.custom };
+    const f = resolveEntry(mainEntry);
+    const extras = (rec.items || []);
+    const extraNames = extras.map(it => { const fe = resolveEntry(it); return fe ? esc(fe.name) : '已删除'; });
+    const totalScore = mealAllEntries(rec).reduce((s, it) => s + itemScore(resolveEntry(it), it.portion), 0);
+    const allChips = mealAllEntries(rec).reduce((h, it) => {
+      const fe = resolveEntry(it);
+      if (!fe) return h;
+      h += '<span class="chip ' + RISK[fe.risk].cls + '">' + RISK[fe.risk].label + '</span>';
+      (fe.tags || []).forEach(t => { if (TAGS[t]) h += '<span class="chip">' + TAGS[t].label + '</span>'; });
+      return h;
+    }, '');
+    return '<section class="card done">' + pawMark + '<div class="done-head"><div>' +
       '<div class="slot">' + SLOTS[slot].label + '</div>' +
-      '<div class="done-title">' + esc(f ? f.name : '已删除食物') + (f && f.custom ? '<span class="tagadj">手填</span>' : '') + '</div>' +
-      '<div class="done-meta">' + PORTION[rec.portion] + ' · 已记录</div></div>' +
-      '<div style="text-align:right"><div class="done-score">+' + itemScore(f, rec.portion) + ' 分</div>' +
+      '<div class="done-title">' + esc(f ? f.name : '已删除食物') + (f && f.custom ? '<span class="tagadj">手填</span>' : '') +
+      (extraNames.length ? ' <span class="muted" style="font-weight:400">+ ' + extraNames.length + ' 样</span>' : '') + '</div>' +
+      '<div class="done-meta">' + PORTION[rec.portion] + (extraNames.length ? ' · 另有 ' + extraNames.join('、') : '') + '</div></div>' +
+      '<div style="text-align:right"><div class="done-score">+' + (+totalScore.toFixed(1)) + ' 分</div>' +
+      '<button class="link" data-act="logmeal" data-date="' + date + '" data-slot="' + slot + '">改</button> ' +
       '<button class="link" data-act="clear" data-slot="' + slot + '">撤销</button></div>' +
-      '</div>' + (f ? '<div class="chips">' + chipsHTML(f) + '</div>' : '') +
+      '</div>' + (allChips ? '<div class="chips">' + allChips + '</div>' : '') +
       '</section>';
   }
 
   const r = getRec(date, slot);
   const f = r.food;
   if (!f) {
-    return '<section class="card"><div class="meal-head"><div><span class="slot">' + SLOTS[slot].label +
+    return '<section class="card">' + pawMark + '<div class="meal-head"><div><span class="slot">' + SLOTS[slot].label +
       '</span><h3>还没安排</h3></div><button class="ghost" data-act="swap" data-slot="' + slot + '">选一个</button></div>' +
       '<div class="hint">食物库里没有可用选项，去设置里加一道吧。</div></section>';
   }
@@ -756,22 +871,16 @@ function mealCard(date, slot) {
         ? '上一餐没吃饱：这一餐正常吃，可以加一份鸡蛋或蔬菜，别用零食补。'
         : (slot === 'breakfast' ? '来不及就点“没吃”。建议再配个水煮蛋或无糖豆浆，可在下面的加餐里补记。' : '')));
 
-  return '<section class="card meal">' +
+  return '<section class="card meal">' + pawMark +
     '<div class="meal-head"><div><span class="slot">' + SLOTS[slot].label + '</span>' +
-    '<h3>' + esc(f.name) + badge + '</h3></div>' +
-    '<span style="display:flex;gap:6px;flex:0 0 auto">' +
-    '<button class="ghost" data-act="custom" data-slot="' + slot + '" data-mode="meal">自己填</button>' +
-    '<button class="ghost" data-act="swap" data-slot="' + slot + '">换一个</button></span></div>' +
+    '<h3 style="font-size:15px;color:#9A8768;font-weight:500">建议 · ' + esc(f.name) + badge + '</h3></div>' +
+    '<button class="ghost" data-act="swap" data-slot="' + slot + '">换个建议</button></div>' +
     '<div class="chips">' + chipsHTML(f) + '</div>' +
     (hint ? '<div class="hint">' + hint + '</div>' : '') +
-    '<div class="portion">' +
-    '<button data-act="record" data-slot="' + slot + '" data-portion="less">没吃饱</button>' +
-    '<button data-act="record" data-slot="' + slot + '" data-portion="ok">刚好</button>' +
-    '<button class="over" data-act="record" data-slot="' + slot + '" data-portion="over">吃撑了</button>' +
-    '</div>' +
+    '<button class="btn primary" style="width:100%;margin-top:12px" data-act="logmeal" data-date="' + date + '" data-slot="' + slot + '">我吃了什么</button>' +
     '<div class="meal-foot">' +
     '<button class="link" data-act="skip" data-slot="' + slot + '">这餐没吃</button>' +
-    '<span class="muted">刚好约 +' + foodBase(f) + ' 分</span>' +
+    '<span class="muted">建议刚好约 +' + foodBase(f) + ' 分</span>' +
     '</div></section>';
 }
 function extraCard(date, slot) {
@@ -816,7 +925,9 @@ function groupsOf(date) {
   const g = { grain: 0, veg: 0, fruit: 0, protein: 0, dairy: 0, soy: 0 };
   const d = state.logs[date] || {};
   const push = f => { if (!f) return; (f.grp || []).forEach(k => { if (g[k] !== undefined) g[k]++; }); };
-  if (d.meals) Object.keys(d.meals).forEach(k => { const m = d.meals[k]; if (m && !m.skip) push(resolveEntry(m)); });
+  if (d.meals) Object.keys(d.meals).forEach(k => {
+    mealAllEntries(d.meals[k]).forEach(it => push(resolveEntry(it)));
+  });
   (d.extras || []).forEach(x => push(resolveEntry(x)));
   return g;
 }
@@ -829,7 +940,7 @@ function structureCard(date) {
     return '<div class="gcell' + (on ? ' on' : '') + '"><span class="gm">' + (on ? '✓' : '·') + '</span>' + GROUPS[k].label + '</div>';
   }).join('');
   let adv;
-  if (!logged) adv = '先记一餐，这里会显示你今天吃到了哪些类。';
+  if (!logged) adv = '🐻 先记一餐，我就告诉你今天哪几类还没吃到。';
   else {
     const miss = keys.filter(k => g[k] === 0);
     const tips = {
@@ -858,6 +969,47 @@ function stateCard(date) {
     '<div class="muted" style="margin-top:6px">1 = 很疲惫 · 5 = 很有精神</div>' +
     '</section>';
 }
+/* 小熊：low 眯眼笑 / mid 正常 / high 鼓嘴 */
+function bearSVG(mood, size) {
+  const s = size || 60;
+  const eyes = mood === 'low'
+    ? '<path d="M27 39 Q32 34 37 39" stroke="#4A3728" stroke-width="2.8" fill="none" stroke-linecap="round"/>' +
+      '<path d="M43 39 Q48 34 53 39" stroke="#4A3728" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
+    : '<circle cx="32" cy="40" r="3" fill="#4A3728"/><circle cx="48" cy="40" r="3" fill="#4A3728"/>';
+  const mouth = mood === 'high'
+    ? '<path d="M35 56 Q40 51 45 56" stroke="#4A3728" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+    : '<path d="M35 53 Q40 58 45 53" stroke="#4A3728" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 80 80" aria-hidden="true">' +
+    '<circle cx="23" cy="25" r="10" fill="#C89B6E"/><circle cx="57" cy="25" r="10" fill="#C89B6E"/>' +
+    '<circle cx="23" cy="25" r="5" fill="#EBD3B4"/><circle cx="57" cy="25" r="5" fill="#EBD3B4"/>' +
+    '<circle cx="40" cy="45" r="22" fill="#D9AE80"/>' + eyes +
+    '<ellipse cx="40" cy="52" rx="7" ry="5" fill="#F6E6D3"/>' +
+    '<circle cx="40" cy="49" r="2.5" fill="#4A3728"/>' + mouth +
+    '</svg>';
+}
+/* 爪印：用于餐卡左上角、月历今天标记 */
+function pawSVG(size, color) {
+  const s = size || 22;
+  const c = color || '#C89B6E';
+  return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 40 40" aria-hidden="true">' +
+    /* 4 个上方小垫 */
+    '<ellipse cx="10" cy="12" rx="4" ry="5" fill="' + c + '" transform="rotate(-20 10 12)"/>' +
+    '<ellipse cx="20" cy="8" rx="4" ry="5" fill="' + c + '"/>' +
+    '<ellipse cx="30" cy="12" rx="4" ry="5" fill="' + c + '" transform="rotate(20 30 12)"/>' +
+    '<ellipse cx="15" cy="16" rx="3.2" ry="4" fill="' + c + '"/>' +
+    /* 下方大掌垫 */
+    '<ellipse cx="20" cy="27" rx="11" ry="8" fill="' + c + '"/>' +
+    '</svg>';
+}
+/* 小熊蹦一下动画 */
+function bounceBear() {
+  const el = document.querySelector('.bear');
+  if (!el) return;
+  el.classList.remove('bounce');
+  void el.offsetWidth; // 触发重绘重置动画
+  el.classList.add('bounce');
+}
+
 function viewToday() {
   const date = todayISO();
   const score = dayScore(date);
@@ -868,18 +1020,20 @@ function viewToday() {
 
   let tip = '';
   if (!state.settings.intro) {
-    tip = '<div class="tip"><div><b>计划已按你的饭食库生成</b>点“换一个”可替换，设置里能改食物和规则。数据只存在这台手机上。</div>' +
+    tip = '<div class="tip"><div><b>🐻 计划已按你的饭食库生成</b>点“换个建议”可替换，设置里能改食物和规则。数据只存在这台手机上。</div>' +
       '<button data-act="introok">×</button></div>';
   }
 
   return '<header class="hero">' +
-    '<div class="hero-top"><div><div class="kicker">' + mdOf(date) + ' · ' + wdOf(date) + '</div><h1>今天吃什么</h1></div>' +
-    '<button class="ghost" data-act="explain">评分规则</button></div>' +
+    '<div class="hero-top"><div><div class="kicker">' + mdOf(date) + ' · ' + wdOf(date) + '</div><h1>今天吃什么</h1>' +
+    '<button class="ghost" style="margin-top:8px" data-act="explain">评分规则</button></div>' +
+    '<div class="bear">' + bearSVG(lv.key, 64) + '</div></div>' +
     '<div class="hero-main">' + ringHTML(score, lv) +
     '<div class="hero-info"><div class="lv" style="color:' + lv.color + '">今日' + lv.label +
     (todayMealCount(date) < 3 ? '<span class="muted" style="font-weight:400"> · 未记全</span>' : '') + '</div>' +
     '<p>' + dayAdvice(score, lv) + '</p>' +
     '<div class="mini">已记录 ' + todayMealCount(date) + '/3 餐 · 加餐 ' + extras.length + ' 次 · 现在：' + SLOTS[now].label + '</div>' +
+    praiseBanner(date) +
     '</div></div></header>' +
     tip + installCardHTML() + adjCard(date) +
     mealCard(date, 'breakfast') +
@@ -927,11 +1081,14 @@ function viewWeek() {
   return '<div class="week-head"><h1 style="font-size:21px">一周安排</h1>' +
     '<div class="seg"><button class="' + (ui.weekView === 'current' ? 'on' : '') + '" data-act="weekview" data-value="current">本周</button>' +
     '<button class="' + (ui.weekView === 'next' ? 'on' : '') + '" data-act="weekview" data-value="next">下周</button></div></div>' +
-    '<div class="card" style="padding:13px 15px"><div style="display:flex;justify-content:space-between;align-items:center">' +
+    '<div class="card" style="padding:13px 15px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px">' +
     '<span class="muted">' + mdOf(base) + ' — ' + mdOf(addDays(base, 6)) + '</span>' +
-    '<span class="muted">限制级主餐 <b style="color:#20241F">' + hi + '/' + state.settings.weeklyHighLimit + '</b></span></div></div>' +
+    '<span class="muted">放纵餐 <b style="color:#4A3728">' + (treatUsed(base) ? '已用' : '未用') + '</b></span></div>' +
+    (ui.weekView === 'current'
+      ? '<button class="btn" style="width:100%;margin-top:10px" data-act="treat">安排本周放纵餐（每周 1 次）</button>'
+      : '<div class="small" style="margin-top:8px">放纵餐请在「本周」里安排</div>') + '</div>' +
     rows.join('') +
-    '<div class="legend"><b>约束：</b>午餐≠晚餐 · 同一道菜不连续两天 · 每周同一道菜≤4 次 · 限制级主餐≤' + state.settings.weeklyHighLimit + ' 次 · 前一天吃撑，次日主餐自动降级</div>' +
+    '<div class="legend"><b>规则：</b>日常只排推荐级和适量级 · 午餐≠晚餐 · 同一道菜不连续两天 · 限制级只在「放纵餐」出现，每周 1 次 · 前一天吃撑，次日主餐自动降级</div>' +
     '<div style="display:flex;gap:8px;margin-top:14px">' +
     '<button class="btn" data-act="regen" data-value="' + base + '">重排这一周</button>' +
     '<button class="btn primary" data-act="gennext">生成下周</button></div>' +
@@ -941,57 +1098,62 @@ function viewWeek() {
 /* ---------------- 记录视图 ---------------- */
 function viewHistory() {
   const today = todayISO();
-  const days = [];
-  for (let i = 13; i >= 0; i--) {
-    const date = addDays(today, -i);
-    const s = dayScore(date);
-    days.push({ date: date, score: s, lv: levelOf(s), data: hasData(date), state: (state.logs[date] || {}).state || 0, exercise: !!(state.logs[date] || {}).exercise });
-  }
-  const last7 = days.slice(7);
-  const bars = last7.map(d => {
-    const h = d.data ? Math.max(4, Math.round(Math.min(d.score / DAY_MAX, 1) * 100)) : 3;
-    const color = d.data ? d.lv.color : '#E3DFD4';
-    return '<div class="barwrap"><div class="bar" style="height:' + h + '%;background:' + color + ';opacity:' + (d.data ? 0.9 : 1) + '"></div>' +
-      '<div class="barlabel">' + Number(d.date.split('-')[2]) + '</div></div>';
-  }).join('');
+  const ym = ui.calMonth || today.slice(0, 7);
+  const [y, m] = ym.split('-').map(Number);
+  const daysInMonth = new Date(y, m, 0).getDate();
+  const lead = (new Date(y, m - 1, 1).getDay() + 6) % 7; /* 周一为第一列 */
 
-  const withState = days.filter(d => d.data && d.state);
-  const hi = withState.filter(d => d.score >= 12);
-  const lo = withState.filter(d => d.score <= 6);
-  const avg = arr => arr.length ? (arr.reduce((s, d) => s + d.state, 0) / arr.length) : 0;
+  let cells = '';
+  for (let i = 0; i < lead; i++) cells += '<div class="cal-cell blank"></div>';
 
-  let insight = '记录还太少：先攒 7 天“扣分 + 状态分”，才看得出你自己的规律。';
-  if (hi.length >= 2 && lo.length >= 2) {
-    const ahi = avg(hi), alo = avg(lo);
-    if (alo > ahi + 0.4) {
-      insight = '观察：扣分≤6 的那几天，状态平均 ' + alo.toFixed(1) + ' 分，扣分≥12 的日子 ' + ahi.toFixed(1) +
-        '（样本 ' + lo.length + '/' + hi.length + ' 天）。吃得清淡时状态更好。';
-    } else {
-      insight = '观察：目前高低扣分日的状态差别不明显（' + ahi.toFixed(1) + ' vs ' + alo.toFixed(1) +
-        '）。状态还受睡眠、压力、运动影响，继续记录。';
-    }
+  const monthDays = [];
+  let recDays = 0, sumScore = 0, goodDays = 0, vegDays = 0;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = ym + '-' + String(d).padStart(2, '0');
+    const data = hasData(iso);
+    const s = dayScore(iso);
+    const lv = levelOf(s);
+    const log = state.logs[iso] || {};
+    if (data) { recDays++; sumScore += s; if (s <= 6) goodDays++; if (groupsOf(iso).veg > 0) vegDays++; }
+    monthDays.push({ date: iso, score: s, lv: lv, data: data, state: log.state || 0 });
+    cells += '<button class="cal-cell' + (data ? ' has' : '') + (iso === today ? ' today' : '') + '"' +
+      (data ? ' style="background:' + lv.soft + ';color:' + lv.color + '"' : '') +
+      ' data-act="dayedit" data-date="' + iso + '">' +
+      (iso === today ? '<span class="paw">' + pawSVG(14, '#B07D4F') + '</span>' : '') +
+      '<span class="cd">' + d + '</span>' +
+      (data ? '<span class="cs">' + s + '</span>' : '') + '</button>';
   }
 
-  const list = days.slice().reverse().map(d => {
-    const detail = d.data
-      ? '<span class="s">' + d.score + ' 分 · ' + d.lv.label + (d.state ? ' · 状态 ' + d.state : '') + '</span>'
-      : '<span class="muted">未记 · 点我补</span>';
-    return '<div class="histrow" data-act="dayedit" data-date="' + d.date + '" style="cursor:pointer">' +
-      '<span class="dot" style="background:' + (d.data ? d.lv.color : '#E3DFD4') + '"></span>' +
-      '<span class="d">' + mdOf(d.date) + ' ' + wdOf(d.date) + '</span>' +
-      '<span class="muted">' + (d.exercise ? '有运动' : '') + '</span>' + detail +
-      '<span class="muted" style="flex:0 0 auto">›</span></div>';
-  }).join('');
+  const withState = monthDays.filter(d => d.data && d.state);
+  const hiD = withState.filter(d => d.score >= 12);
+  const loD = withState.filter(d => d.score <= 6);
+  const avgOf = arr => arr.length ? (arr.reduce((s, d) => s + d.state, 0) / arr.length) : 0;
+  let insight = '记录还太少：先攒几天的“扣分 + 状态分”，才看得出规律。';
+  if (hiD.length >= 2 && loD.length >= 2) {
+    const ahi = avgOf(hiD), alo = avgOf(loD);
+    insight = alo > ahi + 0.4
+      ? '观察：扣分≤6 的日子状态平均 ' + alo.toFixed(1) + ' 分，≥12 的日子 ' + ahi.toFixed(1) + '（' + loD.length + '/' + hiD.length + ' 天）。吃得清淡时状态更好。'
+      : '观察：高低扣分日的状态差别不明显（' + ahi.toFixed(1) + ' vs ' + alo.toFixed(1) + '）。状态还受睡眠、压力和运动影响。';
+  }
+  const avgScore = recDays ? (sumScore / recDays).toFixed(1) : '—';
 
-  return '<h1 style="font-size:21px;margin-bottom:4px">记录与规律</h1>' +
-    '<p class="muted" style="margin-bottom:14px">近 7 天饮食扣分</p>' +
-    '<div class="card"><div class="bars">' + bars + '</div>' +
-    '<div class="legend" style="margin-top:12px">绿 ≤6 优秀 · 黄 7-11 良好 · 红 ≥12 偏高（满分 18）</div></div>' +
-    '<div class="card"><h3 style="font-size:14.5px;margin-bottom:6px">你的规律</h3>' +
-    '<div class="small">' + insight + '</div></div>' +
-    '<div class="card"><h3 style="font-size:14.5px;margin-bottom:2px">近 14 天</h3>' +
-    '<div class="small" style="margin-bottom:6px">点任意一天可补记 / 修改三餐、加餐和状态</div>' + list + '</div>' +
-    '<div class="small">参考《中国居民膳食指南(2022)》给出结构提示，只做日常记录与参考，不构成医疗建议。</div>';
+  return '<div class="week-head"><h1 style="font-size:21px">记录</h1>' +
+    '<div class="seg"><button data-act="calprev">‹</button>' +
+    '<span style="display:inline-flex;align-items:center;padding:0 6px;font-size:12.5px">' + y + ' 年 ' + m + ' 月</span>' +
+    '<button data-act="calnext">›</button></div></div>' +
+    '<div class="card"><div class="cal-head">' + ['一', '二', '三', '四', '五', '六', '日'].map(w => '<span>' + w + '</span>').join('') + '</div>' +
+    '<div class="cal-grid">' + cells + '</div>' +
+    '<div class="legend" style="margin-top:12px">绿 ≤6 优秀 · 黄 7-11 良好 · 红 ≥12 偏高 · 小数字是当天扣分</div></div>' +
+    '<div class="card"><h3 style="font-size:14.5px;margin-bottom:8px">本月概览</h3>' +
+    '<div class="g3">' +
+    '<div class="stat"><b>' + recDays + '</b><span>记录天数</span></div>' +
+    '<div class="stat"><b>' + avgScore + '</b><span>平均扣分</span></div>' +
+    '<div class="stat"><b>' + goodDays + '</b><span>优秀天数</span></div>' +
+    '<div class="stat"><b>' + vegDays + '</b><span>有蔬菜天数</span></div>' +
+    '</div></div>' +
+    '<div class="card"><h3 style="font-size:14.5px;margin-bottom:6px">你的规律</h3><div class="small">' + insight + '</div></div>' +
+    '<div class="small">点月历里任意一天可补记 / 修改。数据永久保存在本机，切换月份可查看更早记录。</div>' +
+    '<div class="small">参考《中国居民膳食指南(2022)》，只做日常记录与参考，不构成医疗建议。</div>';
 }
 
 /* ---------------- 设置视图 ---------------- */
@@ -1076,9 +1238,7 @@ function viewSettings() {
       '<button class="chipbtn ' + (Number(s.cut) === v ? 'on' : '') + '" data-act="cut" data-value="' + v + '">' + v + '%</button>'
     ).join('') + '</div></div>' +
 
-    '<div class="sec"><h3>每周限制级主餐上限</h3><div class="desc">蛋炒饭、炒面、鸡公煲、烤鸭饭、冒菜、汉堡等</div>' +
-    '<div class="stepper"><button data-act="limitdec">−</button><b>' + s.weeklyHighLimit + '</b><button data-act="limitinc">+</button>' +
-    '<span class="muted" style="margin-left:6px">次 / 周</span></div></div>' +
+    '<div class="sec"><h3>放纵餐</h3><div class="desc">日常只排推荐级和适量级；每周可在「一周」页安排 1 次放纵餐，从限制级里挑一道写进计划</div></div>' +
 
     '<div class="sec"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
     '<div><h3>高油高糖零食预警</h3><div class="desc" style="margin:2px 0 0">加奶茶、饼干、薯片时先提醒一次</div></div>' +
@@ -1133,6 +1293,118 @@ function swapSheet(date, slot) {
       : ''));
 }
 
+/* 记录一餐：从下拉选真实吃的 + 份量 */
+function logSheet(date, slot) {
+  const rec = ((state.logs[date] || {}).meals || {})[slot];
+  const day = planDay(date);
+  // 已有记录就把主项+items 全载入 picks；新记录默认一个空 pick
+  let picks = [];
+  if (rec && !rec.skip) {
+    picks.push({ foodId: rec.foodId, portion: rec.portion, custom: rec.custom || null });
+    (rec.items || []).forEach(it => picks.push({ foodId: it.foodId, portion: it.portion }));
+  } else {
+    picks.push({ foodId: day[slot] || null, portion: 'ok' });
+  }
+  ui.logDraft = { date: date, slot: slot, picks: picks };
+  renderLogSheet();
+}
+function renderLogSheet() {
+  const d = ui.logDraft;
+  if (!d) return;
+  const pool = state.foods.filter(f => f.slots.indexOf(d.slot) >= 0).slice()
+    .sort((a, b) => foodBase(a) - foodBase(b));
+  const day = planDay(d.date);
+  // 构建已选 foodId → pick index 的映射
+  const pickedIdx = {};
+  d.picks.forEach((p, i) => { if (p.foodId) pickedIdx[p.foodId] = i; });
+  const list = pool.map(f => {
+    const isSel = pickedIdx[f.id] !== undefined;
+    const isMain = pickedIdx[f.id] === 0;
+    return '<button class="pick ' + (isSel ? 'sel' : '') + '" data-act="logpick" data-id="' + f.id + '">' +
+    '<span class="box">' + (isSel ? (isMain ? '★' : '✓') : '') + '</span>' +
+    '<span class="nm">' + esc(f.name) +
+      (f.id === day[d.slot] ? ' <span class="muted">建议</span>' : '') +
+      (isMain ? ' <span class="muted" style="font-size:11px">主</span>' : '') + '</span>' +
+    '<span class="sc">+' + foodBase(f) + '</span>' +
+    '<span class="chip ' + RISK[f.risk].cls + '">' + RISK[f.risk].label + '</span></button>';
+  }).join('') || '<div class="empty">这个时段的食物库是空的</div>';
+
+  // 已选列表 + 每项份量
+  let picksRow = '';
+  const picksWithFood = d.picks.filter(p => p.foodId);
+  if (picksWithFood.length) {
+    const delta = picksWithFood.reduce((s, p) => s + itemScore(foodById(p.foodId), p.portion), 0);
+    const limitPicks = picksWithFood.filter(p => (foodById(p.foodId) || {}).risk >= 3);
+    picksRow = '<div class="field" style="margin-top:10px"><span>已选 ' + picksWithFood.length + ' 样（首样为主）</span>' +
+      '<div style="margin-top:6px">' + picksWithFood.map((p, i) => {
+        const f = foodById(p.foodId);
+        const removeBtn = '<button class="link" style="margin-left:6px" data-act="logremove" data-idx="' + i + '">移除</button>';
+        return '<div style="display:flex;align-items:center;gap:6px;padding:4px 0">' +
+          '<span style="flex:1;min-width:0">' + (i === 0 ? '<b>' : '') + esc(f ? f.name : '已删除') + (i === 0 ? '</b> ' : ' ') +
+          (f ? '<span class="chip ' + RISK[f.risk].cls + '" style="font-size:10px;padding:1px 6px">' + RISK[f.risk].label + '</span>' : '') + '</span>' +
+          '<span class="chiprow" style="gap:4px">' +
+            Object.keys(PORTION).map(pn =>
+              '<button class="chipbtn ' + (p.portion === pn ? 'on' : '') + '" style="font-size:11px;padding:2px 8px" data-act="logitemportion" data-idx="' + i + '" data-value="' + pn + '">' + PORTION[pn] + '</button>').join('') +
+          '</span>' +
+          removeBtn +
+        '</div>';
+      }).join('') + '</div>' +
+      '<div class="hint">本餐约 +' + (+delta.toFixed(1)) + ' 分</div>' +
+      (limitPicks.length
+        ? (treatUsed(weekStart(d.date))
+            ? '<div class="hint warn">有 ' + limitPicks.length + ' 样限制级食物 · 本周放纵名额已用完</div>'
+            : '<div class="hint warn">有 ' + limitPicks.length + ' 样限制级食物 · 保存后占用本周放纵餐名额</div>')
+        : '');
+  }
+
+  const totalDelta = picksWithFood.reduce((s, p) => s + itemScore(foodById(p.foodId), p.portion), 0);
+  const after = +(dayScore(d.date) + totalDelta).toFixed(1);
+  const lv = levelOf(after);
+
+  openSheet('<h2>记录 · ' + SLOTS[d.slot].label + '</h2>' +
+    '<div class="sub">' + mdOf(d.date) + ' ' + wdOf(d.date) + ' · 可多选，首样为主食</div>' +
+    '<div class="picklist" style="max-height:36vh;overflow:auto">' + list + '</div>' +
+    picksRow +
+    '<div class="hint" style="margin-top:8px">今天将 ' + after + ' 分（' + lv.label + '）</div>' +
+    '<div class="sheet-foot"><div style="display:flex;gap:8px;margin-bottom:8px">' +
+      '<button class="btn" data-act="custom" data-slot="' + d.slot + '" data-mode="meal">列表里没有，自己填</button>' +
+    '</div><button class="btn primary" ' + (picksWithFood.length ? '' : 'disabled style="opacity:.45"') +
+      ' data-act="logsave" data-date="' + d.date + '">保存</button></div>');
+}
+
+/* 放纵餐：每周 1 次，安排到本周某天的午/晚餐 */
+function treatUsed(ws) { return !!(state.treats && state.treats[ws]); }
+function treatSheet() {
+  ui.treatDraft = { date: todayISO(), slot: 'dinner', foodId: null };
+  renderTreatSheet();
+}
+function renderTreatSheet() {
+  const d = ui.treatDraft;
+  const ws = weekStart(todayISO());
+  const used = treatUsed(ws);
+  const days = [];
+  for (let i = 0; i < 7; i++) days.push(addDays(ws, i));
+  const dayBtns = days.map(dt =>
+    '<button class="chipbtn ' + (dt === d.date ? 'on' : '') + '" data-act="treatday" data-date="' + dt + '">' +
+      wdOf(dt).replace('周', '') + ' <span style="font-size:11px">' + Number(dt.split('-')[2]) + '</span></button>').join('');
+  const pool = state.foods.filter(f => f.risk >= 3 && f.slots.indexOf(d.slot) >= 0)
+    .sort((a, b) => foodBase(a) - foodBase(b));
+  const list = pool.map(f =>
+    '<button class="pick ' + (f.id === d.foodId ? 'sel' : '') + '" data-act="treatpick" data-id="' + f.id + '">' +
+    '<span class="nm">' + esc(f.name) + '</span><span class="sc">+' + foodBase(f) + '</span></button>').join('')
+    || '<div class="empty">这个时段没有限制级食物</div>';
+  openSheet('<h2>安排放纵餐</h2>' +
+    '<div class="sub">每周 1 次，从限制级里挑一道写进计划' + (used ? ' · 本周已用过，可再次调整' : '') + '</div>' +
+    '<div class="field"><span>哪天</span><div class="chiprow" style="gap:6px">' + dayBtns + '</div></div>' +
+    '<div class="field"><span>哪一餐</span><div class="chiprow">' +
+      ['lunch', 'dinner'].map(s =>
+        '<button class="chipbtn ' + (d.slot === s ? 'on' : '') + '" data-act="treatslot" data-value="' + s + '">' + SLOTS[s].label + '</button>').join('') +
+    '</div></div>' +
+    '<div class="field"><span>吃什么（限制级）</span></div>' +
+    '<div class="picklist" style="max-height:32vh;overflow:auto">' + list + '</div>' +
+    '<div class="sheet-foot"><button class="btn primary" data-act="treatsave">安排到计划</button></div>');
+}
+
 /* 补记某天的某一餐：直接写进那天的记录（不动计划） */
 function pickSheet(date, slot) {
   const pool = state.foods.filter(f => f.slots.indexOf(slot) >= 0);
@@ -1158,12 +1430,19 @@ function daySheet(date) {
     let head;
     if (m && m.skip) head = '<span class="muted">这餐没吃</span>';
     else if (m) {
-      const f = resolveEntry(m);
-      head = f ? '<b>' + esc(f.name) + '</b> <span class="muted">+' + itemScore(f, m.portion) + ' 分</span>'
-               : '<span class="muted">（食物已删除）</span>';
+      const entries = mealAllEntries(m);
+      const totalScore = entries.reduce((s, it) => s + itemScore(resolveEntry(it), it.portion), 0);
+      const names = entries.map((it, i) => {
+        const fe = resolveEntry(it);
+        if (!fe) return '（已删除）';
+        const isMain = i === 0;
+        return (isMain ? '<b>' : '') + esc(fe.name) + (isMain ? '</b>' : '') +
+          (entries.length > 1 ? ' <span class="muted">· ' + PORTION[it.portion] + '</span>' : '');
+      });
+      head = names.join('，') + ' <span class="muted">+' + (+totalScore.toFixed(1)) + ' 分</span>';
     } else head = '<span class="muted">未记</span>';
     const actions =
-      '<button class="ghost" data-act="picklog" data-date="' + date + '" data-slot="' + slot + '">' + (m ? '换' : '记') + '</button>' +
+      '<button class="ghost" data-act="logmeal" data-date="' + date + '" data-slot="' + slot + '">' + (m ? '改' : '记') + '</button>' +
       (m ? '<button class="ghost" data-act="clearslot" data-date="' + date + '" data-slot="' + slot + '">清除</button>' : '');
     const portionChips = (m && !m.skip)
       ? '<div class="chiprow" style="margin-top:8px">' +
@@ -1345,7 +1624,7 @@ function explainSheet() {
 let toastTimer = null;
 function toast(msg) {
   const el = document.getElementById('toast');
-  el.textContent = msg;
+  el.textContent = '🐻 ' + msg;
   el.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('show'), 4200);
@@ -1369,6 +1648,8 @@ function recordMeal(date, slot, portion, foodId) {
     msg += '。下一餐可以正常吃，别用零食补。';
   } else if (lv.key === 'high') {
     msg += '。已经偏高，下一餐只选推荐级。';
+  } else {
+    msg += praise(lv.key, slot);
   }
   toast(msg);
 }
@@ -1383,12 +1664,115 @@ function handle(act, ds) {
       render(false);
       break;
 
+    case 'calprev': {
+      const cur = ui.calMonth || today.slice(0, 7);
+      const [yy, mm] = cur.split('-').map(Number);
+      const d = new Date(yy, mm - 2, 1);
+      ui.calMonth = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      render(true);
+      break;
+    }
+    case 'calnext': {
+      const cur = ui.calMonth || today.slice(0, 7);
+      const [yy, mm] = cur.split('-').map(Number);
+      const d = new Date(yy, mm, 1);
+      ui.calMonth = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      render(true);
+      break;
+    }
+
     case 'record': {
       const r = getRec(today, ds.slot);
       if (!r.food) return;
       recordMeal(today, ds.slot, ds.portion, r.food.id);
       closeSheet();
       render(true);
+      break;
+    }
+    case 'logmeal':
+      logSheet(ds.date || today, ds.slot);
+      break;
+    case 'logpick': {
+      if (!ui.logDraft) break;
+      const picks = ui.logDraft.picks;
+      const idx = picks.findIndex(p => p.foodId === ds.id);
+      if (idx >= 0) {
+        // 移除，但至少留一个空 pick 占位
+        picks.splice(idx, 1);
+        if (!picks.length) picks.push({ foodId: null, portion: 'ok' });
+      } else {
+        // 找到第一个 foodId 为空的 pick 替换，否则 push
+        const emptyIdx = picks.findIndex(p => !p.foodId);
+        if (emptyIdx >= 0) picks[emptyIdx] = { foodId: ds.id, portion: 'ok' };
+        else picks.push({ foodId: ds.id, portion: 'ok' });
+      }
+      renderLogSheet();
+      break;
+    }
+    case 'logitemportion':
+      if (ui.logDraft && ui.logDraft.picks[ds.idx]) { ui.logDraft.picks[ds.idx].portion = ds.value; renderLogSheet(); }
+      break;
+    case 'logremove': {
+      if (!ui.logDraft) break;
+      const idx = Number(ds.idx);
+      ui.logDraft.picks.splice(idx, 1);
+      if (!ui.logDraft.picks.length) ui.logDraft.picks.push({ foodId: null, portion: 'ok' });
+      renderLogSheet();
+      break;
+    }
+    case 'logportion': break; // 旧接口已废弃（每项单独份量）
+    case 'logsave': {
+      const d = ui.logDraft;
+      if (!d) break;
+      const filled = d.picks.filter(p => p.foodId);
+      if (!filled.length) { toast('先选一样吃的'); return; }
+      const main = filled[0];
+      const rest = filled.slice(1).map(p => ({ foodId: p.foodId, portion: p.portion }));
+      const log = state.logs[d.date] || (state.logs[d.date] = { meals: {}, extras: [] });
+      log.meals = log.meals || {};
+      log.extras = log.extras || [];
+      log.meals[d.slot] = { foodId: main.foodId, portion: main.portion, items: rest, ts: Date.now() };
+      // 放纵餐占用：本餐任一食物 risk >= 3 就占用（简化处理）
+      const hasLimit = filled.some(p => (foodById(p.foodId) || {}).risk >= 3);
+      if (hasLimit && d.date === today) {
+        const ws = weekStart(d.date);
+        state.treats = state.treats || {};
+        state.treats[ws] = true;
+      }
+      save();
+      const allEntries = mealAllEntries(log.meals[d.slot]);
+      const totalDelta = allEntries.reduce((s, it) => s + itemScore(resolveEntry(it), it.portion), 0);
+      const after = dayScore(d.date);
+      const lv = levelOf(after);
+      const slotLabel = SLOTS[d.slot].label;
+      let msg = slotLabel + ' +' + (+totalDelta.toFixed(1)) + ' 分 · 今天 ' + after + ' 分（' + lv.label + '）';
+      msg += praise(lv.key, slotLabel);
+      toast(msg);
+      closeSheet(); bounceBear(); render(true);
+      break;
+    }
+    case 'treat':
+      treatSheet();
+      break;
+    case 'treatday':
+      if (ui.treatDraft) { ui.treatDraft.date = ds.date; renderTreatSheet(); }
+      break;
+    case 'treatslot':
+      if (ui.treatDraft) { ui.treatDraft.slot = ds.value; ui.treatDraft.foodId = null; renderTreatSheet(); }
+      break;
+    case 'treatpick':
+      if (ui.treatDraft) { ui.treatDraft.foodId = ds.id; renderTreatSheet(); }
+      break;
+    case 'treatsave': {
+      const d = ui.treatDraft;
+      if (!d || !d.foodId) { toast('先选一道'); return; }
+      const ws = weekStart(today);
+      ensureWeek(ws);
+      state.plans[ws].days[d.date] = Object.assign({}, state.plans[ws].days[d.date], { [d.slot]: d.foodId });
+      state.treats = state.treats || {};
+      state.treats[ws] = true;
+      save(); closeSheet(); render(true);
+      toast('已安排 ' + mdOf(d.date) + ' ' + SLOTS[d.slot].label + '：' + ((foodById(d.foodId) || {}).name || ''));
       break;
     }
     case 'skip': {
@@ -1477,9 +1861,13 @@ function handle(act, ds) {
       }
       save(); closeSheet();
       const after = dayScore(today);
+      const lv = levelOf(after);
       const delta = itemScore(custom, d.portion);
-      toast('已记录 ' + name + ' +' + delta + ' 分 · 今天 ' + after + ' 分（' + levelOf(after).label + '）' +
-        (d.portion === 'over' ? '。下一餐会自动减量。' : ''));
+      let toastMsg = '已记录 ' + name + ' +' + delta + ' 分 · 今天 ' + after + ' 分（' + lv.label + '）' +
+        (d.portion === 'over' ? '。下一餐会自动减量。' : '');
+      if (d.portion !== 'over' && lv.key !== 'high') toastMsg += praise(lv.key, d.slot);
+      toast(toastMsg);
+      bounceBear();
       render(true);
       break;
     }
@@ -1560,11 +1948,15 @@ function handle(act, ds) {
       save();
       const delta = ids.reduce((s, id) => s + itemScore(foodById(id), ui.snackPortion), 0);
       const after = dayScore(date);
-      toast('加餐 +' + (+delta.toFixed(1)) + ' 分 · ' + (date === today ? '今天' : mdOf(date)) + ' ' + after + ' 分（' + levelOf(after).label + '）' +
-        (after >= 12 ? '。下一餐按建议减量。' : ''));
+      const lv = levelOf(after);
+      let snackMsg = '加餐 +' + (+delta.toFixed(1)) + ' 分 · ' + (date === today ? '今天' : mdOf(date)) + ' ' + after + ' 分（' + lv.label + '）';
+      if (after >= 12) snackMsg += '。下一餐按建议减量。';
+      else if (lv.key !== 'high') snackMsg += praise(lv.key, ds.slot || 'snack');
+      toast(snackMsg);
       ui.snackDate = today;
       if (date === today) closeSheet();
       else daySheet(date);
+      if (date === today) bounceBear();
       render(true);
       break;
     }
