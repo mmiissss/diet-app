@@ -1352,14 +1352,13 @@ function swapSheet(date, slot) {
 /* 记录一餐：从下拉选真实吃的 + 份量 */
 function logSheet(date, slot) {
   const rec = ((state.logs[date] || {}).meals || {})[slot];
-  const day = planDay(date);
-  // 已有记录就把主项+items 全载入 picks；新记录默认一个空 pick
+  // 已有记录就把主项+items 全载入 picks；新记录不预选，建议只作参考
   let picks = [];
   if (rec && !rec.skip) {
     picks.push({ foodId: rec.foodId, portion: rec.portion, custom: rec.custom || null });
     (rec.items || []).forEach(it => picks.push({ foodId: it.foodId, portion: it.portion }));
   } else {
-    picks.push({ foodId: day[slot] || null, portion: 'ok' });
+    picks.push({ foodId: null, portion: 'ok' });
   }
   ui.logDraft = { date: date, slot: slot, picks: picks };
   renderLogSheet();
@@ -1367,9 +1366,15 @@ function logSheet(date, slot) {
 function renderLogSheet() {
   const d = ui.logDraft;
   if (!d) return;
-  const pool = state.foods.filter(f => f.slots.indexOf(d.slot) >= 0).slice()
-    .sort((a, b) => foodBase(a) - foodBase(b));
   const day = planDay(d.date);
+  // 计划里的建议项排在最前面，方便对照，但不会自动选中
+  const pool = state.foods.filter(f => f.slots.indexOf(d.slot) >= 0).slice()
+    .sort((a, b) => {
+      const sa = a.id === day[d.slot] ? 0 : 1;
+      const sb = b.id === day[d.slot] ? 0 : 1;
+      if (sa !== sb) return sa - sb;
+      return foodBase(a) - foodBase(b);
+    });
   // 构建已选 foodId → pick index 的映射
   const pickedIdx = {};
   d.picks.forEach((p, i) => { if (p.foodId) pickedIdx[p.foodId] = i; });
