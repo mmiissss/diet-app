@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "饮食管家 · 健康版",
+  "short_name": "饮食健康",
+  "description": "按《中国居民膳食指南》记录一日三餐与加餐，给出膳食结构提示",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F4EE",
+  "theme_color": "#F6F4EE",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
