@@ -277,7 +277,8 @@ button{font:inherit;color:inherit;cursor:pointer}
    依据《中国居民膳食指南(2022)》
    评分 = 等级分(推荐1/适量2/限制3) + 扣分标签(添加糖/高油/精制/加工肉 各+1)
           再乘份量系数(尝几口0.4 / 小份0.7 / 正常1.0 / 大份1.4 / 吃撑1.7)
-          推荐级食物多吃不罚；纯茶、黑咖啡、无糖气泡水不计分
+          同一餐里推荐级食物无论几样只算 1 分；推荐级多吃不罚
+          纯茶、黑咖啡、无糖气泡水不计分
    日扣分：≤6 优秀，7-11 良好，≥12 偏高
    ============================================================ */
 
@@ -432,7 +433,19 @@ const DEFAULT_FOODS = [
   { id:'g1', name:'蒸紫薯',         cat:'breakfast', slots:['breakfast','snack','late'], risk:1, tags:[], grp:['grain'] },
   { id:'g2', name:'全麦馒头',       cat:'breakfast', slots:['breakfast'], risk:1, tags:[], grp:['grain'] },
   { id:'g3', name:'玉米片（无糖）', cat:'breakfast', slots:['breakfast','snack'], risk:2, tags:['refined'], grp:['grain'] },
-  { id:'g4', name:'水果麦片（含糖）', cat:'breakfast', slots:['breakfast','snack'], risk:3, tags:['sugar','refined'], grp:['grain'] }
+  { id:'g4', name:'水果麦片（含糖）', cat:'breakfast', slots:['breakfast','snack'], risk:3, tags:['sugar','refined'], grp:['grain'] },
+  /* 大众美食 / 地方小吃 */
+  { id:'m35', name:'肉夹馍',        cat:'main', slots:['lunch','dinner','late'], risk:3, tags:['oil','refined'], grp:['grain','protein'] },
+  { id:'m36', name:'凉皮',          cat:'main', slots:['lunch','dinner','late'], risk:2, tags:['refined'], grp:['grain'] },
+  { id:'m37', name:'煎饼果子',      cat:'main', slots:['breakfast','lunch'], risk:3, tags:['oil','refined'], grp:['grain'] },
+  { id:'m38', name:'手抓饼',        cat:'main', slots:['breakfast','lunch','late'], risk:3, tags:['oil','refined'], grp:['grain'] },
+  { id:'m39', name:'鸡蛋灌饼',      cat:'main', slots:['breakfast','lunch'], risk:3, tags:['oil','refined'], grp:['grain','protein'] },
+  { id:'m40', name:'小笼包',        cat:'main', slots:['breakfast','lunch','dinner'], risk:2, tags:['refined'], grp:['grain','protein'] },
+  { id:'m41', name:'生煎包',        cat:'main', slots:['breakfast','lunch','late'], risk:3, tags:['oil','refined'], grp:['grain','protein'] },
+  { id:'m42', name:'肠粉',          cat:'main', slots:['breakfast','lunch','dinner'], risk:2, tags:['refined'], grp:['grain'] },
+  { id:'m43', name:'米线',          cat:'main', slots:['lunch','dinner','late'], risk:2, tags:['refined'], grp:['grain'] },
+  { id:'m44', name:'馄饨',          cat:'main', slots:['breakfast','lunch','dinner','late'], risk:2, tags:['refined'], grp:['grain','protein'] },
+  { id:'m45', name:'胡辣汤',        cat:'main', slots:['breakfast','lunch'], risk:2, tags:['refined'], grp:['grain'] }
 ];
 
 /* ---------------- 存储 ---------------- */
@@ -539,6 +552,9 @@ const HEUR_RULES = [
   { re: /汉堡|披萨|热狗|培根|香肠|火腿|午餐肉|腊肉|腌/, risk: 3, tags: ['processed','refined'], grp: [] },
   { re: /炸|油条|油饼|酥|薯条|鸡排|鸡米花|烤鸭|干锅|红烧|爆炒|干煸|锅包|油泼|炸串|香煎|手抓饼/, risk: 3, tags: ['oil'], grp: [] },
   { re: /火锅|麻辣|冒菜|烧烤|烤串|串串|小龙虾|香锅|酸辣粉|螺蛳粉/, risk: 3, tags: ['oil'], grp: [] },
+  { re: /手抓饼|灌饼|生煎|锅贴|葱油饼|煎饼果子|煎饺/, risk: 3, tags: ['oil','refined'], grp: ['grain'] },
+  { re: /肉夹馍|驴肉火烧/, risk: 3, tags: ['oil','refined'], grp: ['grain','protein'] },
+  { re: /凉皮|小笼包|肠粉|烧麦|馄饨|云吞|米线|米粉|胡辣汤/, risk: 2, tags: ['refined'], grp: ['grain'] },
   { re: /可乐|雪碧|汽水|果汁|蜂蜜|果酱|甜|糖|冰红茶|红牛|脉动|功能饮料|乳酸菌|杏仁露|椰汁|椰奶|柠檬茶/, risk: 3, tags: ['sugar'], grp: [] },
   { re: /炒饭|炒面|拌面|拉面|米线|河粉|粉丝|炒粉|年糕|汤圆|面包|馒头|白粥|粥|米饭|面条|饼|粽|乌冬|意面|挂面|白面|土豆泥|寿司|石锅拌饭|水饺|盖饭/, risk: 2, tags: ['refined'], grp: ['grain'] },
   { re: /酸奶|牛奶|奶酪/, risk: 1, tags: [], grp: ['dairy'] },
@@ -590,6 +606,23 @@ function itemScore(f, portion) {
   if (base <= 1 && k > 1) k = 1;
   return +(base * k).toFixed(1);
 }
+/* 一餐（或一次加餐）的合计分：
+   推荐级食物无论吃几样，本餐最多算 1 分，种类多不累加；
+   适量级、限制级按各自份量累加 —— 分数只看“有没有踩雷”，不看“吃了多少样”。 */
+function entriesScore(entries, fallbackPortion) {
+  let s = 0, good = 0;
+  (entries || []).forEach(e => {
+    const f = (e && (e.foodId !== undefined || e.custom)) ? resolveEntry(e) : e;
+    if (!f) return;
+    const base = foodBase(f);
+    if (!base) return;                 // 纯茶/黑咖啡/无糖气泡水：0 分
+    if (base <= 1) { good++; return; } // 推荐级：本餐只记 1 分
+    const k = PORTION_F[(e && e.portion) || fallbackPortion] || 1;
+    s += base * k;
+  });
+  if (good) s += 1;
+  return +s.toFixed(1);
+}
 function hasData(date) {
   const d = state.logs[date];
   if (!d) return false;
@@ -601,13 +634,15 @@ function dayScore(date) {
   if (!d) return 0;
   let s = 0;
   if (d.meals) {
-    Object.keys(d.meals).forEach(k => {
-      mealAllEntries(d.meals[k]).forEach(it => {
-        s += itemScore(resolveEntry(it), it.portion);
-      });
-    });
+    Object.keys(d.meals).forEach(k => { s += entriesScore(mealAllEntries(d.meals[k])); });
   }
-  (d.extras || []).forEach(x => { s += itemScore(resolveEntry(x), x.portion); });
+  // 加餐按顿（slot）聚合，一顿里多样健康食物同样只算 1 分
+  const groups = {};
+  (d.extras || []).forEach(x => {
+    const key = x.slot || 'snack';
+    (groups[key] = groups[key] || []).push(x);
+  });
+  Object.keys(groups).forEach(k => { s += entriesScore(groups[k]); });
   return +s.toFixed(1);
 }
 function levelOf(score) {
@@ -892,7 +927,7 @@ function mealCard(date, slot) {
     const f = resolveEntry(mainEntry);
     const extras = (rec.items || []);
     const extraNames = extras.map(it => { const fe = resolveEntry(it); return fe ? esc(fe.name) : '已删除'; });
-    const totalScore = mealAllEntries(rec).reduce((s, it) => s + itemScore(resolveEntry(it), it.portion), 0);
+    const totalScore = entriesScore(mealAllEntries(rec));
     const allChips = mealAllEntries(rec).reduce((h, it) => {
       const fe = resolveEntry(it);
       if (!fe) return h;
@@ -948,7 +983,7 @@ function mealCard(date, slot) {
 function extraCard(date, slot) {
   const log = state.logs[date] || {};
   const items = (log.extras || []).map((x, i) => ({ x: x, i: i })).filter(o => (o.x.slot || 'snack') === slot);
-  const total = items.reduce((s, o) => s + itemScore(resolveEntry(o.x), o.x.portion), 0);
+  const total = entriesScore(items.map(o => o.x));
   const rows = items.length
     ? '<div class="extra-list">' + items.map(o => {
         const f = resolveEntry(o.x);
@@ -1320,7 +1355,7 @@ function viewSettings() {
     '<button class="btn danger" style="width:100%;margin-top:8px" data-act="reset">清空所有记录</button>' +
     '<input type="file" id="importFile" accept=".json,application/json" style="display:none"></div>' +
 
-    '<div class="small" style="padding:0 4px">扣分 = 等级分（推荐1/适量2/限制3）+ 标签分（添加糖、高油、精制、加工肉各+1），再乘份量系数（0.7 / 1 / 1.3）。扣分越少越好。<br>' +
+    '<div class="small" style="padding:0 4px">扣分 = 等级分（推荐1/适量2/限制3）+ 标签分（添加糖、高油、精制、加工肉各+1），再乘份量系数。同一餐里推荐级食物无论几样只算 1 分，扣分越少越好。<br>' +
     '参考《中国居民膳食指南(2022)》，只做日常记录与结构提示，不构成医疗建议。</div>';
 }
 
@@ -1400,7 +1435,7 @@ function renderLogSheet() {
   let picksRow = '';
   const picksWithFood = d.picks.filter(p => p.foodId || p.custom);
   if (picksWithFood.length) {
-    const delta = picksWithFood.reduce((s, p) => s + itemScore(resolveEntry(p), p.portion), 0);
+    const delta = entriesScore(picksWithFood);
     const limitPicks = picksWithFood.filter(p => (resolveEntry(p) || {}).risk >= 3);
     picksRow = '<div class="field" style="margin-top:10px"><span>已选 ' + picksWithFood.length + ' 样（首样为主）</span>' +
       '<div style="margin-top:6px">' + picksWithFood.map((p, i) => {
@@ -1427,8 +1462,11 @@ function renderLogSheet() {
         : '');
   }
 
-  const totalDelta = picksWithFood.reduce((s, p) => s + itemScore(resolveEntry(p), p.portion), 0);
-  const after = +(dayScore(d.date) + totalDelta).toFixed(1);
+  const totalDelta = entriesScore(picksWithFood);
+  // 编辑已有记录时，先把这一餐原来的分数减掉，避免重复计算
+  const oldRec = ((state.logs[d.date] || {}).meals || {})[d.slot];
+  const oldScore = oldRec ? entriesScore(mealAllEntries(oldRec)) : 0;
+  const after = +(dayScore(d.date) - oldScore + totalDelta).toFixed(1);
   const lv = levelOf(after);
 
   openSheet('<h2>' + (d.mode === 'add' ? '添加 · ' : '记录 · ') + SLOTS[d.slot].label + '</h2>' +
@@ -1508,7 +1546,7 @@ function daySheet(date) {
     if (m && m.skip) head = '<span class="muted">这餐没吃</span>';
     else if (m) {
       const entries = mealAllEntries(m);
-      const totalScore = entries.reduce((s, it) => s + itemScore(resolveEntry(it), it.portion), 0);
+      const totalScore = entriesScore(entries);
       const names = entries.map((it, i) => {
         const fe = resolveEntry(it);
         if (!fe) return '（已删除）';
@@ -1593,7 +1631,7 @@ function snackSheet(slot) {
   const isToday = date === todayISO();
   const pool = state.foods.filter(f => f.slots.indexOf(slot) >= 0).slice().sort((a, b) => foodBase(a) - foodBase(b));
   const score = dayScore(date);
-  const selScore = Array.from(ui.snackSel).reduce((s, id) => s + itemScore(foodById(id), ui.snackPortion), 0);
+  const selScore = entriesScore(Array.from(ui.snackSel).map(id => ({ foodId: id, portion: ui.snackPortion })));
   const proj = +(score + selScore).toFixed(1);
   const projLv = levelOf(proj);
   const warnHigh = state.settings.snackAlert && proj >= 12 && score < 12;
@@ -1736,9 +1774,10 @@ function explainSheet() {
     '<b>1. 等级分</b>：推荐 1 / 适量 2 / 限制 3。参考膳食宝塔的推荐量与“少盐少油控糖”原则。<br>' +
     '<b>2. 扣分标签</b>：添加糖 +1，高油/油炸 +1，精制/低纤维 +1，加工肉/腌制 +1。<br>' +
     '<b>3. 份量系数</b>：1 份 = 常规大众份量（一碗饭/一杯/一小份）。尝了几口 ×0.4，小份 ×0.7，正常一份 ×1，大份 ×1.4，吃撑了 ×1.7。<br>' +
-    '<b>4. 多吃不罚</b>：推荐级且无扣分标签的食物（蔬菜、水果、蛋奶、粗粮），大份或吃撑都按 1 份算，不额外扣分。<br>' +
-    '<b>5. 零分饮品</b>：纯茶、黑咖啡、无糖气泡水适量喝不计分，随手记一下不影响成绩。<br>' +
-    '<b>6. 自己填</b>：按关键词自动分析等级和标签，写了“无糖/三分糖”会自动去掉添加糖扣分，确认前可手动改。<br><br>' +
+    '<b>4. 按餐算，不按样数算</b>：一餐里推荐级食物（蔬菜、水果、蛋奶、粗粮）无论吃几样，这一餐最多只算 1 分。吃得多、种类丰富不会把分数推高。<br>' +
+    '<b>5. 多吃不罚</b>：推荐级食物选大份或吃撑，也按 1 份算，不额外扣分。<br>' +
+    '<b>6. 零分饮品</b>：纯茶、黑咖啡、无糖气泡水适量喝不计分。<br>' +
+    '<b>7. 自己填</b>：按关键词自动分析等级和标签，写了“无糖/三分糖”会自动去掉添加糖扣分，确认前可手动改。<br><br>' +
     '<b>日扣分</b>：全部相加。≤6 优秀，7-11 良好，≥12 偏高（圆环满分 18）。<br><br>' +
     '例：蛋炒饭（限制 3 + 高油 1 + 精制 1 = 5 分），吃撑后 8.5 分，小份则 3.5 分。<br><br>' +
     '<b>参考要点</b>：每天谷薯 250-400g（一半粗粮）、蔬菜 300-500g、水果 200-350g、奶 300ml、鱼禽蛋瘦肉 120-200g、大豆坚果 25-35g；油 25-30g、盐＜5g、添加糖＜25g。<br><br>' +
@@ -1866,7 +1905,7 @@ function handle(act, ds) {
       }
       save();
       const allEntries = mealAllEntries(log.meals[d.slot]);
-      const totalDelta = allEntries.reduce((s, it) => s + itemScore(resolveEntry(it), it.portion), 0);
+      const totalDelta = entriesScore(allEntries);
       const after = dayScore(d.date);
       const lv = levelOf(after);
       const slotLabel = SLOTS[d.slot].label;
@@ -2119,7 +2158,7 @@ function handle(act, ds) {
       const ids = Array.from(ui.snackSel);
       ids.forEach(id => log.extras.push({ foodId: id, portion: ui.snackPortion, slot: ds.slot || 'snack', ts: Date.now() }));
       save();
-      const delta = ids.reduce((s, id) => s + itemScore(foodById(id), ui.snackPortion), 0);
+      const delta = entriesScore(ids.map(id => ({ foodId: id, portion: ui.snackPortion })));
       const after = dayScore(date);
       const lv = levelOf(after);
       let snackMsg = '加餐 +' + (+delta.toFixed(1)) + ' 分 · ' + (date === today ? '今天' : mdOf(date)) + ' ' + after + ' 分（' + lv.label + '）';
