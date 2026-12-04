@@ -2,16 +2,33 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F6F4EE">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=yes">
+<meta name="theme-color" content="#FDF1DE">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FDF1DE">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#FDF1DE">
+<meta name="description" content="按《中国居民膳食指南》记录一日三餐与加餐，奶油小熊陪你吃得健康。">
+<meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
+<!-- iOS Safari 添加到主屏幕 -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="饮食健康">
+<!-- 安卓 Chrome / 三星 / 国内第三方浏览器 -->
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="饮食健康">
+<meta name="HandheldFriendly" content="true">
+<meta name="MobileOptimized" content="width">
+<!-- 分享到微信/QQ 的卡片信息 -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="饮食管家 · 健康版">
+<meta property="og:description" content="奶油小熊陪你健康饮食，按膳食指南记录每一餐。">
+<meta property="og:image" content="icon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon-precomposed" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="shortcut icon" href="icon-192.png">
 <title>饮食管家 · 健康版</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1254,26 +1271,194 @@ function viewHistory() {
 }
 
 /* ---------------- 设置视图 ---------------- */
-function manualInstallSteps() {
-  return '<div class="small" style="line-height:2"><b>按你在用的浏览器操作：</b><br>' +
-    '· <b>Chrome / Edge</b>：菜单「⋮」→「<b>添加到主屏幕</b>」或「安装应用」<br>' +
-    '· <b>小米自带浏览器</b>：底部「≡」→「工具」→「<b>添加到桌面</b>」<br>' +
-    '· <b>夸克</b>：底部「≡」→「工具箱」→「<b>添加到桌面</b>」<br>' +
-    '· 其他浏览器：菜单里找「添加到桌面 / 添加到主屏幕」<br>' +
-    '<span class="muted">小米/红米加完桌面没图标：手机设置 → 应用管理 → 找到这个浏览器 → 权限 →「桌面快捷方式」设为允许，再添加一次。</span></div>';
+function detectBrowser() {
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  const isAndroid = /Android/i.test(ua);
+  const isWechat = /MicroMessenger/i.test(ua);
+  const isQQ = /\sQQ\/|QQBrowser/i.test(ua);
+  const isAlipay = /AlipayClient/i.test(ua);
+  const isDingTalk = /DingTalk/i.test(ua);
+  const isWeibo = /Weibo/i.test(ua);
+  const isInApp = isWechat || isQQ || isAlipay || isDingTalk || isWeibo;
+  const isHuawei = /HuaweiBrowser/i.test(ua);
+  const isMIUI = /MiuiBrowser/i.test(ua);
+  const isOppo = /OppoBrowser|HeyTapBrowser/i.test(ua);
+  const isVivo = /VivoBrowser/i.test(ua);
+  const isSamsung = /SamsungBrowser/i.test(ua);
+  const isUC = /UCBrowser/i.test(ua);
+  const isQuark = /Quark/i.test(ua);
+  const isBaidu = /baidubrowser|baiduboxapp/i.test(ua);
+  const is360 = /360.*Browser|QihooBrowser/i.test(ua);
+  const isSogou = /SogouMobileBrowser/i.test(ua);
+  const isChromeIOS = /CriOS/i.test(ua);
+  const isFirefoxIOS = /FxiOS/i.test(ua);
+  const isChromeAndroid = !isInApp && !isHuawei && !isMIUI && !isOppo && !isVivo && !isUC && !isQuark && !isSamsung && !isBaidu && /Chrome\/[\d.]+/.test(ua);
+  const isSafari = isIOS && /Safari/i.test(ua) && !isChromeIOS && !isFirefoxIOS && !isInApp;
+  let name = 'browser';
+  if (isWechat) name = 'wechat';
+  else if (isQQ) name = 'qq';
+  else if (isAlipay) name = 'alipay';
+  else if (isDingTalk) name = 'dingtalk';
+  else if (isWeibo) name = 'weibo';
+  else if (isSafari) name = 'safari';
+  else if (isChromeIOS) name = 'chrome-ios';
+  else if (isFirefoxIOS) name = 'firefox-ios';
+  else if (isMIUI) name = 'miui';
+  else if (isHuawei) name = 'huawei';
+  else if (isOppo) name = 'oppo';
+  else if (isVivo) name = 'vivo';
+  else if (isSamsung) name = 'samsung';
+  else if (isUC) name = 'uc';
+  else if (isQuark) name = 'quark';
+  else if (isBaidu) name = 'baidu';
+  else if (is360) name = 'q360';
+  else if (isSogou) name = 'sogou';
+  else if (isChromeAndroid) name = 'chrome';
+  return { isIOS, isAndroid, isInApp, isWechat, isQQ, isSafari, isChromeAndroid, isChromeIOS, name };
 }
+
+function manualInstallSteps() {
+  const b = detectBrowser();
+  const step = s => '<div style="display:flex;gap:8px;margin-top:6px">' + s + '</div>';
+  const warn = t => '<div style="padding:10px 12px;background:#FBF0DF;border-radius:12px;color:#9A651F;font-size:13px;line-height:1.7;margin-bottom:10px">' + t + '</div>';
+  const muted = t => '<div class="muted" style="margin-top:8px;font-size:12px;line-height:1.7">' + t + '</div>';
+
+  // 微信/QQ/支付宝/钉钉/微博 内置：必须提示跳出去
+  if (b.isInApp) {
+    const appName = { wechat: '微信', qq: 'QQ', alipay: '支付宝', dingtalk: '钉钉', weibo: '微博' }[b.name] || '这个应用';
+    return warn('⚠️ 你在<b>' + appName + '</b>里打开，这里不能添加到桌面') +
+      '<div class="small" style="line-height:2">' +
+      step('<span>1️⃣</span><span>点右上角「···」或「更多」</span>') +
+      step('<span>2️⃣</span><span>选「<b>在浏览器中打开</b>」或「<b>在 Safari 打开</b>」</span>') +
+      step('<span>3️⃣</span><span>跳到系统浏览器后，再按对应浏览器的步骤添加</span>') +
+      '</div>' +
+      muted('iPhone 请选 Safari；安卓请选系统自带浏览器或 Chrome');
+  }
+
+  // iOS Safari
+  if (b.isSafari) {
+    return '<div class="small" style="line-height:2">' +
+      step('<span>1️⃣</span><span>点屏幕底部中间的「<b>分享</b>」⬆ 按钮<br><span class="muted">方框加一个向上箭头那个</span></span>') +
+      step('<span>2️⃣</span><span>往下滑，找「<b>添加到主屏幕</b>」</span>') +
+      step('<span>3️⃣</span><span>右上角点「<b>添加</b>」</span>') +
+      '</div>' +
+      muted('桌面会出现奶油小熊图标，点开就是全屏 App');
+  }
+
+  // iOS 其他浏览器（Chrome/Firefox on iOS）
+  if (b.isIOS) {
+    return warn('⚠️ iPhone 上只有 <b>Safari</b> 能装到桌面，Chrome/Firefox 不行') +
+      '<div class="small" style="line-height:2">' +
+      step('<span>1️⃣</span><span>长按地址栏 → 拷贝本页链接</span>') +
+      step('<span>2️⃣</span><span>打开 <b>Safari</b>，粘贴访问</span>') +
+      step('<span>3️⃣</span><span>在 Safari 里点「分享 → 添加到主屏幕」</span>') +
+      '</div>';
+  }
+
+  // 华为
+  if (b.name === 'huawei') {
+    return '<div class="small" style="line-height:2"><b>华为浏览器：</b>' +
+      step('<span>1️⃣</span><span>点底部「☰」菜单，或右下角「···」</span>') +
+      step('<span>2️⃣</span><span>找「<b>添加到桌面</b>」/「<b>添加到主屏幕</b>」</span>') +
+      step('<span>3️⃣</span><span>确认添加</span>') +
+      '</div>' +
+      muted('找不到时：去华为应用市场装个 Chrome，体验更好');
+  }
+
+  // 小米/红米
+  if (b.name === 'miui') {
+    return '<div class="small" style="line-height:2"><b>小米 / 红米 自带浏览器：</b>' +
+      step('<span>1️⃣</span><span>点底部「≡」菜单</span>') +
+      step('<span>2️⃣</span><span>选「<b>工具</b>」→「<b>添加到桌面</b>」</span>') +
+      '</div>' +
+      muted('桌面没图标？手机设置 → 应用管理 → 小米浏览器 → 权限 → 允许「桌面快捷方式」，再添加一次');
+  }
+
+  // OPPO / realme / 一加
+  if (b.name === 'oppo') {
+    return '<div class="small" style="line-height:2"><b>OPPO / realme / 一加 浏览器：</b>' +
+      step('<span>1️⃣</span><span>点底部「☰」菜单或右下角「···」</span>') +
+      step('<span>2️⃣</span><span>选「<b>添加到桌面</b>」</span>') +
+      '</div>' +
+      muted('找不到时：去软件商店装个 Chrome，或者用夸克浏览器');
+  }
+
+  // vivo / iQOO
+  if (b.name === 'vivo') {
+    return '<div class="small" style="line-height:2"><b>vivo / iQOO 浏览器：</b>' +
+      step('<span>1️⃣</span><span>点底部「≡」菜单</span>') +
+      step('<span>2️⃣</span><span>选「<b>添加到桌面</b>」</span>') +
+      '</div>' +
+      muted('也可以长按地址栏的网址 → 添加到桌面');
+  }
+
+  // 三星
+  if (b.name === 'samsung') {
+    return '<div class="small" style="line-height:2"><b>三星浏览器：</b>' +
+      step('<span>1️⃣</span><span>点底部「≡」菜单</span>') +
+      step('<span>2️⃣</span><span>选「<b>添加页面至</b>」→「<b>主屏幕</b>」</span>') +
+      '</div>';
+  }
+
+  // UC
+  if (b.name === 'uc') {
+    return '<div class="small" style="line-height:2"><b>UC 浏览器：</b>' +
+      step('<span>1️⃣</span><span>点底部「≡」菜单</span>') +
+      step('<span>2️⃣</span><span>找「<b>收藏网址</b>」或「<b>添加至桌面</b>」</span>') +
+      '</div>' +
+      muted('UC 加的是书签，但也能离线打开');
+  }
+
+  // 夸克
+  if (b.name === 'quark') {
+    return '<div class="small" style="line-height:2"><b>夸克：</b>' +
+      step('<span>1️⃣</span><span>点底部「≡」菜单</span>') +
+      step('<span>2️⃣</span><span>选「<b>工具箱</b>」→「<b>添加到桌面</b>」</span>') +
+      '</div>';
+  }
+
+  // Chrome / Edge
+  if (b.name === 'chrome') {
+    return '<div class="small" style="line-height:2"><b>Chrome / Edge：</b>' +
+      step('<span>1️⃣</span><span>点右上角「⋮」</span>') +
+      step('<span>2️⃣</span><span>选「<b>添加到主屏幕</b>」或「<b>安装应用</b>」</span>') +
+      step('<span>3️⃣</span><span>确认安装</span>') +
+      '</div>' +
+      muted('地址栏右侧如果有「⬇ 安装」图标，直接点它也行');
+  }
+
+  // 通用兜底
+  return '<div class="small" style="line-height:2">在浏览器菜单里找：<br>' +
+    '· <b>添加到主屏幕</b> / <b>添加到桌面</b><br>' +
+    '· <b>安装应用</b> / <b>安装此网站</b><br>' +
+    '· 或长按本页 → 选「添加到桌面」' +
+    '</div>' +
+    muted('实在找不到：装个 Chrome 或 Safari（iPhone）最稳');
+}
+
+function shareUrlHTML() {
+  const url = location.origin + location.pathname;
+  return '<div style="margin-top:14px;padding:12px;background:#FBF4E8;border-radius:14px">' +
+    '<div style="font-size:13px;font-weight:600;margin-bottom:6px">📤 分享给朋友</div>' +
+    '<div style="display:flex;gap:8px;align-items:center">' +
+      '<input id="shareUrlInput" readonly value="' + esc(url) + '" style="flex:1;padding:8px 10px;border:1px solid #EAD9C0;border-radius:9px;background:#FFFDF8;font-size:12px;color:#6B5A45;min-width:0">' +
+      '<button class="btn primary" style="padding:8px 12px;font-size:12.5px;flex:0 0 auto" data-act="copyshare">复制</button>' +
+    '</div>' +
+    '<div class="muted" style="margin-top:8px;font-size:11.5px;line-height:1.6">复制后发给朋友，对方按上面的步骤装到桌面</div>' +
+  '</div>';
+}
+
 function installSheetBody() {
   const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
-  if (standalone) return '<div class="desc" style="margin-top:6px">✅ 已经是桌面 App 模式：全屏运行、离线可用、数据存在本机。</div>';
-  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  if (deferredInstall) {
-    return '<button class="btn primary" style="width:100%;margin:6px 0 10px" data-act="installapp">⬇ 一键安装到桌面</button>' +
-      '<div class="small" style="line-height:1.9;margin-bottom:8px">会弹出系统确认框，点「安装」。没弹出来就用下面的手动方法：</div>' + manualInstallSteps();
+  if (standalone) return '<div class="desc" style="margin-top:6px">✅ 已经是桌面 App 模式：全屏运行、离线可用、数据存在本机。</div>' + shareUrlHTML();
+  const b = detectBrowser();
+  let body = '';
+  if (deferredInstall && b.isChromeAndroid) {
+    body = '<button class="btn primary" style="width:100%;margin:6px 0 10px" data-act="installapp">⬇ 一键安装到桌面</button>' +
+      '<div class="small" style="line-height:1.9;margin-bottom:8px">没弹出来？按下面的手动方法：</div>';
   }
-  if (isIOS) {
-    return '<div class="small" style="margin-top:6px;line-height:2">1️⃣ 用 <b>Safari</b> 打开本页<br>2️⃣ 点底部「分享」⬆ 按钮<br>3️⃣ 下滑选「<b>添加到主屏幕</b>」→「添加」<br>桌面出现「饮食管家」图标，点开全屏、可离线。</div>';
-  }
-  return manualInstallSteps();
+  return body + manualInstallSteps() + shareUrlHTML();
 }
 function installSheet() {
   openSheet('<h2>装到手机桌面</h2>' + installSheetBody() +
@@ -2284,6 +2469,22 @@ function handle(act, ds) {
       }
       break;
 
+    case 'copyshare': {
+      const url = location.origin + location.pathname;
+      const inp = document.getElementById('shareUrlInput');
+      const done = () => toast('链接已复制，发给朋友就行');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(() => {
+          if (inp) { inp.select(); inp.setSelectionRange(0, url.length); }
+          try { document.execCommand('copy'); done(); } catch (e) { toast('长按输入框手动复制'); }
+        });
+      } else {
+        if (inp) { inp.focus(); inp.select(); inp.setSelectionRange(0, url.length); }
+        try { document.execCommand('copy'); done(); } catch (e) { toast('长按输入框手动复制'); }
+      }
+      break;
+    }
+
     case 'editfood': {
       const f = foodById(ds.id);
       if (!f) return;
@@ -2435,10 +2636,15 @@ function render(keepScroll) {
   else window.scrollTo(0, 0);
 }
 
-/* 注册离线缓存（file:// 直开时自动跳过） */
+/* 注册离线缓存（file:// 直开时自动跳过；国产浏览器不支持时静默失败） */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+      .then(reg => {
+        // 每次打开页面主动查一次更新，国产浏览器容易缓存旧版 sw.js
+        reg.update().catch(() => {});
+      })
+      .catch(() => {});
   });
 }
 
